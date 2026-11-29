@@ -12,7 +12,7 @@ Craig records one track per person, so each line's speaker is exact. Whisper (la
 only the stretches where someone talks, prompted with names from the vault's Glossary.md, then a cleanup pass
 fixes near-misses against the whole Glossary and lists them at the end of the file.
 
-Everything lands outside this public repository, in TRANSCRIPTS (iCloud Drive/Ossë transcripts):
+Everything lands outside this public repository, in TRANSCRIPTS (the campaign folder's Transcripts, in Documents):
   S14.txt           the transcript: one line per utterance, "[01:12:34] Peter (Gabriele): we go to the docks"
   speakers.json     Discord username -> player first name; the pc notes' `player` property gives the character
   .cache/S14/       per-track results, so a re-run or --render does not transcribe again
@@ -21,7 +21,7 @@ import argparse, difflib, glob, hashlib, json, os, re, subprocess, sys, tempfile
 from datetime import date, datetime
 
 VAULT = os.environ.get("OSSE_VAULT") or os.path.expanduser("~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Ossë")
-TRANSCRIPTS = os.environ.get("OSSE_TRANSCRIPTS") or os.path.expanduser("~/Library/Mobile Documents/com~apple~CloudDocs/Ossë transcripts")
+TRANSCRIPTS = os.environ.get("OSSE_TRANSCRIPTS") or os.path.expanduser("~/Documents/Hobbies & Activities/Gaming/D&D/Wilds of Ossë/Transcripts")
 DOWNLOADS = ["~/Downloads", "~/Library/Mobile Documents/com~apple~CloudDocs/Downloads"]
 MODEL = "mlx-community/whisper-large-v3-turbo-q4"
 DM = "Tom"

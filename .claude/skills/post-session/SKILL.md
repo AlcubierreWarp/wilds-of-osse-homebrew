@@ -19,7 +19,7 @@ Sources: from S14 on, Craig (a Discord bot) records the voice channel, one track
 
 ## Step 1: Pick the session
 The session is the one after the current session (`osse.py brief`), unless Tom named one. Get its transcript:
-1. **Already made?** It lives outside this public repo, in iCloud Drive: `~/Library/Mobile Documents/com~apple~CloudDocs/Ossë transcripts/S<n>.txt`. If it is there, use it.
+1. **Already made?** It lives outside this public repo, in the campaign folder: `~/Documents/Hobbies & Activities/Gaming/D&D/Wilds of Ossë/Transcripts/S<n>.txt`. If it is there, use it.
 2. **If not, make it.** After `/stop`, Craig sends Tom a direct message with a download link (kept 7 days). Tom picks **FLAC**, multi-track zip; it lands in `~/Downloads` or iCloud Drive's Downloads. Then run `uv run tools/transcript.py --session <n>` in the background (it takes the newest Craig zip in Downloads, or pass the zip's path). It takes about 11 minutes per hour of speech on the M1 (longer if the Mac is busy). Leave Craig's normalize option off. If there is no zip, ask Tom for it and stop.
 3. **Speakers.** The script maps each Discord username through `speakers.json` (same folder) to a player, then the pc notes' `player` property to a character; Tom is the DM. Craig records usernames, not server nicknames. An unknown username is listed at the top of the file: ask Tom who it is, add it to `speakers.json`, and rerun with `--render` (no new transcription).
 4. **Shared account.** When two players speak from one Discord account (Ally and Peter did in S14), set that username to both names (`"Ally or Peter"`) in `speakers.json`, run `--render`, tell their lines apart by context, then set it back to the account's usual player.
@@ -91,7 +91,7 @@ The build rewrites the vault's `Glossary.md`: every proper noun in canon and pre
 ## Done means
 | Step | Check |
 | --- | --- |
-| Transcript | `Ossë transcripts/S<n>.txt` exists; `speakers.json` back to normal |
+| Transcript | `Wilds of Ossë/Transcripts/S<n>.txt` exists; `speakers.json` back to normal |
 | Vault | session note, entity rows, plans; `build.py` prints no PROBLEM; `vault/` and `codex/` pushed |
 | Sheets | `hp`, `slots`, `sheet_at: S<n>` on every character who played |
 | Chronicle | `Chronicle/S<n>` note, export clean, `chronicle/chronicle.json` pushed |
