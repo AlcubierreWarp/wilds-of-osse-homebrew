@@ -11,6 +11,9 @@ The store holds one copy of everything (items, cards, edits, edges); `lanes` are
   python3 tools/osse/paths_sync.py settle              clear Tom's edits and drops once the vault holds them (run after build.py)
   python3 tools/osse/paths_sync.py export DIR          write each board as a .canvas file (JSON Canvas 1.0)
   python3 tools/osse/paths_sync.py arcs                the Arc planner: each arc, what it starts and ends on, and its session cards in order
+  python3 tools/osse/paths_sync.py archive S14 [--write]    after a session is played and synced: keep its board in the vault and take its tab
+                                                       off the planner, so it opens on the next session; live plans on it move to their target
+  python3 tools/osse/paths_sync.py unarchive S14 [--write]  put an archived session's board back
 Add --mock to use the local relay stand-in (relay/gus/mock.py, key test-gm).
 The game master key is read from the macOS Keychain inside this process and never printed. Writes only to the relay."""
 import copy, datetime, json, os, re, subprocess, sys, urllib.request
@@ -518,6 +521,95 @@ def arcs():
         print("In the Session planner, not in an arc: " + ", ".join(f"S{n}" for n in sorted(alone)))
 
 
+ARCHIVE = os.path.join(build.VAULT, ".osse", "paths-archive")
+
+
+def archive(sess, write):
+    """Keep a played session's board in the vault and take its tab off the planner.
+    Live vault plans on it go to the session they now aim at (or back to the tray); everything else is archived:
+    the raw records in .osse/paths-archive/S<n>.json (for unarchive) and the session canvas as Sessions/S<n> planner.canvas."""
+    doc = store()
+    data, cur = plan_facts(None)
+    n = int(re.fullmatch(r"S(\d+)", sess).group(1))
+    if n > cur:
+        sys.exit(f"{sess} has not been played yet (the vault is after S{cur}): run the post-session sync first")
+    if sess not in doc.get("sessions", []) and not any(o.get("s") == sess for o in doc["items"].values()):
+        sys.exit(f"{sess} is not on the planner")
+    ids = [i for i, o in doc["items"].items() if o.get("s") == sess]
+    tgt = lambda i: int((re.fullmatch(r"S(\d+)", str((data.get(i[2:]) or {}).get("target") or "")) or [0, 0])[1])
+    forward = {i: f"S{tgt(i)}" for i in ids if i.startswith("p:") and i[2:] in data and tgt(i) > cur}
+    tray = [i for i in ids if i.startswith("p:") and i[2:] in data and i not in forward]
+    keep = [i for i in ids if i not in forward and i not in tray]
+    name = lambda i: (doc["cards"].get(i[2:], {}).get("title") if i.startswith("c:") else i[2:]) or i
+    print(f"{sess}: {len(keep)} to the archive, {len(forward)} on to their session, {len(tray)} back to the tray.")
+    for i, t in forward.items():
+        print(f"  to {t}: {name(i)}")
+    for i in tray:
+        print(f"  to the tray: {name(i)}")
+    if not write:
+        print("Preview only. Add --write to archive.")
+        return
+    gone = set(keep) | set(tray)
+    rec = {"session": sess, "at": datetime.datetime.now().isoformat(timespec="seconds"),
+           "items": {i: doc["items"][i] for i in keep},
+           "cards": {i[2:]: doc["cards"][i[2:]] for i in keep if i.startswith("c:") and i[2:] in doc["cards"]},
+           "edges": [e for e in doc["edges"] if e["from"] in gone or e["to"] in gone or e["from"] == "start:" + sess],
+           "order": (doc.get("order") or {}).get(sess),
+           "forward": forward, "tray": tray}
+    os.makedirs(ARCHIVE, exist_ok=True)
+    json.dump(rec, open(os.path.join(ARCHIVE, f"{sess}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    cv = doc.get("lanes", {}).get("The Party", {})
+    nodes = [x for x in cv.get("nodes", []) if (x.get("osse") or {}).get("session") == sess]
+    ok = {x["id"] for x in nodes}
+    canvas = {"nodes": nodes, "edges": [e for e in cv.get("edges", []) if e.get("fromNode") in ok and e.get("toNode") in ok]}
+    json.dump(canvas, open(os.path.join(build.VAULT, "Sessions", f"{sess} planner.canvas"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for i, t in forward.items():
+        o = doc["items"][i]
+        o["s"], o["at"] = t, {}
+        for k in ("scene", "rx", "ry", "any", "after", "before", "float"):
+            o.pop(k, None)
+    for i in gone:
+        doc["items"].pop(i, None)
+        if i.startswith("c:"):
+            doc["cards"].pop(i[2:], None)
+    doc["edges"] = [e for e in doc["edges"] if e not in rec["edges"]]
+    doc["sessions"] = [x for x in doc["sessions"] if x != sess]
+    (doc.get("order") or {}).pop(sess, None)
+    moved = set(forward)
+    for lane in doc.get("lanes", {}).values():
+        lane["nodes"] = [x for x in lane.get("nodes", []) if x["id"] not in gone and x["id"] not in moved]
+        ids_left = {x["id"] for x in lane["nodes"]}
+        lane["edges"] = [e for e in lane.get("edges", []) if e.get("fromNode") in ids_left and e.get("toNode") in ids_left]
+    put(doc)
+    print(f"Archived {sess}: Sessions/{sess} planner.canvas in the vault, records in .osse/paths-archive/{sess}.json. "
+          f"The planner now opens on {doc['sessions'][0]}.")
+
+
+def unarchive(sess, write):
+    path = os.path.join(ARCHIVE, f"{sess}.json")
+    if not os.path.exists(path):
+        sys.exit(f"No archive for {sess}")
+    rec = json.load(open(path, encoding="utf-8"))
+    doc = store()
+    clash = [i for i in rec["items"] if i in doc["items"]]
+    print(f"{sess}: {len(rec['items'])} cards back on the planner" + (f"; {len(clash)} already there and left as they are" if clash else "") + ".")
+    if not write:
+        print("Preview only. Add --write to put it back.")
+        return
+    for i, o in rec["items"].items():
+        doc["items"].setdefault(i, o)
+    for k, c in rec["cards"].items():
+        doc["cards"].setdefault(k, c)
+    have = {e["id"] for e in doc["edges"]}
+    doc["edges"] += [e for e in rec["edges"] if e["id"] not in have]
+    if rec.get("order"):
+        doc.setdefault("order", {})[sess] = rec["order"]
+    num = lambda t: int((re.fullmatch(r"S(\d+)", t) or [0, 10 ** 9])[1])
+    doc["sessions"] = sorted(set(doc["sessions"]) | {sess}, key=num)
+    put(doc)
+    print(f"{sess} is back on the planner. Open the page once so the boards redraw.")
+
+
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if x not in ("--mock", "--write")]
     WRITE = "--write" in sys.argv
@@ -543,5 +635,9 @@ if __name__ == "__main__":
         export(a[1])
     elif a[0] == "arcs":
         arcs()
+    elif a[0] == "archive" and len(a) == 2:
+        archive(a[1].upper(), WRITE)
+    elif a[0] == "unarchive" and len(a) == 2:
+        unarchive(a[1].upper(), WRITE)
     else:
         print(__doc__); sys.exit(1)
