@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Ossë S14 DM Screen</title>
+<style>html:not(.dm-ok) body>*:not(#dmlock){display:none!important}</style><script>try{var k=localStorage,g=k.getItem("gus-key-gm");if(!k.getItem("osse-hub-dm")&&g)k.setItem("osse-hub-dm",g);if(k.getItem("osse-hub-dm"))document.documentElement.classList.add("dm-ok")}catch(e){}</script><script src="../assets/dm.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#0b0908;--panel:#16110e;--panel-2:#1d1612;--line:rgba(210,168,81,.22);--gold:#d2a851;--gold-hi:#f0d494;--gold-lo:#8d6829;--velvet:#6b1220;--velvet-hi:#8e1d2e;--text:#ece2cf;--muted:#a99a82;
+--steady:#3f7d4b;--bleed:#c98a2b;--dead:#070605;--fd:"Cinzel",Georgia,serif;--fb:"Spectral",Georgia,serif;--fm:"IBM Plex Mono",ui-monospace,monospace;
+--bel:#6fbf9a;--gab:#ee8a8a;--gus:#e2be6a;--tim:#c3a2f2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--ink);color:var(--text);font:17px/1.38 var(--fb);overflow:hidden}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{overscroll-behavior:none}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column}
+button{font:inherit;color:var(--text);background:#33291f;border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:7px 13px;font-weight:700;font-size:16px}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button.pri{background:var(--velvet);border-color:#c2485a}
+button.go{background:#2f5d3a;border-color:#4d8f5c}
+button.quiet{background:none;color:var(--muted);font-weight:600;font-size:14px}
+button.on{background:var(--gold);color:#1a130c;border-color:var(--gold)}
+.bar{display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);flex:none}
+.bar .tabb{font:700 18px/1 var(--fd);padding:10px 16px}
+.bar .sp{flex:1}
+.bar .home{color:var(--muted);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;padding:8px 10px;border:1px solid var(--line);border-radius:4px}
+.bar .home:hover{color:var(--text)}
+.bar .mv{color:var(--muted);font-size:14px}
+.grid{flex:1;min-height:0;display:grid;gap:6px;padding:6px;grid-template-columns:1fr 1fr;grid-template-rows:320px repeat(5,minmax(0,1fr))}
+.grid.one{grid-template-columns:1fr;grid-template-rows:1fr}
+.pn{container-type:inline-size;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pn.spot{border:2px solid var(--gold)}
+.ph{display:flex;align-items:center;gap:8px;padding:7px 12px 0;flex:none}
+.lab{font:700 13px/1 var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ph .sp{flex:1}
+.pb{flex:1;min-height:0;overflow-y:auto;padding:8px 12px 10px}
+.pc{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.04em;padding:1px 8px;border-radius:4px;border:2px solid var(--c);color:var(--c);text-transform:uppercase;white-space:nowrap;line-height:1.35}
+.pc.lead{background:var(--c);color:#14110f}
+.pc.bel{--c:var(--bel)}.pc.gab{--c:var(--gab)}.pc.gus{--c:var(--gus)}.pc.tim{--c:var(--tim)}
+.flag{color:#ffb070;font-weight:700}
+
+/* spotlight */
+.sph0{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 12px 0;flex:none}
+.sph0 .mvh{flex:1 1 250px;min-width:0}
+.sph0 .nav{margin:0}
+.sph0 .nav button{flex:none;padding:10px 16px}
+.spg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:10px 14px;padding:8px 12px 10px}
+.spg.pr{grid-template-columns:1.2fr 1fr}
+.spg.pr>.pens{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 8px;align-items:start}
+.spg.pr .penrule{grid-column:1 / -1;margin:0}
+.spg.pr .pen{margin:0}
+.tally.tb{margin-top:8px}
+.tally.th small{width:auto;margin-right:2px}
+@container (max-width:720px){.tally.th{display:none}}
+@container (min-width:721px){.tally.tb{display:none}}
+@container (max-width:720px){.pn .spg{display:block;overflow-y:auto}.pn .spg>div{overflow:visible;min-height:auto;margin-bottom:12px}.pn .spg>.pens{display:grid;grid-template-columns:1fr}}
+.spg>div{min-height:0;overflow-y:auto}
+.mvn{font:700 12px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mvt{font:700 30px/1.05 var(--fd);color:var(--gold);margin:3px 0 2px}
+.mvk{font-size:14px;color:var(--muted);margin-bottom:7px}
+.wl{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;font-size:14.5px;line-height:1.28;align-items:start}
+.tick{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:15.5px;line-height:1.28;border:1px solid transparent}
+.tick:hover{border-color:var(--line)}
+.tick i{flex:none;width:20px;height:20px;border:2px solid var(--muted);border-radius:4px;margin-top:1px;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:900;color:#14110f}
+.tick.done{color:var(--muted);text-decoration:line-through}
+.tick.done i{background:var(--steady);border-color:var(--steady)}
+.pen{border-left:4px solid var(--gold);padding:5px 9px;background:var(--panel-2);border-radius:0 6px 6px 0;font:italic 15.5px/1.3 var(--fd);margin-bottom:6px}
+.pen small{display:block;font:15px/1.3 var(--fd);color:var(--muted);margin-top:4px}
+.pen small i{font:700 11px/1.2 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-style:normal;margin-right:4px}
+.penrule{font-size:13px;line-height:1.3;color:var(--muted);margin-bottom:6px}
+.penrule .lab{margin-right:8px;display:inline-block;margin-bottom:2px}
+.pen b{display:block;font:700 11px/1.2 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-style:normal;margin-bottom:2px}
+.nav{display:flex;gap:6px;margin:6px 0}
+.nav button{flex:1}
+.tally{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tally .pc{cursor:pointer;font-size:13px;padding:4px 8px}
+.tally small{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;width:100%}
+
+/* roll call */
+.rcw{display:flex;flex-wrap:wrap;gap:6px}
+.rc{flex:1 1 140px;border-radius:7px;padding:6px 9px;cursor:pointer;user-select:none;border:2px solid transparent;min-width:0}
+.rc b{display:block;font:700 17px/1.1 var(--fd)}
+.rc>span{font-size:12.5px;opacity:.9;display:block;line-height:1.25;margin-top:2px}
+.rc em{font:800 11.5px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;font-style:normal;display:block;margin-top:4px}
+.rc.standing{background:var(--steady)}
+.rc.down{background:var(--bleed);color:#1b1206}
+.rc.dead{background:var(--dead);color:#8d8273;border-color:#3a322c}
+.rc.dead b{text-decoration:line-through}
+.pip{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid #1b1206;vertical-align:-3px;margin-left:6px;cursor:pointer}
+.pip.f{background:#1b1206}
+.mini .rc{flex-basis:112px;padding:5px 8px}.mini .rc b{font-size:15px}.mini .rc>span{display:none}
+@media (max-height:280px){.one .rc{flex-basis:112px;padding:5px 8px}.one .rc b{font-size:15px}.one .rc>span{display:none}}
+
+/* combat */
+.sd{display:inline-block;font:800 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;padding:5px 0;width:56px;text-align:center;border-radius:4px;color:#fff;flex:none}
+.sd.enemy{background:#a8323f}.sd.ally{background:#2f7044}.sd.party{background:#2d5fa3}
+.ic{width:18px;height:18px;flex:none;vertical-align:-3px}
+input.inn,input.dmgf{-moz-appearance:textfield;appearance:textfield;outline:none}
+input.inn::-webkit-outer-spin-button,input.inn::-webkit-inner-spin-button,input.dmgf::-webkit-outer-spin-button,input.dmgf::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input.inn:focus-visible,input.dmgf:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.notes{list-style:none;font-size:14.5px;line-height:1.3;display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.notes li{padding-left:9px;border-left:3px solid var(--line)}
+
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+
+/* initiative */
+.ph button{padding:5px 12px;font-size:15px}
+.ini{display:flex;flex-direction:column;gap:5px}
+.ir{display:grid;grid-template-columns:52px 56px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:7px;background:var(--panel-2);border:2px solid transparent}
+.ir.cur{border-color:var(--gold);background:#3a2c14}
+.ir.dn .im{opacity:.55}
+.inn{width:52px;height:42px;background:#120f0d;border:1px solid var(--line);border-radius:6px;color:var(--gold);font:700 25px/1 var(--fd);text-align:center}
+.im{min-width:0}
+.im b{font:700 18px/1.1 var(--fd)}
+.im .hpt{font:700 16px/1 var(--fm);margin-left:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.im small{display:block;color:var(--muted);font-size:12.5px;line-height:1.25;margin-top:3px}
+.dm{display:flex;gap:4px;align-items:center}
+.dmgf{width:58px;height:42px;background:#120f0d;border:1px solid var(--line);border-radius:6px;color:var(--text);font:700 21px/1 var(--fm);text-align:center}
+.dm button{width:42px;height:42px;padding:0;font-size:26px;line-height:1;color:#fff}
+.dm .mi{background:#a8323f;border-color:#d8596b}
+.dm .pl{background:#2f7044;border-color:#52a26a}
+.dm .out{width:24px;background:none;border:none;color:var(--muted);font-size:20px}
+.bench{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+.bench small{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-right:2px}
+.bn{font-size:13.5px;padding:4px 10px 4px 5px;border-radius:99px;display:inline-flex;gap:6px;align-items:center;font-weight:600}
+.bn .sd{width:auto;padding:3px 6px;font-size:10px}
+.bn em{font-style:normal;color:var(--muted);font-weight:500}
+.empty{color:var(--muted);font-size:15px;padding:6px 2px}
+
+/* health */
+.hl{display:flex;flex-direction:column;gap:8px}
+.hc .top{display:flex;align-items:center;gap:8px}
+.hc .top b{font:700 20px/1.1 var(--fd);flex:1;min-width:0}
+.hc .num{font:700 19px/1 var(--fm);font-variant-numeric:tabular-nums}
+.hc .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:3px}
+.hb{height:18px;background:#3a2d27;border-radius:6px;overflow:hidden;border:1px solid var(--line);position:relative}
+.hb i{display:block;height:100%}
+.hb.ok i{background:#4c9a5c}.hb.half i{background:#d49a35}.hb.low i{background:#d8485c}
+.hb.zero{background:repeating-linear-gradient(45deg,#2a211c,#2a211c 6px,#120f0d 6px,#120f0d 12px)}
+.hb span{position:absolute;inset:0;display:grid;place-items:center;font:800 12.5px/1 var(--fm);letter-spacing:.16em;color:#ffb9b9}
+.stf{min-width:96px;max-width:200px;min-height:30px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;padding:2px 8px;border:1px dashed var(--muted);border-radius:6px;background:none;color:var(--muted);font-size:13px;font-weight:600}
+.stf.has{border-style:solid;border-color:var(--gold);color:var(--gold)}
+.stf.open{background:#3a2c14}
+.stf .ic{width:21px;height:21px}
+.res{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.rs{display:inline-flex;align-items:center;gap:3px;font:800 12px/1 var(--fm);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:2px 6px 2px 4px;background:var(--panel-2)}
+.rs .ic{width:15px;height:15px;color:var(--muted)}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:7px;padding:6px;border:1px solid var(--gold);border-radius:7px;background:#120f0d}
+.pick button{display:flex;align-items:center;gap:6px;padding:5px 7px;font-size:13px;font-weight:600;text-align:left;min-width:0}
+.pick .pk{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;color:var(--gold);font:700 12px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.foot{display:flex;gap:6px;align-items:center;margin-top:8px;padding-top:5px;border-top:1px solid var(--line)}
+.foot .sp{flex:1}
+
+.sm{padding:5px 12px;font-size:14px}
+.hint{color:var(--muted);font-size:14px;line-height:1.3;margin-top:6px}
+.btns .sp{flex:1}
+.modal{position:fixed;inset:0;background:#000c;display:flex;padding:14px;z-index:10}
+.mbox{flex:1;min-height:0;min-width:0;max-width:900px;margin:0 auto;background:var(--panel);border:2px solid var(--gold);border-radius:10px;display:flex;flex-direction:column;gap:6px;padding:4px 12px 4px}
+.mbox .ph{padding:6px 0 0}
+.mbox textarea{flex:1;min-height:0;resize:none;background:#120f0d;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.mbox textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.xmsg{color:var(--gold);font-size:14px;align-self:center}
+
+/* evidence */
+.ev{display:grid;grid-template-columns:26px 1fr;gap:4px 9px;padding:7px 8px;border-radius:7px;border:1px solid var(--line);margin-bottom:6px;cursor:pointer;background:var(--panel-2)}
+.ev i{width:22px;height:22px;border:2px solid var(--muted);border-radius:4px;display:grid;place-items:center;font-style:normal;font-weight:900;color:#14110f;font-size:15px;margin-top:2px}
+.ev.done{opacity:.55}
+.ev.done i{background:var(--steady);border-color:var(--steady)}
+.evh{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.evh b{font:700 18px/1.1 var(--fd)}
+.evh u{text-decoration:none;font:700 12px var(--fm);letter-spacing:.06em;background:#3a2d27;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--gold)}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px}
+.stk{background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:9px 11px}
+.stk>b{display:block;font:700 17px/1.22 var(--fd);margin:6px 0}
+.stk ul{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:14.5px;line-height:1.3}
+.stk li{padding-left:9px;border-left:3px solid var(--gold)}
+.fold .stk{cursor:pointer}
+.fold .stk>b{margin-bottom:0}
+.fold .stk>b::after{content:" ▸";color:var(--muted);font-family:system-ui}
+.fold .stk.open>b::after{content:" ▾"}
+.fold .stk ul{display:none;margin-top:6px}
+.fold .stk.open ul{display:flex}
+.fold .hint{margin-top:4px}
+.evt{font-size:15px;line-height:1.32}
+.mini .ev{padding:5px 8px;margin-bottom:4px}.mini .evt{display:none}.mini .evh b{font-size:16px}
+
+/* voices */
+.vgrid{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.vtile{background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;cursor:pointer}
+.vtile:hover{border-color:var(--gold)}
+.vn{font:700 18px/1.05 var(--fd);color:var(--gold)}
+.vc{font-size:12px;color:var(--muted);line-height:1.25;margin-top:2px}
+.vname{font:700 24px/1 var(--fd);color:var(--gold)}
+.how{font-size:13.5px;color:var(--muted);font-style:italic;margin:2px 0 6px}
+.vbeat{font:700 11.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:9px 0 3px}
+.line{font:italic 600 19px/1.25 var(--fd);margin-bottom:5px}
+.sph{font:400 26px/1.36 var(--fd)}
+.sph p{margin-bottom:14px}
+.sph .dir{font:italic 16px/1.3 var(--fm);color:var(--muted)}
+.sph .cond{color:var(--gold)}
+
+/* sealed */
+.sealbtn{flex:1;margin:10px;border:2px dashed var(--line);background:#120f0d;color:var(--muted);font:700 20px var(--fd);border-radius:8px}
+.sec{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.3}
+.sec li{padding-left:9px;border-left:3px solid var(--velvet)}
+table.ck{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.28}
+table.ck th{text-align:left;font:700 11.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:3px 8px 3px 0;border-bottom:1px solid var(--line)}
+table.ck td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.ck td:first-child{font-weight:700;white-space:nowrap}
+
+/* stat blocks */
+.schips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.schips button{padding:5px 11px;font-size:14px;border-radius:99px}
+.sbk{background:#fdf1dc;color:#1b1410;border-radius:4px;border-top:4px solid #e69a28;border-bottom:4px solid #e69a28;padding:10px 12px;font:15.5px/1.38 "Segoe UI",system-ui,sans-serif;box-shadow:0 0 6px #0008}
+.sbk p{margin:3px 0}
+.sbk p b{color:#1b1410}
+.sbname{font:700 28px/1.05 Georgia,"Times New Roman",serif;color:#7a200d;font-variant:small-caps;letter-spacing:.02em}
+.sbsub{font-style:italic;font-size:.92em;margin-bottom:2px}
+.taper{height:5px;margin:6px 0;background:#922610;clip-path:polygon(0 0,0 100%,100% 50%)}
+.sbk p>b:first-child{color:#7a200d}
+.abil{width:100%;border-collapse:collapse;text-align:center;color:#7a200d}
+.abil th{font-size:.82em;letter-spacing:.04em;padding:0}.abil td{padding:0;font-size:.95em}
+.sbk h3{font:400 21px/1.1 var(--fd);font-variant:small-caps;color:#7a200d;border-bottom:1px solid #7a200d;margin:10px 0 4px;letter-spacing:.03em}
+.tonight{background:#f6dfae;border-left:4px solid #922610;border-radius:0 4px 4px 0;padding:5px 9px;margin:6px 0}
+.tonight h4{font:700 .78em system-ui;letter-spacing:.14em;text-transform:uppercase;color:#922610;margin-bottom:1px}
+.tonight p b i{font-style:normal}
+.skl{columns:2;column-gap:14px}
+.skl div{display:flex;justify-content:space-between;break-inside:avoid;border-bottom:1px dotted #c9b48a;padding:1px 0}
+.skl div b{color:#1b1410;font-weight:600}
+.skl div.pr span,.skl div.pr b{font-weight:700;color:#7a200d}
+.key{font-size:.8em;color:#7a200d99;margin-top:3px}
+.src{display:block;font:italic .8em/1.3 system-ui,sans-serif;color:#8a5230}
+.tb{width:100%;border-collapse:collapse;font-size:.93em}
+.tb th{text-align:left;font-size:.78em;letter-spacing:.06em;text-transform:uppercase;color:#7a200d;border-bottom:1px solid #c9b48a;padding:1px 4px 1px 0}
+.tb td{padding:2px 4px 2px 0;border-bottom:1px dotted #d9c69c;vertical-align:top}
+.tb td b{color:#1b1410}
+/* touch layout: iPad in landscape, one pane, tap only */
+.touch,.touch *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.touch .pb,.touch .spg{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.touch button{min-height:44px}
+.touch input,.touch textarea{-webkit-user-select:text;user-select:text}
+.touch .bar{padding:5px 8px}
+.touch .bar .tabb{padding:8px 16px}
+.tgrid{flex:1;min-height:0;display:grid;gap:6px;padding:6px;grid-template-columns:minmax(0,39fr) minmax(0,61fr);grid-template-rows:minmax(0,1fr)}
+.tright{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{flex:1;min-height:48px;padding:6px 4px;font-size:16px}
+.tview{flex:1;min-height:0;display:grid;gap:6px;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+.touch .tick{padding:10px 6px}
+.touch .tick i{width:24px;height:24px}
+.touch .tally .pc{padding:10px 12px;font-size:14px}
+.touch .rc{padding:10px}
+.touch .pip{width:32px;height:32px;vertical-align:-10px}
+.touch .ev{padding:10px}
+.touch .vtile{padding:12px 10px}
+.touch .schips button{padding:8px 14px;font-size:15px}
+.tview.stack{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.9fr) minmax(0,1.1fr)}
+button.inn,button.dmgf{padding:0;cursor:pointer}
+.touch .inn,.touch .dmgf{height:44px}
+.touch .dmgf{width:52px;color:var(--muted)}
+.inn.sel,.dmgf.sel{outline:2px solid var(--gold);outline-offset:1px}
+.touch .dm .out{width:40px;font-size:24px}
+.touch .stf{min-height:44px}
+.touch .ph button{min-width:44px}
+.touch .bn{min-height:40px;padding:6px 12px 6px 7px}
+.pad{margin:0 0 8px;padding:8px;border:2px solid var(--gold);border-radius:8px;background:#120f0d}
+.pad .pt{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.pad .pt b{font:700 28px/1 var(--fd);color:var(--gold);min-width:2em}
+.pad .pt span{color:var(--muted);font-size:14px}
+.pad .pk{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.pad .pk button{min-height:46px;font-size:20px;padding:0}
+.pad .pk .quiet{font-size:13px}
+.pad .pa{display:flex;gap:6px;margin-top:6px}
+.pad .pa button{flex:1;color:#fff}
+.pad .mi{background:#a8323f;border-color:#d8596b}
+.pad .pl{background:#2f7044;border-color:#52a26a}
+.bn.add{padding:4px 12px;border-style:dashed}
+.bx{padding:2px 6px;min-height:0}
+.addf{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}
+.addf input{height:40px;background:#120f0d;border:1px solid var(--line);border-radius:6px;color:var(--text);font:600 15px var(--fm),sans-serif;padding:0 8px}
+.addf input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.addf #aname{flex:1 1 140px;min-width:0}
+.addf #ahp{width:70px;text-align:center}
+@media (prefers-reduced-motion: reduce){button:active{transform:none}}
+/* S14: the hub's look */
+html,body{background:radial-gradient(ellipse at 50% -10%,#2a1a12 0%,var(--ink) 55%) fixed,var(--ink)}
+button{background:var(--panel-2);border:1px solid var(--gold-lo);border-radius:4px;color:var(--text);font-family:var(--fb);font-weight:600}
+button.pri{color:#1c1206;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,#a97d34);border-color:var(--gold-hi);box-shadow:inset 0 1px 0 rgba(255,250,225,.6)}
+button.on{color:#1c1206;background:var(--gold);border-color:var(--gold-hi)}
+button.quiet{background:none;border-color:transparent;color:var(--muted)}
+.pn{background:linear-gradient(180deg,var(--panel-2),var(--panel));border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.pn.spot{border:1px solid var(--gold-lo);box-shadow:0 0 0 1px rgba(210,168,81,.12),0 10px 24px rgba(0,0,0,.35)}
+.bar{background:rgba(0,0,0,.25)}
+.bar .tabb{font:600 16px/1 var(--fd);letter-spacing:.06em}
+.bar .tabb.on{color:#1c1206}
+.bar .home{border-color:var(--line)}
+.lab{font:600 12px/1 var(--fd);letter-spacing:.16em}
+.lab .lk{font:500 10.5px/1 var(--fm);letter-spacing:.08em;color:var(--muted);text-transform:none;margin-left:6px}
+.mvt{font:600 27px/1.08 var(--fd);color:var(--gold-hi);letter-spacing:.03em}
+.mvq{font:italic 16px/1.3 var(--fb);color:var(--text);margin-top:3px}
+.mvn{font:500 11px/1.2 var(--fm)}
+.pen,.pen small,.sph,.line,.stk>b,.sit,.opens p{font-family:var(--fb)}
+.rc b,.im b,.hc .top b,.vn,.vname{font-family:var(--fd);letter-spacing:.02em}
+.vname{color:var(--gold-hi)}
+.sph{font-size:24px;line-height:1.42}
+.sph b{color:var(--gold-hi);font-weight:600}
+.sph .dir{font:italic 15px/1.35 var(--fm)}
+.tick b{font-weight:600}
+.tick small{display:block;font:500 12.5px/1.3 var(--fm);color:var(--muted);margin-top:2px}
+.tick .chose{display:block;font:600 14px/1.25 var(--fb);color:var(--gold-hi);font-style:normal}
+.tick .open{display:block;font:500 12px/1.25 var(--fm);color:#ffb070;font-style:normal}
+.tick.off,.bc.off{opacity:.38}
+.flag{color:#ffb070}
+.sd.guard{background:#7a4a1f}
+.seg{flex-wrap:wrap}
+.seg button{flex:1 1 92px;min-width:0}
+/* branches */
+.sit{font-size:16.5px;line-height:1.38;margin-bottom:8px}
+.opens{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:8px 11px;margin:8px 0;background:rgba(0,0,0,.2)}
+.opens p{font-size:17px;line-height:1.4;font-style:italic;margin:5px 0}
+.sense{font-size:15px;line-height:1.32;margin-top:4px}
+.sense b{font:500 11px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.anyb{border:1px dashed var(--gold-lo);border-radius:6px;padding:7px 8px 2px;margin:10px 0}
+.bc{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:7px;background:rgba(0,0,0,.22)}
+.bc.sub{margin-left:22px;border-left:3px solid var(--gold-lo)}
+.bc.decision{border-color:var(--gold-lo);background:rgba(210,168,81,.06)}
+.bc.crit{border:2px solid #d8485c;background:rgba(216,72,92,.08)}
+.bc.exit{border-style:dashed}
+.bc.done .bch i{background:var(--steady);border-color:var(--steady)}
+.bch{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}
+.bch i{flex:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:4px;display:grid;place-items:center;font-style:normal;font-weight:900;color:#14110f}
+.bch u{text-decoration:none;font:500 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.bc.crit .bch u{color:#ff8a98}
+.bch .flag{font:500 11px/1 var(--fm);letter-spacing:.06em}
+.anyt{font:500 11px/1 var(--fm);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 7px}
+.bt{display:block;font:600 19px/1.2 var(--fd);color:var(--gold-hi);margin:2px 0 4px;letter-spacing:.02em}
+.cue{font-size:15.5px;line-height:1.3;margin-bottom:4px}
+.cue span{font:500 10.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#1c1206;background:var(--gold);border-radius:3px;padding:2px 5px;margin-right:7px;vertical-align:1px}
+.bx{font-size:16px;line-height:1.38}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.opts button{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;text-align:left;min-height:48px;padding:8px 12px}
+.opts button b{font-weight:600}
+.opts button span{font:500 13px/1.3 var(--fm);color:var(--muted)}
+.opts button.on span{color:#3a2a10}
+/* script */
+.schips.sc{padding:8px 12px 0;margin:0}
+.schips button.dim{opacity:.45}
+.schips{padding:0 12px}
+/* tall: the vertical 1080p screen, Spotlight on top */
+.tall .tgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,44fr) minmax(0,56fr)}
+.tall{font-size:19px}
+.tall .tick{font-size:18px}
+.tall .tick small{font-size:14.5px}
+.tall .wl{font-size:18px}
+.tall .pen{font-size:18.5px}
+.tall .pen small{font-size:17px}
+.tall .mvt{font-size:34px}
+.tall .mvq{font-size:19px}
+.tall .bx,.tall .cue,.tall .sit,.tall .sense{font-size:19px}
+.tall .opens p{font-size:20px}
+.tall .bt{font-size:22px}
+.tall .sph{font-size:28px}
+.tall .line{font-size:21px}
+.tall .stk ul,.tall .sec,.tall table.ck,.tall .notes{font-size:18px}
+.tall .rc>span,.tall .ir small,.tall .vc,.tall .how{font-size:16px}
+.tall .sbk{font-size:18px}
+.tall .seg button{font-size:18px;min-height:56px}
+.tall .bar .tabb{font-size:19px;padding:12px 18px}
+.tall .spg{grid-template-columns:.9fr 1.2fr 1.1fr}
+.home{min-height:44px;display:inline-flex;align-items:center}
+.tally .pc{min-height:44px;display:inline-flex;align-items:center}
+.rc{min-height:44px}
+.whochips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.whochips .pc{font-size:14px;padding:4px 9px}
+.whochips .lk{font:500 11px/1 var(--fm);color:var(--muted);letter-spacing:.06em}
+.wl.bw{font-size:16px;line-height:1.35;margin-bottom:8px}
+.tall .wl.bw{font-size:19px}
+.pb.pens .pen{font-size:17px;line-height:1.4}
+.tick{min-height:44px}
+.ipad .tick{padding:6px 6px;align-items:center}
+.ipad .tick i{margin-top:0}
+.ipad .mvt{font-size:22px}
+.whochips .pc{min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.whochips .pc em{font:600 14px/1 var(--fm);font-style:normal}
+.whochips .quiet{min-height:44px}
+.anyrow{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.anyrow .tick{border:1px dashed var(--line)}
+.ipad .tgrid{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+.sph0 .whochips{flex:1 1 100%;margin:0 0 2px;gap:5px}
+.whochips .pc{padding:0 9px;font-size:13.5px}
+.tall .hint{font-size:17px}
+.tall .sph0 .mvh{flex:1 1 100%}
+.tall .mvt{font-size:32px}
+.tall .tick{padding:6px;align-items:center}
+.tall .tick i{margin-top:0}
+.anyst{position:sticky;top:-8px;z-index:2;background:var(--panel-2);padding:8px 0 4px;margin-top:-8px;box-shadow:0 6px 8px -6px rgba(0,0,0,.6)}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const SB=[{"name": "Meow Embassy Guard", "sub": "Medium humanoid (catfolk), lawful neutral · House Puss, embassy guard", "ac": "16 (studded leather, shield)", "hp": "112 (15d8 + 45)", "speed": "30 ft., climb 30 ft.", "abil": [18, 15, 16, 10, 12, 15], "props": [["Saving Throws", "Str +7, Dex +5, Con +6, Wis +4"], ["Skills", "Athletics +10, Performance +5"], ["Senses", "darkvision 60 ft., passive Perception 11"], ["Languages", "Common"], ["Challenge", "5 (XP 1,800; PB +3)"]], "tonight": [["Orders", "Keep Her Highness in her rooms, by the Ambassador's order. Open hands only: no spear against the princess."], ["Grapple DC 15", "Timbit makes a Strength (−1) or Dexterity (+1) save, her choice. Escape: an action, Athletics −1 or Acrobatics +1, against DC 15."], ["Three grabs a turn", "Multiattack. With a shield on one arm, each guard holds only one creature at a time."], ["Four of them", "Two at her door, two at the solarium doors. Escape view, on the bench."], ["Gabriele", "Her bodyguard by Honey's leave. They do not lay hands on him unless he lays hands on them."]], "sections": [{"h": "Traits", "items": [["Cat's Climb", "Climbing speed 30 feet. {{As the tabaxi's climbing speed, which equals its walking speed.}}"]]}, {"h": "Actions", "items": [["Multiattack", "The guard makes three attacks, using Grapple or Spear in any combination. It can replace one attack with a use of Shield Bash. {{As the gladiator, with Grapple in place of Spear where it chooses.}}"], ["Grapple", "One creature within 5 feet that is no more than one size larger than the guard makes a Strength or Dexterity saving throw (its choice), DC 15. Failure: the target has the Grappled condition (escape DC 15). The guard needs a free hand. {{Unarmed Strike, Grapple option, 2024 rules: DC 8 + Strength modifier + proficiency bonus.}}"], ["Spear", "Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 11 (2d6 + 4) Piercing damage. {{As the gladiator.}}"], ["Shield Bash", "Strength Saving Throw: DC 15, one creature within 5 feet that the guard can see. Failure: 9 (2d4 + 4) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Prone condition. {{As the gladiator.}}"]]}, {"h": "Reactions", "items": [["Parry", "Trigger: the guard is hit by a melee attack roll while holding a weapon. Response: it adds 3 to its AC against that attack, possibly causing it to miss. {{As the gladiator.}}"]]}, {"h": "Grappling, 2024 rules", "items": [["Grappled", "Speed 0. Disadvantage on attack rolls against anyone but the grappler. The grappler can drag or carry the creature, at 1 extra foot of movement for every foot, unless the creature is Tiny or two or more sizes smaller. {{Grappled condition.}}"], ["Ending it", "An action to escape: Athletics or Acrobatics check against the escape DC. It also ends if the grappler has the Incapacitated condition, or the distance between them exceeds the grapple's range, as with a teleport. {{Grappled condition.}}"], ["Prone and grappled", "Standing up costs half her speed. With speed 0 she cannot stand. {{Prone condition.}}"]]}]}, {"name": "Jared Dreveth", "sub": "Medium humanoid (human), neutral · Lord of House Dreveth, diplomat, and a coward", "ac": "15 (breastplate)", "hp": "9 (2d8)", "speed": "30 ft.", "abil": [11, 12, 11, 12, 14, 16], "props": [["Skills", "Deception +5, Insight +4, Persuasion +5"], ["Senses", "passive Perception 12"], ["Languages", "Common plus two other languages"], ["Challenge", "1/8 (XP 25; PB +2)"]], "tonight": [["Not a fighter", "When steel comes out he takes the Dodge or Disengage action and makes for the nearest door, table or guard. {{Baseline actions, 2024 rules.}}"], ["The talker", "Persuasion +5 when he argues for Gabriele to come: as kin, not as a lord. Insight +4 against anyone lying to him."], ["Owes a life", "Gabriele pulled him under a table at the gala. He did exactly as told."], ["In the carriage", "The manners slip once the door shuts. He wants to hear about the awful things Gabriele has done."]], "sections": [{"h": "Actions", "items": [["Rapier", "Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Piercing damage. {{As the noble.}}"]]}, {"h": "Reactions", "items": [["Parry", "Trigger: Jared is hit by a melee attack roll while holding a weapon. Response: he adds 2 to his AC against that attack, possibly causing it to miss. {{As the noble.}}"]]}]}, {"name": "Marquis Corvane Aerrowyn", "sub": "Medium humanoid (human), neutral evil · warlock 12, Fiend patron, Pact of the Blade", "ac": "18 in the field (half plate, shield) · 11 at breakfast, unarmoured", "hp": "126 (12d8 + 72), plus 12 temporary from Fiendish Vigor", "speed": "30 ft.", "abil": [18, 13, 18, 16, 15, 17], "props": [["Saving Throws", "Wis +6, Cha +7"], ["Skills", "Athletics +8, Deception +7, Insight +6, Intimidation +7, Perception +6, Persuasion +7"], ["Senses", "passive Perception 16"], ["Spellcasting", "Charisma · spell save DC 15 · +7 to hit"], ["Invocations", "Pact of the Blade, Thirsting Blade, Devouring Blade, Eldritch Smite, Lifedrinker, Agonizing Blast, Eldritch Mind, Fiendish Vigor"], ["Feats", "Alert, Tough, Lightly Armored, Moderately Armored, Weapon Master"], ["Challenge", "9 (proficiency bonus +4)"]], "tonight": [["No fight planned", "At breakfast, unarmed and unslept, his knuckles raw from the hammer."], ["Already knows", "His spies in Shadowvale told him about Aldous and Sloane long ago. The offer at the gala was a test."], ["Insight", "If Belaskro lies to him, Corvane knows. He lets it pass."]], "sections": [{"h": "", "items": [["Frontier Veteran", "He adds his proficiency bonus to initiative (+5 in all), and can swap initiative with a willing ally. {{Alert feat.}}"], ["Pact Weapon", "The crested warhammer is his pact weapon. He conjures it in his hand as a bonus action, and it is his spellcasting focus. {{Pact of the Blade.}}"], ["Nothing Left to Lose but One Thing", "When someone threatens his heir, his Hex goes on them first, and it stays there until they are dead. {{How he uses the Hex spell.}}"], ["Dark One's Blessing", "When he drops an enemy to 0 hit points, or one drops within 10 feet of him, he gains 15 temporary hit points. {{Fiend patron, level 3.}}"], ["Dark One's Own Luck (3/Day)", "After seeing a saving throw or ability check of his, he can add 1d10 to it. {{Fiend patron, level 6.}}"], ["Fiendish Resilience", "After each rest he picks one damage type other than force and resists it. Tonight is your call. {{Fiend patron, level 10.}}"], ["Eldritch Mind", "Advantage on Constitution saves to keep concentration. {{Invocation.}}"]]}, {"h": "Actions", "items": [["Multiattack", "Three Crested Warhammer attacks. {{Thirsting Blade and Devouring Blade.}}"], ["Crested Warhammer", "Melee +8, reach 5 ft. Hit: 8 (1d8 + 4) bludgeoning, plus 3 (1d6) necrotic if the target is under his Hex. A Large or smaller target is pushed up to 10 feet straight away. {{Pact weapon. Push comes from the Weapon Master feat.}}"], ["Lifedrinker (1/Turn)", "One hit with the warhammer deals an extra 3 (1d6) necrotic, psychic or radiant damage. {{Invocation.}}"], ["Eldritch Smite (1/Turn, uses a spell slot)", "One hit with the warhammer deals an extra 27 (6d8) force damage, and a Huge or smaller target is knocked prone. {{Invocation, with a 5th-level slot.}}"], ["Eldritch Blast", "Three beams. Each: ranged spell attack +7, range 120 ft. Hit: 8 (1d10 + 3) force. {{Warlock cantrip with Agonizing Blast.}}"], ["Fiendish Vigor", "He casts false life on himself with no slot and gains 12 temporary hit points. {{Invocation.}}"], ["Pact Magic", "Three spell slots, regained on a short rest. Every spell is cast at 5th level. **Spells:** banishment (two creatures), command (five creatures), fear, fire shield, geas, hex, hold person (four humanoids), suggestion. **Also from the Fiend:** burning hands, scorching ray, fireball, stinking cloud, wall of fire, insect plague. **Once a day, no slot:** mass suggestion. {{Warlock 12. Fiend spells are always prepared. Mass suggestion is his Mystic Arcanum.}}"]]}, {"h": "Bonus Actions", "items": [["Hex (uses a spell slot)", "One creature he can see within 90 feet. His hits on it deal an extra 1d6 necrotic, and it has disadvantage on checks with one ability he chooses. Concentration, up to 24 hours. When the target drops, he can move the curse with a later bonus action. {{Warlock spell, cast at 5th level.}}"]]}, {"h": "Reactions", "items": [["Hellish Rebuke (uses a spell slot)", "When a creature he can see within 60 feet damages him: DC 15 Dexterity save, 33 (6d10) fire, or half on a success. {{Warlock spell, cast at 5th level.}}"]]}, {"h": "Legendary Actions (3 per round, after another creature's turn)", "items": [["Hammer", "One Crested Warhammer attack. **Tonight:** roll 1d8 + 4 plus 1d6 from Hex, and the Hand is pushed 10 feet from the bed. {{Boss action, not a class feature.}}"], ["Shove", "An unarmed shove: DC 16 Strength or Dexterity save, or pushed 5 feet or knocked prone. **Tonight:** the Hand is knocked prone. Until he stands, his attacks have disadvantage and melee attacks on him have advantage. {{Boss action. Shove is an Unarmed Strike option.}}"], ["Send Them", "One ally within 30 feet who can see and hear him makes one weapon attack as a reaction, with advantage. He can spend all three actions to send three allies at once. **Tonight:** Belaskro. {{Boss action, as the warlord's Command Ally.}}"], ["Over the Child", "He moves up to his speed without provoking opportunity attacks. **Tonight:** he ends between the bed and the Hand. {{Boss action.}}"], ["A Word to the Wise (Costs 2)", "One creature within 30 feet that can see and hear him: DC 15 Wisdom save or frightened until the end of his next turn. {{Boss action, as the warlord's Frighten Foe.}}"]]}]}, {"name": "Belaskro Tich", "sub": "Human Ranger 4 · Folk Hero · played by Justin", "ac": "15", "hp": "32 (Hit Dice 4d10)", "speed": "30 ft.", "abil": [12, 18, 12, 10, 14, 12], "props": [["Initiative", "+4"], ["Proficiency Bonus", "+2"], ["Saving Throws", "Str +3*, Dex +6*, Con +1, Int +0, Wis +2, Cha +1 (* proficient)"], ["Senses", "passive Perception 14, Insight 12, Investigation 12"], ["Proficiencies", "Armor: Light Armor, Medium Armor, Shields; Weapons: Martial Weapons, Simple Weapons; Tools: Monster Harvesting Tools, Vehicles (Land)"], ["Languages", "Common, Common Sign Language, Dwarvish, Orc"], ["Spellcasting", "Wis · save DC 12 · attack +4"]], "tonight": [["AC 15", "No fight planned."], ["The test", "Corvane watches him, not his cup. No roll needed to see it."], ["Two Vantry blanks", "Still carried."], ["Deputized constable", "He still thinks he holds Gus's leash."], ["Corvane's ask", "Find Grey. Alive, if he can manage it."], ["Sheet", "Carried forward from Session 13. Check for a level-up or new spells before play."]], "sections": [{"h": "Skills", "skills": [["Acrobatics", "+4", ""], ["Animal Handling", "+4", "P"], ["Arcana", "+0", ""], ["Athletics", "+3", "P"], ["Deception", "+1", ""], ["History", "+0", ""], ["Insight", "+2", ""], ["Intimidation", "+1", ""], ["Investigation", "+2", "P"], ["Medicine", "+2", ""], ["Nature", "+0", ""], ["Perception", "+4", "P"], ["Performance", "+1", ""], ["Persuasion", "+3", "P"], ["Religion", "+0", ""], ["Sleight of Hand", "+4", ""], ["Stealth", "+4", ""], ["Survival", "+6", "E"]]}, {"h": "Attacks", "table": {"head": ["Attack", "Hit", "Damage", "Notes"], "rows": [["Crossbow, Hand", "+8", "1d6+4", "Piercing Martial, Ammunition, Range, Light, Loading, Vex, Range (30/120)"], ["Whip", "+6", "1d4+4", "Slashing Martial, Finesse, Reach, Slow"], ["Unarmed Strike", "+3", "2", "Bludgeoning"]]}}, {"h": "Spells · 1st level · 3 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Speak with Animals (ritual)", "Action", "Self", "10 minutes"], ["Cure Wounds", "Action", "Touch", "Instantaneous"], ["Fog Cloud", "Action", "120 ft./20 ft. Sphere", "Conc. 1 hour"], ["Longstrider", "Action", "Touch", "1 hour"], ["Detect Magic (ritual)", "Action", "Self/30 ft. Sphere", "Conc. 10 minutes"], ["★ Hunter's Mark", "Bonus", "90 ft.", "Conc. 1 hour"]]}}, {"h": "", "items": [["Spell list", "★ marks always-prepared spells. The sheet lists every spell available to the class and does not show which of the others are prepared today."]]}, {"h": "Ranger Features", "items": [["Favored Enemy", "You always have Hunter’s Mark prepared and can cast it without expending a spell slot 2 times per Long Rest. [Hunter’s Mark: 2 / Long Rest • 1 Bonus Action]"], ["Deft Explorer", "You gain Expertise with one of your skill proficiencies. You know two languages of your choice."], ["Fighting Style", "[Fighting Style feat]"], ["Hunter’s Lore", "When a creature is marked by your Hunter’s Mark, you know whether the creature has any Immunities, Resistances, Vulnerabilities, and if the creature has any, you know what they are. [1 Bonus Action]"], ["Hunter’s Prey", "You gain one option of your choice. Whenever you finish a Short or Long Rest, you can replace the option with the other one. [Colossus Slayer] Once per turn, when you hit a creature that’s missing any of its HP with a weapon, the weapon deals an extra 1d8 damage. [1 Action]"]]}, {"h": "Human Species Traits", "items": [["Resourceful", "You gain Heroic Inspiration whenever you finish a Long Rest."], ["Skillful", "You gain proficiency in one skill of your choice."], ["Versatile", "You gain an Origin feat of your choice."]]}, {"h": "Feats", "items": [["Savage Attacker", "Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target."], ["Archery", "You gain a +2 bonus to attack rolls with Ranged weapons."], ["Weapon Mastery", "[Hand Crossbow (Vex)] Vex. If you hit a creature with a Hand Crossbow and deal damage to it, you have Advantage on your next attack roll against that creature before the end of your next turn. [Whip (Slow)] Slow. If you hit a creature with a Whip and deal damage to the creature, you can reduce its Speed by 10 ft. until the start of your next turn. If the creature is hit more than once with this property, the Speed reduction doesn’t exceed 10 ft. [Vex (Hand Crossbow): 1 Action] [Slow (Whip):]"]]}, {"h": "Equipment", "items": [["Carried", "Leather, Crossbow, Hand, Whip, Crossbow Bolts ×20, Clothes, Common, Pot, Iron, Shovel, Monster Harvesting Tools ×0, Sun and Moon Signet Ring, Blank Rune Tablets ×3, Sabotaged Shield Runes ×2, Unbowed Instruction Letter"]]}]}, {"name": "Gabriele d'Avidicci", "sub": "Human Cleric 5 · Soldier · played by Peter", "ac": "15", "hp": "33 (Hit Dice 5d8)", "speed": "30 ft.", "abil": [11, 8, 13, 14, 16, 14], "props": [["Initiative", "−1"], ["Proficiency Bonus", "+3"], ["Saving Throws", "Str +0, Dex -1, Con +1, Int +2, Wis +6*, Cha +5* (* proficient)"], ["Senses", "passive Perception 13, Insight 13, Investigation 12"], ["Proficiencies", "Armor: Light Armor, Medium Armor, Shields; Weapons: Simple Weapons, Sword; Tools: Playing Card Set"], ["Languages", "Common, Common Sign Language, Draconic"], ["Spellcasting", "Wis · save DC 14 · attack +6"]], "tonight": [["AC 15", "The embassy guards will not touch him unless he touches them."], ["Bodyguard", "Timbit's bodyguard by Honey's leave."], ["Jared's address", "And a contact: Shane Dawson at the South Gate of Sundermark."], ["The mark", "Barichello's cross burned a cross-shaped mark into his palm as he cast revivify."], ["Leaving", "His last session in the city for a while. He leaves with House Dreveth at mid-morning."], ["Sheet", "Carried forward from Session 13. Check for a level-up or new spells before play."]], "sections": [{"h": "Skills", "skills": [["Acrobatics", "−1", ""], ["Animal Handling", "+3", ""], ["Arcana", "+8", "P"], ["Athletics", "+3", "P"], ["Deception", "+2", ""], ["History", "+5", "P"], ["Insight", "+3", ""], ["Intimidation", "+5", "P"], ["Investigation", "+2", ""], ["Medicine", "+3", ""], ["Nature", "+2", ""], ["Perception", "+3", ""], ["Performance", "+2", ""], ["Persuasion", "+5", "P"], ["Religion", "+5", ""], ["Sleight of Hand", "−1", ""], ["Stealth", "−1", ""], ["Survival", "+3", ""]]}, {"h": "Attacks", "table": {"head": ["Attack", "Hit", "Damage", "Notes"], "rows": [["Mace", "+3", "1d6", "Bludgeoning Simple, Sap"], ["Rapier", "+0", "1d8", "Piercing Martial, Finesse, Vex"], ["Unarmed Strike", "+3", "1", "Bludgeoning"]]}}, {"h": "Spells · Cantrips", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Thaumaturgy", "Action", "30 ft.", "1 minute"], ["Toll the Dead", "Action", "60 ft.", "Instantaneous"], ["Guidance", "Action", "Touch", "Conc. 1 minute"], ["Sacred Flame", "Action", "60 ft.", "Instantaneous"]]}}, {"h": "Spells · 1st level · 4 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Guiding Bolt", "Action", "120 ft.", "1 round"], ["★ Cure Wounds", "Action", "Touch", "Instantaneous"], ["★ Bless", "Action", "30 ft.", "Conc. 1 minute"], ["Bane", "Action", "30 ft.", "Conc. 1 minute"], ["Protection from Evil and Good", "Action", "Touch", "Conc. 10 minutes"], ["Purify Food and Drink (ritual)", "Action + 10m", "10 ft./5 ft. Sphere", "Instantaneous"], ["Command", "Action", "60 ft.", "Instantaneous"], ["Sanctuary", "Bonus", "30 ft.", "1 minute"], ["Shield of Faith", "Bonus", "60 ft.", "Conc. 10 minutes"], ["Create or Destroy Water", "Action", "30 ft./30 ft. Cube", "Instantaneous"], ["Detect Evil and Good", "Action", "Self/30 ft. Sphere", "Conc. 10 minutes"], ["Detect Poison and Disease (ritual)", "Action + 10m", "Self/30 ft. Sphere", "Conc. 10 minutes"], ["Detect Magic (ritual)", "Action + 10m", "Self/30 ft. Sphere", "Conc. 10 minutes"], ["Healing Word", "Bonus", "60 ft.", "Instantaneous"], ["Inflict Wounds", "Action", "Touch", "Instantaneous"]]}}, {"h": "Spells · 2nd level · 3 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Spiritual Weapon", "Bonus", "60 ft.", "Conc. 1 minute"], ["★ Aid", "Action", "30 ft.", "8 hours"], ["★ Lesser Restoration", "Bonus", "Touch", "Instantaneous"], ["Augury (ritual)", "1 min (ritual)", "Self", "Instantaneous"], ["Find Traps", "Action", "120 ft.", "Instantaneous"], ["Prayer of Healing", "10m", "30 ft.", "Instantaneous"], ["Protection from Poison", "Action", "Touch", "1 hour"], ["Blindness/Deafness", "Action", "120 ft.", "1 minute"], ["Gentle Repose (ritual)", "Action + 10m", "Touch", "10 days"], ["Calm Emotions", "Action", "60 ft./20 ft. Sphere", "Conc. 1 minute"], ["Locate Object", "Action", "Self", "Conc. 10 minutes"], ["Silence (ritual)", "Action + 10m", "120 ft./20 ft. Sphere", "Conc. 10 minutes"], ["Continual Flame", "Action", "Touch", "Until dispelled"], ["Hold Person", "Action", "60 ft.", "Conc. 1 minute"], ["Enhance Ability", "Action", "Touch", "Conc. 1 hour"], ["Warding Bond", "Action", "Touch", "1 hour"], ["Zone of Truth", "Action", "60 ft./15 ft. Sphere", "10 minutes"]]}}, {"h": "Spells · 3rd level · 2 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["★ Mass Healing Word", "Bonus", "60 ft.", "Instantaneous"], ["★ Revivify", "Action", "Touch", "Instantaneous"], ["Spirit Guardians", "Action", "Self/15 ft. Emanation", "Conc. 10 minutes"], ["Beacon of Hope", "Action", "30 ft.", "Conc. 1 minute"], ["Aura of Vitality", "Action", "Self/30 ft. Emanation", "Conc. 1 minute"], ["Dispel Magic", "Action", "120 ft.", "Instantaneous"], ["Remove Curse", "Action", "Touch", "Instantaneous"], ["Bestow Curse", "Action", "Touch", "Conc. 1 minute"], ["Protection from Energy", "Action", "Touch", "Conc. 1 hour"], ["Speak with Dead", "Action", "10 ft.", "10 minutes"], ["Animate Dead", "1 minute", "10 ft.", "Instantaneous"], ["Feign Death (ritual)", "Action + 10m", "Touch", "1 hour"], ["Glyph of Warding", "1 hour", "Touch", "Until dispelled or triggered"], ["Clairvoyance", "10 minutes", "1 mile", "Conc. 10 minutes"], ["Sending", "Action", "Unlimited", "Instantaneous"], ["Magic Circle", "1 minute", "10 ft./10 ft. Cylinder", "1 hour"], ["Meld into Stone (ritual)", "Action + 10m", "Touch", "8 hours"], ["Create Food and Water", "Action", "30 ft.", "Instantaneous"], ["Daylight", "Action", "60 ft./60 ft. Sphere", "1 hour"], ["Tongues", "Action", "Touch", "1 hour"], ["Water Walk (ritual)", "Action + 10m", "30 ft.", "1 hour"]]}}, {"h": "", "items": [["Spell list", "★ marks always-prepared spells. The sheet lists every spell available to the class and does not show which of the others are prepared today."]]}, {"h": "Cleric Features", "items": [["Divine Order", "[Thaumaturge] You know one extra cantrip from the Cleric spell list. You also have a +3 bonus to your Arcana and Religion checks."], ["Channel Divinity", "You can channel energy directly from the Outer Planes to fuel magical effects. When you use this class’s Channel Divinity, you can choose which effect to create. You can use this class’s Channel Divinity 2 times per Long Rest, but can regain one expended use after finishing a Short Rest. If your Channel Divinity requires a saving throw, the DC equals your Cleric spell save DC (DC 14). [2 / Long Rest • 1 Action] [Channel Divinity: Divine Spark: 1 Action] [Channel Divinity: Turn Undead: 1 Action]"], ["Disciple of Life", "When a spell you cast with a spell slot restores HP to a creature, that creature regains an additional 2 + the spell slot’s level."], ["Life Domain Spells", "When you reach a Cleric level specified in the Life Domain Spells table, you always have the listed spells prepared."], ["Preserve Life", "As a Magic Action, you can expend a use of your Channel Divinity to restore 25 HP to Bloodied creatures within 30 ft. of yourself (which can include you), and divide the HP among them. This feature can only restore a creature up to half its maximum HP. [Channel Divinity: Preserve Life: 1 Action]"], ["Sear Undead", "Whenever you use Turn Undead, any Undead that fails its saving throw takes 3d8 Radiant damage. This damage doesn’t end the turn effect. [Channel Divinity: Sear Undead: 1 Action]"]]}, {"h": "Human Species Traits", "items": [["Resourceful", "You gain Heroic Inspiration whenever you finish a Long Rest."], ["Skillful", "You gain proficiency in one skill of your choice."], ["Versatile", "You gain an Origin feat of your choice."]]}, {"h": "Feats", "items": [["Ability Score Improvement", "Increase one ability score by 2 or two ability scores by 1."], ["Magic Initiate (Cleric)", "Two Cantrips. You learn two cantrips of your choice from the Cleric spell list. Int., Wis., or Cha. is your spellcasting ability for this feat's spells. Level 1 Spell. Choose a level 1 spell from the Cleric spell list. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have. Spell Change. Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list. Repeatable. You can take this feat more than once, but you must choose a different spell list each time. [Wisdom]"], ["Savage Attacker", "Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target."], ["Soldier Ability Score Improvements", "[Increase three scores (+1 / +1 / +1) •]"]]}, {"h": "Equipment", "items": [["Carried", "Shield, Chain Shirt, Father Baricello's Rosary, Mace, Rapier, Backpack, Father Barichello's Bible, Potion of Healing, Rations ×7, Robe, Blanket, Tinderbox, Lamp, Holy Water"]]}]}, {"name": "Gus (AM-FIU-27)", "sub": "Warforged Artificer 5 · Faction Agent · played by Shane", "ac": "18", "hp": "28 (Hit Dice 5d8)", "speed": "30 ft.", "abil": [10, 14, 10, 16, 12, 13], "props": [["Initiative", "+2"], ["Proficiency Bonus", "+3"], ["Saving Throws", "Str +0, Dex +2, Con +3*, Int +6*, Wis +1, Cha +1 (* proficient)"], ["Senses", "passive Perception 14, Insight 14, Investigation 16"], ["Damage Resistances", "poison; advantage on saves against being poisoned"], ["Proficiencies", "Armor: Light Armor, Medium Armor, Shields; Weapons: Firearms, Martial Weapons, Simple Weapons; Tools: Alchemist's Supplies, Forgery Kit, Smith's Tools, Thieves' Tools, Tinker's Tools"], ["Languages", "Common, Dwarvish, Elvish, Sylvan"], ["Spellcasting", "Int · save DC 14 · attack +6"]], "tonight": [["AC 18", "No fight planned."], ["Steven", "Since EP-07 he gives his name as Steven."], ["EP-07", "His standing order: find whoever opened the security. That is Grey."], ["Detect magic", "On the stranger: an aura of illusion, nothing more. {{Detect magic shows the school of a spell affecting a creature.}}"], ["Sheet", "Carried forward from Session 13. Check for a level-up or new spells before play."]], "sections": [{"h": "Skills", "skills": [["Acrobatics", "+2", ""], ["Animal Handling", "+1", ""], ["Arcana", "+6", "P"], ["Athletics", "+0", ""], ["Deception", "+1", ""], ["History", "+3", ""], ["Insight", "+4", "P"], ["Intimidation", "+1", ""], ["Investigation", "+6", "P"], ["Medicine", "+1", ""], ["Nature", "+3", ""], ["Perception", "+4", "P"], ["Performance", "+1", ""], ["Persuasion", "+1", ""], ["Religion", "+3", ""], ["Sleight of Hand", "+2", ""], ["Stealth", "+2", ""], ["Survival", "+1", ""]]}, {"h": "Attacks", "table": {"head": ["Attack", "Hit", "Damage", "Notes"], "rows": [["Crossbow, Light", "+5", "1d8+2", "Piercing Simple, Ammunition, Loading, Range, Two-Handed, Slow, Range (80/320)"], ["Dagger", "+5", "1d4+2", "Piercing Simple, Finesse, Light, Thrown, Nick, Range (20/60)"], ["Spear", "+3", "1d6", "Piercing Simple, Thrown, Versatile, Sap, Range (20/60)"], ["Shocking Grasp", "+6", "2d8", "Lightning V/S"], ["Unarmed Strike", "+3", "1", "Bludgeoning"]]}}, {"h": "Spells · Cantrips", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Acid Splash", "Action", "60 ft.", "Instantaneous"], ["Shocking Grasp", "Action", "Touch", "Instantaneous"]]}}, {"h": "Spells · 1st level · 4 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Tasha's Caustic Brew", "Action", "Self/30 ft. Line", "Conc. 1 minute"], ["Sanctuary", "Bonus", "30 ft.", "1 minute"], ["Detect Magic (ritual)", "Action", "Self/30 ft. Sphere", "Conc. 10 minutes"], ["Snare", "1m", "Touch", "8 hours"], ["Grease", "Action", "60 ft./10 ft. Square", "1 minute"], ["★ Shield", "Reaction", "Self", "1 round"], ["★ Heroism", "Action", "Touch", "Conc. 1 minute"], ["Alarm (ritual)", "1 min (ritual)", "30 ft.", "8 hours"], ["Cure Wounds", "Action", "Touch", "Instantaneous"], ["Disguise Self", "Action", "Self", "1 hour"], ["Expeditious Retreat", "Bonus", "Self", "Conc. 10 minutes"], ["Faerie Fire", "Action", "60 ft./20 ft. Cube", "Conc. 1 minute"], ["False Life", "Action", "Self", "1 hour"], ["Feather Fall", "Reaction", "60 ft.", "1 minute"], ["Identify (ritual)", "1 min (ritual)", "Touch", "Instantaneous"], ["Jump", "Action", "Touch", "1 minute"], ["Longstrider", "Action", "Touch", "1 hour"], ["Purify Food and Drink (ritual)", "Action + 10m", "10 ft./5 ft. Sphere", "Instantaneous"], ["Absorb Elements", "Reaction", "Self", "1 round"], ["Catapult", "Action", "60 ft.", "Instantaneous"]]}}, {"h": "Spells · 2nd level · 2 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["★ Warding Bond", "Action", "Touch", "1 hour"], ["★ Branding Smite", "Bonus", "Self", "Conc. 1 minute"], ["Lesser Restoration", "Bonus", "Touch", "Instantaneous"], ["Protection from Poison", "Action", "Touch", "1 hour"], ["Aid", "Action", "30 ft.", "8 hours"], ["Alter Self", "Action", "Self", "Conc. 1 hour"], ["Arcane Lock", "Action", "Touch", "Until dispelled"], ["Blur", "Action", "Self", "Conc. 1 minute"], ["Continual Flame", "Action", "Touch", "Until dispelled"], ["Darkvision", "Action", "Touch", "8 hours"], ["Enhance Ability", "Action", "Touch", "Conc. 1 hour"], ["Enlarge/Reduce", "Action", "30 ft.", "Conc. 1 minute"], ["Heat Metal", "Action", "60 ft.", "Conc. 1 minute"], ["Invisibility", "Action", "Touch", "Conc. 1 hour"], ["Levitate", "Action", "60 ft.", "Conc. 10 minutes"], ["Magic Mouth (ritual)", "1 min (ritual)", "30 ft.", "Until dispelled"], ["Magic Weapon", "Bonus", "Touch", "Conc. 1 hour"], ["Pyrotechnics", "Action", "60 ft./5 ft. Cube", "Instantaneous"], ["Rope Trick", "Action", "Touch", "1 hour"], ["See Invisibility", "Action", "Self", "1 hour"], ["Skywrite (ritual)", "Action + 10m", "Sight", "Conc. 1 hour"], ["Spider Climb", "Action", "Touch", "Conc. 1 hour"], ["Web", "Action", "60 ft./20 ft. Cube", "Conc. 1 hour"]]}}, {"h": "", "items": [["Spell list", "★ marks always-prepared spells. The sheet lists every spell available to the class and does not show which of the others are prepared today."]]}, {"h": "Artificer Features", "items": [["Magical Tinkering", "Imbue a Tiny nonmagical object with a magical property of your choice: 5ft. radius light, up to 6 second long recorded message, emits odor or nonverbal sound, static visual effect including up to 25 words of text. You can affect a maximum of 3 objects at a time. [3 / Other • 1 Action]"], ["Spellcasting", "You can cast prepared artificer spells using INT as your spellcasting modifier (Spell DC 14, Spell Attack +6) and prepared artificer spells as rituals if they have the ritual tag. You must have a spellcasting focus, specifically thieves’ tools or some kind of artisan’s tool, in hand when you cast any spell with this feature."], ["Infuse Item", "Whenever you finish a long rest, you can touch up to 2 nonmagical objects, imbuing each of them with one of your artificer infusions, turning it into a magic item. You can attune yourself to the item the instant you infuse it, or you can forgo attunement so that someone else can attune to the item. Your infusion remains in an item indefinitely, but when you die, the infusion vanishes after 3 days. The infusion also vanishes if you give up your knowledge of the infusion or you exceed your maximum number of infusions. [2 / Other • 1 Action]"], ["Artificer Infusions", "You have invented numerous magical infusions that rapidly create magic items. Each infusion tells you the type of item that can receive it and if the resulting magic item requires attunement. Some infusions specify a minimum artificer level, and unless an infusion’s description says otherwise, you can’t learn it more than once."], ["Artificer Specialist", "The type of specialist are: [Battle Smith]"], ["The Right Tool for the Job", "With thieves’ tools or artisan’s tools in hand, you can magically create one set of artisan’s tools in an unoccupied space within 5 feet of you. This creation requires 1 hour of uninterrupted work, which can coincide with a short or long rest. Though the product of magic, the tools are nonmagical, and they vanish when you use this feature again. [1 Hour]"], ["Tool Proficiency", "You gain proficiency with smith’s tools. If you already have this proficiency, you gain proficiency with one other type of artisan’s tools of your choice."], ["Battle Smith Spells", "You always have certain spells prepared after you reach particular levels in this class, as shown in the Battle Smith Spells table."], ["Battle Ready", "You gain proficiency with martial weapons and when you attack with a magic weapon, you can use your Intelligence modifier, instead of Strength or Dexterity modifier, for the attack and damage rolls."], ["Steel Defender", "You have created a Steel Defender, that obeys your commands. In combat, the steel defender shares your initiative count, but it takes its turn immediately after yours. It can move and use its reaction on its own, but the only action it takes on its turn is the Dodge action. If you expend your bonus action, you can command it to take an action from its stat block, or some other action. [30 / Other • 1 Action]"], ["Extra Attack", "You can attack twice, rather than once, whenever you take the Attack action on your turn."]]}, {"h": "Warforged Species Traits", "items": [["Constructed Resilience", "You have advantage on saving throws against being poisoned, and you have resistance to poison damage. You don’t need to eat, drink, or breathe. You are immune to disease. You don’t need to sleep, and magic can’t put you to sleep."], ["Sentry’s Rest", "When you take a long rest, you must spend at least six hours in an inactive, motionless state, rather than sleeping. In this state, you appear inert, but it doesn’t render you unconscious, and you can see and hear as normal."], ["Integrated Protection", "You gain a +1 bonus to Armor Class. To don or doff armor other than a shield takes 1 hour, and you must be proficient with the armor. While you live, your incorporated armor can’t be removed from your body against your will."]]}, {"h": "Feats", "items": [["War Caster", "You have advantage on CON saving throws that you make to maintain your concentration on a spell when you take damage. You can perform the somatic components of spells even when you have weapons or a shield in one or both hands. You can use your reaction to make an opportunity attack to cast a spell that has a casting time of 1 action and targets only that creature. [1 Reaction]"]]}, {"h": "Equipment", "items": [["Carried", "Scale Mail, Dagger, Spear, Crossbow, Light, Crossbow Bolts ×20, Backpack, Clothes, Common, Thieves' Tools, Crowbar, Hammer, Piton ×10, Rations (1 day) ×10, Rope, Hempen (50 feet), Tinderbox, Torch ×10, Waterskin"]]}]}, {"name": "Princess Timbit", "sub": "Custom Lineage (catfolk) Druid 5 · Noble · played by Ally", "ac": "11", "hp": "28 (Hit Dice 5d8)", "speed": "30 ft.", "abil": [8, 13, 10, 14, 12, 17], "props": [["Initiative", "+1"], ["Proficiency Bonus", "+3"], ["Saving Throws", "Str -1, Dex +1, Con +0, Int +5*, Wis +4*, Cha +3 (* proficient)"], ["Senses", "Darkvision 60 ft., passive Perception 14, Insight 11, Investigation 12"], ["Proficiencies", "Armor: Light Armor, Shields; Weapons: Simple Weapons; Tools: Herbalism Kit, Playing Card Set"], ["Languages", "Common, Druidic, Undercommon"], ["Spellcasting", "Wis · save DC 12 · attack +4"]], "tonight": [["AC 11 · grapple DC 15", "A guard's grab: Strength (−1) or Dexterity (+1) save, her choice. Escape: an action, Athletics −1 or Acrobatics +1, against DC 15."], ["Fiery Teleportation", "Her wildfire spirit (an action and a use of Wild Shape to summon) teleports itself and willing creatures within 5 feet up to 15 feet. Each creature within 5 feet of the space it left: DC 12 Dexterity save or 1d6 + 3 fire. A teleport ends a grapple. {{Circle of Wildfire, as on her sheet.}}"], ["Wild Shape", "Bonus action. A Tiny form is still grappled, and a Medium guard drags a Tiny creature at no extra cost. {{Grappled condition, 2024 rules.}}"], ["On her list", "Charm Person, Hold Person, Entangle, Fog Cloud, Pass without Trace, Enlarge/Reduce. Check which are prepared."], ["The debt", "The Crown owes her, in front of witnesses."], ["Sheet", "Carried forward from Session 13. Check for a level-up or new spells before play."]], "sections": [{"h": "Skills", "skills": [["Acrobatics", "+1", ""], ["Animal Handling", "+1", ""], ["Arcana", "+6", "P"], ["Athletics", "−1", ""], ["Deception", "+3", ""], ["History", "+5", "P"], ["Insight", "+1", ""], ["Intimidation", "+3", ""], ["Investigation", "+2", ""], ["Medicine", "+1", ""], ["Nature", "+3", ""], ["Perception", "+4", "P"], ["Performance", "+3", ""], ["Persuasion", "+6", "P"], ["Religion", "+2", ""], ["Sleight of Hand", "+1", ""], ["Stealth", "+1", ""], ["Survival", "+1", ""]]}, {"h": "Attacks", "table": {"head": ["Attack", "Hit", "Damage", "Notes"], "rows": [["Shillelagh", "+4", "1d10+1", "Bludgeoning D: 1m, V/S/M"], ["Eldritch Blast", "+6", "1d10", "Force, two beams, V/S"], ["Poison Spray", "+4", "2d12", "Poison V/S"], ["Unarmed Strike", "+2", "0", "Bludgeoning"]]}}, {"h": "Spells · Cantrips", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Shillelagh", "Bonus", "Self", "1 minute"], ["Spare the Dying", "Action", "15 ft.", "Instantaneous"], ["Guidance", "Action", "Touch", "Conc. 1 minute"], ["Resistance", "Action", "Touch", "Conc. 1 minute"], ["Control Flames", "Action", "60 ft./5 ft. Cube", "Instantaneous"], ["Eldritch Blast", "Action", "240 ft.", "Instantaneous"], ["Poison Spray", "Action", "60 ft.", "Instantaneous"]]}}, {"h": "Spells · 1st level · 4 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Faerie Fire", "Action", "60 ft./20 ft. Cube", "Conc. 1 minute"], ["Protection from Evil and Good", "Action", "Touch", "Conc. 10 minutes"], ["Beast Bond", "Action", "Touch", "Conc. 10 minutes"], ["★ Cure Wounds", "Action", "Touch", "Instantaneous"], ["★ Burning Hands", "Action", "Self/15 ft. Cone", "Instantaneous"], ["Absorb Elements", "Reaction", "Self", "1 round"], ["Earth Tremor", "Action", "10 ft.", "Instantaneous"], ["Ice Knife", "Action", "120 ft./5 ft. Sphere", "Instantaneous"], ["Animal Friendship", "Action", "30 ft.", "24 hours"], ["Fog Cloud", "Action", "120 ft./20 ft. Sphere", "Conc. 1 hour"], ["Purify Food and Drink (ritual)", "Action + 10m", "10 ft./5 ft. Sphere", "Instantaneous"], ["Goodberry", "Action", "Self", "24 hours"], ["Charm Person", "Action", "30 ft.", "1 hour"], ["Jump", "Bonus", "Touch", "1 minute"], ["Longstrider", "Action", "Touch", "1 hour"], ["★ Speak with Animals (ritual)", "Action", "Self", "10 minutes"], ["Create or Destroy Water", "Action", "30 ft./30 ft. Cube", "Instantaneous"], ["Detect Poison and Disease (ritual)", "Action + 10m", "Self/30 ft. Sphere", "Conc. 10 minutes"], ["Detect Magic (ritual)", "Action + 10m", "Self/30 ft. Sphere", "Conc. 10 minutes"], ["Healing Word", "Bonus", "60 ft.", "Instantaneous"], ["Thunderwave", "Action", "Self/15 ft. Cube", "Instantaneous"], ["Entangle", "Action", "90 ft./20 ft. Square", "Conc. 1 minute"], ["Find Familiar (Wild Companion)", "Action", "10 ft.", "Instantaneous"]]}}, {"h": "Spells · 2nd level · 3 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["Find Traps", "Action", "120 ft.", "Instantaneous"], ["Summon Beast", "Action", "90 ft.", "Conc. 1 hour"], ["Augury (ritual)", "1m", "Self", "Instantaneous"], ["Enlarge/Reduce", "Action", "30 ft.", "Conc. 1 minute"], ["★ Flaming Sphere", "Action", "60 ft./5 ft. Sphere", "Conc. 1 minute"], ["★ Scorching Ray", "Action", "240 ft.", "Instantaneous"], ["Dust Devil", "Action", "60 ft./5 ft. Cube", "Conc. 1 minute"], ["Earthbind", "Action", "300 ft.", "Conc. 1 minute"], ["Skywrite (ritual)", "Action + 10m", "Sight", "Conc. 1 hour"], ["Warding Wind", "Action", "Self/10 ft. Sphere", "Conc. 10 minutes"], ["Aid", "Action", "30 ft.", "8 hours"], ["Pass without Trace", "Action", "Self/30 ft. Emanation", "Conc. 1 hour"], ["Animal Messenger (ritual)", "Action + 10m", "30 ft.", "24 hours"], ["Flame Blade", "Bonus", "Self", "Conc. 10 minutes"], ["Barkskin", "Bonus", "Touch", "1 hour"], ["Beast Sense (ritual)", "Action + 10m", "Touch", "Conc. 1 hour"], ["Protection from Poison", "Action", "Touch", "1 hour"], ["Locate Animals or Plants (ritual)", "Action + 10m", "Self", "Instantaneous"], ["Locate Object", "Action", "Self", "Conc. 10 minutes"], ["Lesser Restoration", "Bonus", "Touch", "Instantaneous"], ["Continual Flame", "Action", "Touch", "Until dispelled"], ["Spike Growth", "Action", "150 ft./20 ft. Sphere", "Conc. 10 minutes"], ["Darkvision", "Action", "Touch", "8 hours"], ["Moonbeam", "Action", "120 ft./5 ft. Cylinder", "Conc. 1 minute"], ["Gust of Wind", "Action", "Self", "Conc. 1 minute"], ["Heat Metal", "Action", "60 ft.", "Conc. 1 minute"], ["Hold Person", "Action", "60 ft.", "Conc. 1 minute"], ["Enhance Ability", "Action", "Touch", "Conc. 1 hour"]]}}, {"h": "Spells · 3rd level · 2 slots", "table": {"head": ["Spell", "Time", "Range", "Duration"], "rows": [["★ Revivify", "Action", "Touch", "Instantaneous"], ["★ Plant Growth", "Action", "150 ft./100 ft. Sphere", "Instantaneous"], ["Call Lightning", "Action", "120 ft./60 ft. Cylinder", "Conc. 10 minutes"], ["Conjure Animals", "Action", "60 ft.", "Conc. 10 minutes"], ["Erupting Earth", "Action", "120 ft./20 ft. Cube", "Instantaneous"], ["Sleet Storm", "Action", "150 ft./40 ft. Cylinder", "Conc. 1 minute"], ["Dispel Magic", "Action", "120 ft.", "Instantaneous"], ["Aura of Vitality", "Action", "Self/30 ft. Emanation", "Conc. 1 minute"], ["Protection from Energy", "Action", "Touch", "Conc. 1 hour"], ["Summon Fey", "Action", "90 ft.", "Conc. 1 hour"], ["Elemental Weapon", "Action", "Touch", "Conc. 1 hour"], ["Flame Arrows", "Action", "Touch", "Conc. 1 hour"], ["Tidal Wave", "Action", "120 ft.", "Instantaneous"], ["Wall of Water", "Action", "60 ft.", "Conc. 10 minutes"], ["Freedom of the Waves", "Action", "120 ft./10 ft. Cylinder", "Instantaneous"], ["Wind Wall", "Action", "120 ft.", "Conc. 1 minute"], ["Daylight", "Action", "60 ft./60 ft. Sphere", "1 hour"], ["Speak with Plants", "Action", "Self", "10 minutes"], ["Feign Death (ritual)", "Action + 10m", "Touch", "1 hour"], ["Meld into Stone (ritual)", "Action + 10m", "Touch", "8 hours"], ["Water Breathing (ritual)", "Action + 10m", "30 ft.", "24 hours"], ["Water Walk (ritual)", "Action + 10m", "30 ft.", "1 hour"]]}}, {"h": "", "items": [["Spell list", "★ marks always-prepared spells. The sheet lists every spell available to the class and does not show which of the others are prepared today."]]}, {"h": "Wildfire Spirit", "items": [["Summon", "Action, one use of Wild Shape. AC 13, 30 hit points, speed 30 ft., fly 30 ft. (hover). Appearing: each creature within 10 feet, DC 12 Dexterity save or 2d6 fire. Acts after her turn; bonus action to command it."], ["Flame Seed", "Ranged +4, 60 ft. Hit: 1d6 + 3 fire."], ["Fiery Teleportation", "The spirit and each willing creature within 5 feet teleport up to 15 feet. Creatures within 5 feet of the space it left: DC 12 Dexterity save or 1d6 + 3 fire."]]}, {"h": "Druid Features", "items": [["Druidic", "You know Druidic and always have Speak with Animals prepared. You can use Druidic to leave hidden message. You and others who know Druidic automatically spot such a message. Others spot the message’s presence with a successful DC 15 Intelligence (Investigation) check but can’t decipher it without magic. [Leave Druidic Message: Special]"], ["Primal Order", "You have dedicated yourself to one of the sacred roles. [Magician] You know one extra cantrip from the Druid spell list. You also gain a +1 bonus to Intelligence (Arcana or Nature) checks."], ["Wild Shape", "As a Bonus Action, you shape-shift into a Beast form that you have learned for this feature. You stay in that form for 2 hours or until you use Wild Shape again, have the Incapacitated condition, or die. You can also leave the form early as a Bonus Action. You can use Wild Shape 2 times per Long Rest, and regain one expended use after finishing a Short Rest. You are able to learn a number of Beast forms as outlined below, and whenever you finish a Long Rest, you can replace one of your known forms with another eligible form. • Level 2: You know 4 four Beast Forms with a max CR of 1/4 that lack a Fly Speed. • Level 4: You know 6 four Beast Forms with a max CR of 1/2 that lack a Fly Speed. • Level 8 You know 8 four Beast Forms with a max CR of 1 and can adopt a form that has a Fly Speed. [2 / Long Rest • 1 Bonus Action]"], ["Wild Companion", "As a Magic action, you can expend a spell slot or a use of Wild Shape to cast Find Familiar without Material components. When you cast the spell in this way, the familiar is Fey and disappears when you finish a Long Rest."], ["Circle Spells", "You have formed a bond with a wildfire spirit, a primal being of creation and destruction. Your link with this spirit grants you access to some spells when you reach certain levels in this class, as shown on the Circle of Wildfire Spells table."], ["Summon Wildfire Spirit", "As an action, you can expend one use of your Wild Shape feature to summon your wildfire spirit, rather than assuming a beast form. Each creature within 10 ft. of the spirit (other than you) when it appears must succeed on a Dex saving throw (DC 12) or take 2d6 fire damage. The spirit manifests for 1 hour, until it is reduced to 0 hit points, until you summon the spirit again, or until you die. [1 Action] [Summon Wildfire Spirit: Command: 25 / Other • 1] Bonus Action"], ["Wild Resurgence", "Once on each of your turns, if you have no uses of Wild Shape left, you can give yourself one use by expending a spell slot (no action required). In addition, you can expend one use of Wild Shape (no action required) to give yourself a level 1 spell slot, but you can’t do so again until you finish a Long Rest."]]}, {"h": "Custom Lineage Species Traits", "items": [["Variable Trait", "[Darkvision] Darkvision with a range of 60 ft."]]}, {"h": "Feats", "items": [["Magic Initiate (Druid)", "Two Cantrips. You learn two cantrips of your choice from the Druid spell list. Int., Wis., or Cha. is your spellcasting ability for this feat's spells. Level 1 Spell. Choose a level 1 spell from the Druid spell list. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have. Spell Change. Whenever you gain a new level, you can replace one of the spells you chose for this feat ADDITIONAL FEATURES & TRAITS ADDITIONAL EQUIPMENT with a different spell of the same level from the chosen spell list. Repeatable. You can take this feat more than once, but you must choose a different spell list each time. [Charisma]"], ["Spell Sniper", "When you cast a spell that requires you to make an attack roll, the spell’s range is doubled. Your ranged spell attacks ignore half cover and three-quarters cover. You learn one cantrip that requires an attack roll from a chosen spell list. Your spellcasting ability for this cantrip depends on the spell list you chose from. [Charisma - Bard, Sorcerer, Warlock] Your spellcasting ability for this cantrip is Charisma."]]}, {"h": "Equipment", "items": [["Carried", "Signet Ring"]]}]}];
+const SBSHORT=["Guard", "Jared", "Corvane", "Belaskro", "Gabriele", "Gus", "Timbit"];
+const CMB0=[{"id": "tim", "name": "Timbit", "side": "party", "init": 0, "inCombat": true, "hp": 28, "maxHp": 28, "ac": 11, "atk": "Spells DC 12 · Eldritch Blast +6 ×2", "res": [], "cond": []}, {"id": "g1", "name": "Guard 1", "side": "guard", "init": 0, "inCombat": true, "hp": 112, "maxHp": 112, "ac": 16, "atk": "Grapple DC 15 ×3 · Shield Bash DC 15", "res": [], "cond": [], "roll": "g1", "note": "her door"}, {"id": "g2", "name": "Guard 2", "side": "guard", "init": 0, "inCombat": true, "hp": 112, "maxHp": 112, "ac": 16, "atk": "Grapple DC 15 ×3 · Shield Bash DC 15", "res": [], "cond": [], "roll": "g2", "note": "her door"}, {"id": "g3", "name": "Guard 3", "side": "guard", "init": 0, "inCombat": false, "hp": 112, "maxHp": 112, "ac": 16, "atk": "Grapple DC 15 ×3 · Shield Bash DC 15", "res": [], "cond": [], "roll": "g3", "note": "solarium"}, {"id": "g4", "name": "Guard 4", "side": "guard", "init": 0, "inCombat": false, "hp": 112, "maxHp": 112, "ac": 16, "atk": "Grapple DC 15 ×3 · Shield Bash DC 15", "res": [], "cond": [], "roll": "g4", "note": "solarium"}, {"id": "gab", "name": "Gabriele", "side": "party", "init": 0, "inCombat": false, "hp": 33, "maxHp": 33, "ac": 15, "atk": "Mace +3 · spells DC 14", "res": [], "cond": []}, {"id": "bel", "name": "Belaskro", "side": "party", "init": 0, "inCombat": false, "hp": 32, "maxHp": 32, "ac": 15, "atk": "Crossbow +8 · Whip +6", "res": [], "cond": []}, {"id": "gus", "name": "Gus", "side": "party", "init": 0, "inCombat": false, "hp": 28, "maxHp": 28, "ac": 18, "atk": "Shocking Grasp +6 · Crossbow +5", "res": [["poison", "R"]], "cond": []}, {"id": "jar", "name": "Jared", "side": "ally", "init": 0, "inCombat": false, "hp": 9, "maxHp": 9, "ac": 15, "atk": "Rapier +3 · Dodges", "res": [], "cond": [], "roll": "jared"}];
+const ICONS={"eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/> <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/> <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/> <path d=\"m2 2 20 20\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","ear-off":"<path d=\"M6 18.5a3.5 3.5 0 1 0 7 0c0-1.57.92-2.52 2.04-3.46\"/> <path d=\"M6 8.5c0-.75.13-1.47.36-2.14\"/> <path d=\"M8.8 3.15A6.5 6.5 0 0 1 19 8.5c0 1.63-.44 2.81-1.09 3.76\"/> <path d=\"M12.5 6A2.5 2.5 0 0 1 15 8.5M10 13a2 2 0 0 0 1.82-1.18\"/> <line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"/>","ghost":"<path d=\"M15 10v1\"/> <path d=\"M7.528 20.472a1.6 1.6 0 012.277 0l1.057 1.056a1.6 1.6 0 002.276 0l1.057-1.056a1.6 1.6 0 012.277 0l1.114 1.114a1.4 1.4 0 002.414-1V10a8 8 0 00-16 0v10.586a1.4 1.4 0 002.414 1z\"/> <path d=\"M9 10v1\"/>","grab":"<path d=\"M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4\"/> <path d=\"M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5\"/> <path d=\"M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M4.929 4.929 19.07 19.071\"/>","circle-dashed":"<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>","zap-off":"<path d=\"M10.768 5.111 13.44 2.44a1.5 1.5 0 012.474 1.561l-1.633 4.625\"/> <path d=\"m18.889 13.232.672-.672A1.5 1.5 0 0018.5 10h-2.844\"/> <path d=\"m2 2 20 20\"/> <path d=\"m7.94 7.94-3.5 3.499A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l5.5-5.5\"/>","mountain":"<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>","biohazard":"<circle cx=\"12\" cy=\"11.9\" r=\"2\"/> <path d=\"M6.7 3.4c-.9 2.5 0 5.2 2.2 6.7C6.5 9 3.7 9.6 2 11.6\"/> <path d=\"m8.9 10.1 1.4.8\"/> <path d=\"M17.3 3.4c.9 2.5 0 5.2-2.2 6.7 2.4-1.2 5.2-.6 6.9 1.5\"/> <path d=\"m15.1 10.1-1.4.8\"/> <path d=\"M16.7 20.8c-2.6-.4-4.6-2.6-4.7-5.3-.2 2.6-2.1 4.8-4.7 5.2\"/> <path d=\"M12 13.9v1.6\"/> <path d=\"M13.5 5.4c-1-.2-2-.2-3 0\"/> <path d=\"M17 16.4c.7-.7 1.2-1.6 1.5-2.5\"/> <path d=\"M5.5 13.9c.3.9.8 1.8 1.5 2.5\"/>","arrow-down-to-line":"<path d=\"M12 17V3\"/> <path d=\"m6 11 6 6 6-6\"/> <path d=\"M19 21H5\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/> <path d=\"M20 2v4\"/> <path d=\"M22 4h-4\"/> <circle cx=\"4\" cy=\"20\" r=\"2\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","battery-low":"<path d=\"M22 14v-4\"/> <path d=\"M6 14v-4\"/> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>","brain":"<path d=\"M12 18V5\"/> <path d=\"M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4\"/> <path d=\"M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294\"/> <path d=\"M17.996 5.125a4 4 0 012.526 5.77\"/> <path d=\"M18 18a4 4 0 002-7.465\"/> <path d=\"M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517\"/> <path d=\"M6 18a4 4 0 01-2-7.465\"/> <path d=\"M6.004 5.125a4 4 0 00-2.526 5.77\"/>","skull":"<path d=\"m12.5 17-.5-1-.5 1h1z\"/> <path d=\"M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z\"/> <circle cx=\"15\" cy=\"12\" r=\"1\"/> <circle cx=\"9\" cy=\"12\" r=\"1\"/>","droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","crosshair":"<circle cx=\"12\" cy=\"12\" r=\"10\"/> <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\"/> <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\"/> <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\"/> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\"/>","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/> <path d=\"M6.453 15h11.094\"/> <path d=\"M8.5 2h7\"/>","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","snowflake":"<path d=\"m10 20-1.25-2.5L6 18\"/> <path d=\"M10 4 8.75 6.5 6 6\"/> <path d=\"m14 20 1.25-2.5L18 18\"/> <path d=\"m14 4 1.25 2.5L18 6\"/> <path d=\"m17 21-3-6h-4\"/> <path d=\"m17 3-3 6 1.5 3\"/> <path d=\"M2 12h6.5L10 9\"/> <path d=\"m20 10-1.5 2 1.5 2\"/> <path d=\"M22 12h-6.5L14 15\"/> <path d=\"m4 10 1.5 2L4 14\"/> <path d=\"m7 21 3-6-1.5-3\"/> <path d=\"m7 3 3 6h4\"/>","zap":"<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>"};
+const CONDS=[["Blinded","eye-off"],["Charmed","heart"],["Deafened","ear-off"],["Frightened","ghost"],["Grappled","grab"],["Incapacitated","ban"],["Invisible","circle-dashed"],["Paralyzed","zap-off"],["Petrified","mountain"],["Poisoned","biohazard"],["Prone","arrow-down-to-line"],["Restrained","link"],["Stunned","sparkles"],["Unconscious","moon"],["Exhaustion","battery-low"],["Concentration","brain"],["Kissed","skull"],["Bleeding","droplets"],["Marked","crosshair"]];
+const CI={};CONDS.forEach(c=>CI[c[0]]=c[1]);
+const RESI=[["poison","flask-conical"],["fire","flame"],["cold","snowflake"],["lightning","zap"],["radiant","sun"],["necrotic","skull"],["psychic","brain"]];
+const RWORD={R:"Resistant to",I:"Immune to",V:"Vulnerable to"};
+const PCN={bel:"Belaskro",gab:"Gabriele",gus:"Gus",tim:"Timbit"};
+const PCO=["bel","gab","gus","tim"];
+const TABN=["1 · Gus","2 · Corvane","3 · Embassy","4 · Send-off"];
+
+/* Each movement is one planned scene from the Session planner (S14 tab), in Tom's running order.
+   flow cards: k kind, t title, c cue, x text, must (a must-drop), via [decision id, option] when it sits under one option,
+   opt for a decision: [label, leads to (title) or what happens], crit for a critical decision. */
+const MOVES=[
+{t:"Gus and the stranger",k:"Roleplay · 20 to 30 min · the night of the gala",lead:["gus"],
+ sit:"Picks up the Session 13 cut to black. As the house empties, the stranger fell into step with Gus: “Fine weather for the season.” Gus answered: “Every season has weather.” The stranger is Vigil behind a new face. One aimed question at a time, then silence.",
+ purpose:"Is he a Steven, or is he Gus?",
+ opens:"",
+ who:{gus:[1,"Alone with the stranger. Since EP-07 he gives his name as Steven. Let Shane take all the silence he needs."],
+      bel:[0,"Off stage, upstairs with Corvane and Cassian. Keep Justin listening."],
+      gab:[0,"Off stage, with Timbit at the Meow Embassy as her bodyguard."],
+      tim:[0,"Off stage, confined to her room, plotting escape."]},
+ any:[{k:"reveal",t:"A broken handler link can never be reinstated",c:"He asks about Wrent, or wants Wrent as his handler",x:"Wrent lives, and Wrent cannot be his handler. Once a link is broken, the magic can never follow that path again."}],
+ flow:[
+  {id:"code",k:"entrance",t:"Vigil speaks the codewords",c:"Vigil says “Fine weather for the season”",x:"What happened tonight, why Gus was chosen (he was watched, and showed untapped potential), and the fix he is in now.",must:1},
+  {id:"steven",k:"complication",t:"I am Steven",c:"Gus says he is Steven",x:"If he is not a Gus, then he is a Steven. A Steven must follow orders; a Gus is free to make his own. What is in a name, and how it defines a thing."},
+  {id:"sg",k:"decision",crit:1,t:"Steven or Gus?",c:"The order is given, or Vigil asks “Which of you is reporting?”",x:"A Steven follows orders, so if he refuses or balks he cannot be one. A Steven cannot ask why, or keep a conscience. “What can a Gus do?” Then silence, for as long as Shane needs. If he stalls: “A Gus can say he is Steven. Can a Steven say he is Gus?”",must:1,
+   opt:[["Refuses, or balks","Continue with your orders"],["Decides he is a Gus","Continue with your orders"],["Insists he is a Steven, and obeys","To the Sanctuary"]]},
+  {id:"cont",k:"exit",t:"Continue with your orders",via:["sg",[0,1]],c:"He refuses the order, or decides he is a Gus",x:"He is free by choice. Vigil: “Then continue.” He leaves him there with no orders. What does he do first?"},
+  {id:"sanct",k:"exit",t:"To the Sanctuary",via:["sg",[2]],c:"He insists he is a Steven, and obeys",x:"He reports for refurbishment and reassignment. Gus “dies”. He is not at breakfast."}],
+ st:{gus:["Steven or Gus: follow orders, or make his own.",["Since EP-07 he gives his name as Steven, the name every Marshal Intelligence unit uses.","Wrent named him from the G-U-S left on his serial plate, and treated him as a partner, not a tool.","Wrent lifted a hand to him across the ballroom, the way he does when he has it handled.","Belaskro is his conscience, by Wrent's order.","He ordered roadblocks for Grey, and wants to hear whether Grey is taken dead or alive."]]},
+ pen:[["Shane","The stranger walks at exactly your pace and has not looked at you once. What does Gus notice about how this man moves?","When the man says “Steven”, what happens inside Gus that he has no word for?"],
+      ["Shane","Wrent named you from three letters on a scratched plate. What did he do that day that Gus still turns over?"],
+      ["Anyone","The great house is emptying into the dark, and nobody is going home happy. What do you see on the steps that shows it?"]]},
+
+{t:"Breakfast with Corvane",k:"Roleplay · 30 to 40 min · dawn, the sunroom",lead:["bel"],
+ sit:"The morning after the gala, in the sunroom. Corvane asks what Belaskro wanted to say about his father and sister. He already knows: his spies in Shadowvale told him long ago. The offer at the gala was a test. What Belaskro tells him decides what Corvane tells Belaskro.",
+ purpose:"Will Belaskro trust Corvane with the truth, and earn Corvane's trust in return?",
+ opens:"The servant leads you down to the sunroom. Dawn comes flat through the glass, and the table is laid for two. Your uncle is already seated. He has not slept, and his knuckles are still raw from the hammer.|He pours your tea himself and sends the servant out. “Sit, nephew. Eat. We have things to talk about.”",
+ sense:[["See","raw knuckles, breakfast for two, the morning papers folded and unread, a guard outside Cassian's door"],["Hear","the manor waking, a carriage in the yard, Corvane's spoon against his cup"],["Smell","fresh bread, strong tea, coal smoke from the city"],["Going on","the house is still cleaning up after the gala; there are guards at every door"]],
+ who:{bel:[1,"Alone with his uncle over breakfast. Corvane watches him, not his cup."],
+      gus:[0,"In the room, if he is still Gus. He can watch Corvane, and has his own order to find Grey. If he went to the Sanctuary, he is not here."],
+      gab:[0,"Off stage, at the Meow Embassy. Scene 3."],
+      tim:[0,"Off stage, under guard at the Meow Embassy. Scene 3."]},
+ any:[],
+ flow:[
+  {id:"wake",k:"entrance",t:"Waited On",c:"Gus's scene ends",x:"Belaskro wakes at the crack of dawn to a servant laying out clothes and a bath. Breakfast with his uncle in the sunroom within the half-candle mark."},
+  {id:"brawl",k:"reveal",t:"Ballad brawls turn deadly",c:"Over breakfast",x:"The Unbowed read the night as a win. Ballad brawls in the poor quarter have turned deadly.",must:1},
+  {id:"test",k:"decision",t:"The test: does Belaskro tell him?",c:"Corvane says he will send for Aldous and Sloane",x:"“I'll send to Shadowvale for your father and Sloane today. They can find Grey.” He already knows they are gone. He watches Belaskro, not his cup.",must:1,
+   opt:[["Tells him","Corvane already knew"],["Keeps it back","Corvane lets it pass"]]},
+  {id:"knew",k:"beat",t:"Corvane already knew",via:["test",[0]],c:"Belaskro tells him",x:"“I know. I have known since the day it happened.” His spies have watched Shadowvale for twenty years. The grief is real, but old. Tears, then quiet. “Why did you wait to tell me?” Any honest answer will do."},
+  {id:"plan",k:"reveal",t:"The family plan",via:["test",[0]],c:"Belaskro told him the truth",x:"Politics; the Queen clearing the field for Elias; Silverglass and the bad rune; the prince with no spark; the crown for Cassian and the house, and walls, wards and grain for Shadowvale. “You wear a Marshal's badge, and I'm telling you all of this anyway.” Script view.",must:1},
+  {id:"vantry",k:"reveal",t:"Vantry was mine",via:["test",[0]],c:"Belaskro brings up the Pyreborn or Vantry",x:"Only if Justin raises it. “I won't insult you. Vantry was mine.” The shield blast was another building; Sabine has her own workshop. “When you can't find her forge, you build your own.”"},
+  {id:"pass",k:"beat",t:"Corvane lets it pass",via:["test",[1]],c:"Belaskro keeps it back",x:"“Then I'll send a rider today.” He sends no one, and says nothing. Only the court's version: the Queen is clearing the field for Elias. No Vantry, no motives, no word about the badge. Give Justin one look to remember.",must:1},
+  {id:"grey",k:"exit",t:"Find me Grey",c:"Corvane has said his piece",x:"“Find me Grey. Alive, if you can manage it.” Timbit has asked Belaskro and Gus to the Meow Embassy this morning. Leads to scene 3."}],
+ st:{bel:["Tell Corvane that Aldous is dead and Sloane missing, or keep it back.",["At the gala he put it off to a private talk.","Corvane called him “my nephew” before every house, and asked him to find who is responsible.","His uncle's crest is on the Pyreborn, and a dying Pyreborn said he looks just like their leader. He has not acted on it.","He held the Hand off Cassian, and knows the Hand never touched him.","He is a deputized Marshal constable.","Aldous: “You're an Aerrowyn now. I'm still just Tich. That's fine by me.”"]]},
+ pen:[["Justin","Corvane pours your tea himself and sends the servant out. What does Belaskro do with his hands while he waits for his uncle to speak?","What did your father say about his brother, the last time he said anything at all?"],
+      ["Justin","Your uncle is waiting on an answer about your father and your sister. What is the real reason Belaskro has not told him?"],
+      ["Shane","Gus stands by the door. What does he record about the Marquis's face that a person would miss?"]]},
+
+{t:"Breakfast at the Meow Embassy",k:"Roleplay · 40 to 50 min · morning, the solarium",lead:["gab","tim"],
+ sit:"Timbit is confined to her rooms, under guard, until Honey Cruller has a name. She told the others to meet outside her quarters in the morning. She is at breakfast in the solarium with Gabriele and Honey Cruller, guards at the doors.",
+ purpose:"A decision for Gabriele, and a chance to bring Honey Cruller round about Timbit.",
+ opens:"",
+ who:{gab:[1,"Timbit's bodyguard, by Honey's leave. Jared comes to take him to Seranthis. Peter's last scene in the city for a while."],
+      tim:[1,"Under guard. Win Honey round, or try the door. Whatever is said, she does not go free today."],
+      bel:[0,"Arrives with Gus once Gabriele has given Jared his answer."],
+      gus:[0,"Arrives with Belaskro, if he is still Gus."]},
+ any:[{k:"pressure",t:"Whispers that Corvane staged it",c:"The party stalls",x:"Whispers start that Corvane staged the night, with his own seal on the order."},
+      {k:"complication",t:"Timbit tries the door",c:"She tries to leave",x:"The guards are polite, and they do not move. Open hands only. Escape view: four guards, grapple DC 15."}],
+ flow:[
+  {id:"guard",k:"complication",t:"Timbit under guard",c:"Anyone comes to meet her, or she tries to leave",x:"The embassy guards hold Timbit at the embassy. She is at breakfast in the solarium with Gabriele and Honey Cruller."},
+  {id:"paper",k:"beat",t:"Honey reads the paper",c:"Breakfast is served",x:"A human servant turns the pages for him."},
+  {id:"named",k:"reveal",t:"The palace names the Unbowed",c:"The morning's news reaches the embassy",x:"By morning the palace names the Unbowed, sooner than anyone should know, calls the robe stolen and demands the body.",must:1},
+  {id:"jared",k:"entrance",t:"Jared comes in person",c:"Breakfast is under way",x:"He stops in to thank Gabriele before House Dreveth's wagons leave. Honey Cruller receives him. He argues as kin, not as a lord."},
+  {id:"hungry",k:"beat",t:"Seranthis is hungry",c:"Honey Cruller makes polite conversation",x:"Food, the fast, the Wall, the runes, the raids. The raiders are starving farmers, not soldiers. Script view.",must:1},
+  {id:"go",k:"decision",t:"Gabriele travels with Jared Dreveth",c:"Jared has made his case",x:"“Father, the offer stands. Seranthis has a great many churches and very little bread.”",must:1,
+   opt:[["Goes for Barichello","Gabriele leaves with Jared"],["Goes after whoever framed Seranthis","Gabriele leaves with Jared"]]},
+  {id:"arrive",k:"entrance",t:"Belaskro and Gus arrive",c:"Gabriele has given Jared his answer",x:"Invited by Timbit. They see that Gabriele has changed his mind, and is going to Seranthis with Jared."},
+  {id:"honey",k:"decision",t:"Bring Honey Cruller round",c:"Timbit, or anyone for her, argues her case",x:"Timbit does not go free today, whatever is said. What it wins her comes next session.",
+   opt:[["Convinces him","Next session: Wrent reports for duty as her bodyguard"],["Does not convince him","Next session: the Crown's verdict sets her free"]]},
+  {id:"leave",k:"exit",t:"Gabriele leaves with Jared",c:"The goodbyes are said, and it is mid-morning",x:"House Dreveth leaves at mid-morning, and Gabriele with it. Leads to scene 4.",must:1}],
+ st:{gab:["Go to Seranthis with Jared, and for what: Barichello, or whoever framed Seranthis?",["Father Barichello was taken from the Poor-Quarter Mission and sent to Seranthis through Dreeshen Vale's people.","He reads the untouched Seranthis table as a frame.","Wrent called him a friend and lifted his supervision: he is a free man.","At the gala he declined the journey, to see the guilty brought to justice.","Jared has never heard of Barichello, and owes Gabriele his life.","He holds Jared's address, and a contact: Shane Dawson at the South Gate of Sundermark."]],
+     tim:["Win Honey Cruller round, or slip the guards.",["Honey wants a name before the embassy decides whether she stays in Ossë.","The Crown owes her a debt, in front of witnesses: a fast sailboat with cannons.","Honey has her spying on the Crown's faction; his whiskers itch near one unnamed house.","She saw the Queen glance up to Cassian's room, and heard Lady Odile say the shield went up first.","Éclair is her cousin, and Honey's daughter."]]},
+ pen:[["Ally","A guard has stood at your door all night, and you have counted every one of his yawns. What is Timbit's plan, in one sentence?"],
+      ["Peter","Jared calls you Father, the way the Varenthal court never does. What does Gabriele hear in it?","What does Gabriele leave behind with the others, and what does he say as he does?"],
+      ["Ally","Honey's whiskers itch near one house he will not name. What does Timbit say to him here that she would never say in front of the court?"],
+      ["Anyone","The solarium is all glass and morning light, and nobody at this table is at ease. What do you see that shows it?"]]},
+
+{t:"Gabriele's send-off",k:"Roleplay · 20 to 30 min · Jared's carriage, mid-morning",lead:["gab"],
+ sit:"The carriage ride out of Althon's Gate, within sight of the Seranthis embassy. The talk will not go well: Jared shows classist, racist and repugnant views. He sees religion as the tool societies use to control the masses, and is no true believer.",
+ purpose:"Reveal the kind of monster Gabriele has allied himself with.",
+ opens:"",
+ who:{gab:[1,"Alone with Jared in the carriage. Jared wants to hear about the awful things he has done."],
+      bel:[0,"Off stage. Ask for one image of the carriage leaving, from wherever he stands."],
+      gus:[0,"Off stage. One image of the carriage leaving."],
+      tim:[0,"Off stage, still under guard. One image from her window."]},
+ any:[{k:"beat",t:"A vile thought",c:"The carriage sets off",x:"Jared is fascinated by a religious soldier. He has only ever used religion on his own people, never as a weapon abroad. He interrogates Gabriele about the awful things he has done, and is a complete prig about all of it."}],
+ flow:[
+  {id:"moravel",k:"beat",t:"Moravel soldiers at the Seranthis embassy",c:"The carriage passes within sight of the Seranthis embassy",x:"Moravel and Aldric want a name for their dead. Moravel soldiers gather at the gate."},
+  {id:"constructs",k:"beat",t:"Constructs as crowd control",c:"The carriage rolls on past the gates",x:"An armed guard of Arcane Marshal constructs moves in as crowd control: useful automatons for the ruling class, nothing more, to Jared.",must:1},
+  {id:"help",k:"decision",t:"Stop to help?",c:"An old man is hurt",x:"The constructs advance on the embassy. A child drops a teddy bear as she is pulled from their path. An old man is knocked to the ground as the crowd shoves out of the way.",
+   opt:[["Tries to stop the carriage","The road to Seranthis"],["Rides on","Not set on the board: your call at the table"]]},
+  {id:"road",k:"exit",t:"The road to Seranthis",c:"The city is behind them",x:"Close on Seranthis ahead, and let the road carry us through the week. Gabriele's last image in the city.",must:1}],
+ st:{gab:["Stop the carriage for the hurt, or ride on with his host.",["He never strikes first against flawed mortals, and is fatherly toward sinners.","He is Jared's guest; Jared owes him a life.","A child, a dropped teddy bear, an old man in the crush: the constructs will not stop for them."]]},
+ pen:[["Peter","Jared has asked you, pleasantly, about the worst thing you have done in God's name. What does Gabriele's hand do before he answers?"],
+      ["Peter","As Althon's Gate drops behind you, what does Gabriele think he is riding toward?"],
+      ["Anyone","From wherever you stand, the Dreveth carriage turns the corner and is gone. What is the last thing you see of it?"]]}
+];
+
+const ROLL=[
+["vigil","The stranger","Vigil behind a new face. Gives no name.","standing"],
+["corvane","Marquis Corvane","At breakfast, unslept.","standing"],
+["cassian","Lord Cassian","In his bed, guarded.","standing"],
+["honey","Honey Cruller","Ambassador. Wants a name.","standing"],
+["eclair","Baroness Éclair","At the embassy, recovering.","standing"],
+["jared","Jared Dreveth","Leaves at mid-morning.","standing"],
+["g1","Embassy guard 1","At Timbit's door.","standing"],
+["g2","Embassy guard 2","At Timbit's door.","standing"],
+["g3","Embassy guard 3","Solarium doors.","standing"],
+["g4","Embassy guard 4","Solarium doors.","standing"],
+["wrent","Lt. Wrent","Alive, recovering. Not on stage.","standing"],
+["grey","Under-Steward Grey","Missing since the toast.","standing"]
+];
+
+const SCRIPTS={
+2:[["test","The test",`<p class="dir">Sunroom, dawn. He pours. He watches Belaskro, not his cup.</p><p>Eat. You'll need it. Grey has a night's head start and the city is big. I want trackers, real ones. I'll send to Shadowvale for your father and Sloane today.</p>`],
+ ["knew","Told: I know",`<p class="dir">Only if Belaskro tells him. Long silence.</p><p>I know.</p><p>I've known since the season it happened. I have had eyes in Shadowvale for twenty years, nephew. Your father would not take my letters. He could not stop me reading about him.</p><p class="dir">Let the grief show, then let it go. It is old.</p><p>Why did you wait?</p><p class="dir">Any honest answer will do. He nods, once.</p><p>Good. Then I'll be honest with you.</p>`],
+ ["plan","The family plan",`<p>Do you pay any attention to politics, nephew?</p><p class="dir">If no:</p><p>Your father never did either. He thought politics was something that happened to other people. Then it happened to Shadowvale.</p><p class="dir">If yes:</p><p>Good. Then stop me when I tell you something you already know.</p><p>At the gala I said five children stood up in my house to be cheered. It should have been six. Cassian was meant to be with them.</p><p>Silverglass first. A rune fails in my son's bag, and he ends up in a bed. Then a royal page standing over that bed. <span class="dir">(slams the table)</span> OVER MY SON. <span class="dir">(instantly quiet)</span> Moravel and Aldric are dead. The Exquisite girl and young Vayne are breathing only because your friends were quicker than the poison. Every one of them was a credible challenger, and every one of them stood between that boy and his crown.</p><p class="dir">The oathmark: Belaskro found it behind the Hand's ear. Corvane names it: the Crown's mark.</p><p>The law says any citizen can challenge for the crown. That law is the reason a frontier family from a mud town sits on the King's Council. Sabine is clearing the field because her son can't win on it. There's a rumour in the palace, and I've paid enough for it that I believe it. The prince has no spark at all. He can't even light a candle.</p><p>If she pulls this off, the tournament becomes a parade, and Varenthal is a monarchy until someone burns it down.</p><p>I'll be plain with you, because you'll find out anyway. I want the crown, for Cassian and for this house. Power is safety, and my duty is to keep my family safe. You are family.</p><p>And there's Shadowvale. This court has never sent a Marshal past the river. The old houses call the borderlands “the edges.” I was born on the edge. Put an Aerrowyn on the throne and the edge gets walls, wards and grain. As for the raiders, I've seen them. They're hungry. You can stop hungry men by being stronger than them or by feeding them. I'd like to be able to choose.</p><p>You wear a Marshal's badge, and I'm telling you all of this anyway. Take that for what it's worth.</p>`],
+ ["vantry","Vantry was mine",`<p class="dir">Only if Belaskro brings up the Pyreborn or Vantry. Long pause.</p><p>Yes. I won't insult you. You were in that factory. Vantry was mine.</p><p>Now think about the other blast, the one with the shields. That was a different building, and I had nothing in it. Sabine has her own workshop. I've had men hunting for it for months and never found it. When your enemy is arming in the dark and you can't find her forge, you build your own. Was it clean? No. But a tournament where one side gets to choose who shows up is no fairer.</p><p class="dir">Optional:</p><p>And Cassian would never touch a rune from my stock. He doesn't even know I keep one. So you tell me how a bad rune ended up in his bag.</p>`],
+ ["pass","Kept back",`<p class="dir">Only if Belaskro keeps it back. He sends no one. One look for Justin to remember.</p><p>Then I'll send a rider today.</p><p>The Queen is clearing the field for her son. Everyone at that gala knows it. Nobody will say it.</p>`],
+ ["grey","Close",`<p class="dir">Both branches.</p><p>Find me Grey. Alive, if you can manage it.</p>`]],
+3:[["open","Honey receives Jared",`<p class="dir">The solarium. Jared stops in before House Dreveth's wagons leave. Timbit and Gabriele are at the table.</p><p><b>Honey:</b> Lord Dreveth. You'll forgive the hour. We are guests, and guests are watched, so I like my visitors early, before the city is awake enough to count them.</p><p><b>Jared:</b> I came to thank the priest. It seems I owe you thanks as well. I saw what you did to that man's face.</p><p><b>Honey:</b> A reflex. Meow remembers a courtesy for a very long time. It remembers a knife over a child rather longer.</p>`],
+ ["food","Food",`<p><b>Honey:</b> Your house arrived with three wagons. I counted eleven at your gate this morning.</p><p><b>Jared:</b> Grain. Salt pork. Lentils. Whatever the Kilnworks merchants would sell us before word got round that a Dreveth was buying.</p><p><b>Honey:</b> Merchant princes carting lentils. I had heard the Dreveth trade was silk.</p><p><b>Jared:</b> This year a sack of flour fetches more in Sundermark than a bolt of silk.</p>`],
+ ["fast","Faith and the fast",`<p class="dir">Not yet confirmed as canon: the Lean Devotion and the hunger strike.</p><p><b>Honey:</b> Is it true your King has declared a holy fast?</p><p><b>Jared:</b> The Lean Devotion. By royal decree, every faithful soul in Seranthis goes without three days a week. The priests call it purification. The granaries call it arithmetic.</p><p><b>Jared:</b> Some of the clergy have gone further. An abbot and forty of his brothers sit on the cathedral steps in Sundermark, eating nothing until the King opens the royal stores. The King praises their devotion. Everyone in the city knows what they are protesting.</p>`],
+ ["wall","The Wall and the runes",`<p class="dir">Not yet confirmed as canon: the unwarded fields and the refused runecraft.</p><p><b>Honey:</b> Surely your Wall keeps the worst of the Wilds out.</p><p><b>Jared:</b> It keeps the blight out of the city. It does very little for the fields beyond it. This summer's flare crept into the valley farms. Your Varenthal farmers carve wards into their fence posts. We pray over ours. <span class="dir">(dry)</span> The prayers are very sincere.</p><p><b>Honey:</b> Varenthal does not sell its runecraft.</p><p><b>Jared:</b> Varenthal does not sell its runecraft <i>to us</i>. We asked. Twice.</p><p class="dir">Optional, heavier hint:</p><p><b>Jared:</b> Why do you suppose Tasmin entered the tournament, Ambassador? A Dreveth on that throne could open the runeworks.</p>`],
+ ["raids","The raids",`<p><b>Honey:</b> And the border raids? Your hosts are quite certain those are Seranthis soldiers.</p><p><b>Jared:</b> Have you read the reports? I have. They take the seed grain and leave the silver on the altar. Soldiers would take the silver. Those are valley farmers who walked out past the Wall. If the King had sent them, Lady Vale would have fed them first.</p><p><b>Jared:</b> My father keeps armed men on our granary at home. They aren't there for brigands. They're there for the neighbours. And the Council has started saying “loyalty” a great deal, which is never a good sign in a room full of knives.</p>`],
+ ["offer","The offer",`<p><b>Honey</b> <span class="dir">(closer)</span>: Then I wish you a safe road, Lord Dreveth. I do hope the hungry men on it can tell a Dreveth wagon from a Varenthal one.</p><p><b>Jared</b> <span class="dir">(to Gabriele)</span>: Father, the offer stands. Seranthis has a great many churches and very little bread. A man like you would be noticed there.</p>`]]
+};
+
+const VOICES=[
+{n:"Vigil",how:"Stoic, perceptive. One aimed question at a time, then silence. Never offers a name. A new face.",beats:[
+ ["Contact",["Fine weather for the season."]],
+ ["Why Gus",["You were watched. You showed potential nobody had thought to use."]],
+ ["The choice",["If you are not a Gus, then you are a Steven.","A Steven follows orders. A Gus makes his own.","What can a Gus do?","Which of you is reporting?","A Gus can say he is Steven. Can a Steven say he is Gus?"]],
+ ["Wrent",["He lives. He cannot be your handler. A broken link never follows the same path twice."]],
+ ["Endings",["(Gus) Then continue.","(Steven) Report to the Sanctuary for refurbishment and reassignment."]]]},
+{n:"Corvane",how:"Gravelly, deep, deliberate. Quiet to roaring in three seconds. Unslept, raw knuckles.",beats:[
+ ["Opening",["Sit, nephew. Eat. We have things to talk about.","I'll send to Shadowvale for your father and Sloane today."]],
+ ["Told",["I know.","Why did you wait?","Good. Then I'll be honest with you."]],
+ ["Kept back",["Then I'll send a rider today."]],
+ ["The plan",["Power is safety, and my duty is to keep my family safe. You are family.","You wear a Marshal's badge, and I'm telling you all of this anyway."]],
+ ["Close",["Find me Grey. Alive, if you can manage it."]]]},
+{n:"Honey Cruller",how:"Timbit's uncle, Éclair's father. Theatrical, proud, impeccable manners. Whiskers that itch.",beats:[
+ ["To Timbit",["I want a name, Timbit. Before the embassy decides whether you stay in this city at all."]],
+ ["To Jared",["You'll forgive the hour. We are guests, and guests are watched.","Meow remembers a courtesy for a very long time. It remembers a knife over a child rather longer.","I do hope the hungry men on it can tell a Dreveth wagon from a Varenthal one."]]]},
+{n:"Jared, at the embassy",how:"Measured, dry, likes an argument about faith and power. Argues as kin, not as a lord.",beats:[
+ ["Hunger",["This year a sack of flour fetches more in Sundermark than a bolt of silk.","The priests call it purification. The granaries call it arithmetic.","We asked. Twice."]],
+ ["The offer",["Father, the offer stands. Seranthis has a great many churches and very little bread.","A man like you would be noticed there."]]]},
+{n:"Jared, in the carriage",how:"The manners slip once the door shuts. Classist, contemptuous, a prig. Religion is a tool to keep the masses quiet.",beats:[
+ ["A vile thought",["Tell me, Father: you have used your faith against an enemy? Abroad? How?","I have only ever used it on my own people. It keeps a city quiet."]],
+ ["Out the window",["Useful things, those constructs. They do not ask questions.","Drive on."]]]},
+{n:"Embassy guard",how:"Catfolk of House Puss. Polite, immovable, apologetic while holding on.",beats:[
+ ["At the door",["Her Highness stays in her rooms, by the Ambassador's order.","Begging your pardon, Highness."]]]}
+];
+
+const SECRETS=[
+"Corvane already knows Aldous is dead and Sloane missing. His spies have watched Shadowvale for twenty years. The offer at the gala was a test.",
+"Sloane is alive, an Oss'kai K'Tinga Huntress. Corvane's spies believe what everyone believes.",
+"Corvane is the secret boss of the Pyreborn. Only Belaskro knows. The Vantry confession comes only if Justin raises it.",
+"Cassian has been paralyzed since Silverglass, where the Crown slipped a faulty rune into his bag. The room believes the gala did it.",
+"Sabine is clearing the field for Elias. The King and Elias know nothing.",
+"Vigil is an Arcane Marshal construct, assigned to intelligence. He casts disguise self and acts more human.",
+"Wrent's revival did not restore the handler link. Under EP-07 Gus is his own handler. Nobody knows.",
+"Jared's true views come out only in the carriage.",
+"Timbit does not go free today. Grey turns up dead next session."
+];
+const CLOCKS=[
+["Queen Sabine","Names the Unbowed this morning, calls the robe stolen, demands the body.","The palace steward who keeps the oath rolls turns up dead."],
+["Corvane","Hunts Grey through Belaskro.","Whispers that he staged the night, with his own seal on the order."],
+["Moravel, Aldric","Want a name for their dead.","Soldiers at the Seranthis embassy gate (scene 4)."],
+["Meow embassy","Holds Timbit until there is a name.","Timbit is ordered home."],
+["The Unbowed","Read the night as a win.","Ballad brawls in the poor quarter turn deadly (scene 2)."],
+["The Marshals","Rhys runs the off-books team, Dray its face.","Dray turns up with orders to bring the party in."],
+["House Dreveth","Leaves at mid-morning with Gabriele.","The invitation lapses if the embassy is recalled."]
+];
+
+const FIGHTNOTES=[
+"Open hands only against the princess. Spears stay down unless someone draws on the guards.",
+"Grapple: Strength or Dexterity save (her choice), DC 15. Escape: an action, Athletics or Acrobatics check against DC 15.",
+"Grappled: speed 0. A guard can drag her, at 1 extra foot for every foot moved.",
+"Prone and grappled: she cannot stand while her speed is 0.",
+"Each guard has one free hand (shield in the other): one grapple at a time.",
+"Gabriele is her bodyguard by Honey's leave. They will not lay hands on him unless he lays hands on them.",
+"Whatever happens, Timbit does not go free today."
+];
+
+const KEY="osse-s14-v1";
+const SIDE={enemy:"Enemy",ally:"Ally",party:"Party",guard:"Guard"};
+const KIND={beat:"Beat",reveal:"Reveal",complication:"Complication",decision:"Decision",entrance:"Entrance",exit:"Exit",pressure:"Pressure"};
+const TV={
+1:[["Branches",["branch"]],["Stakes",["stakes"]],["Voices",["voices"]],["Stats",["stats"]],["Sealed",["sealed"]]],
+2:[["Branches",["branch"]],["Script",["script"]],["Stakes",["stakes"]],["Voices",["voices"]],["Stats",["stats"]],["Sealed",["sealed"]]],
+3:[["Branches",["branch"]],["Script",["script"]],["Escape",["health","init"],"stack"],["Stats",["stats"]],["Stakes",["stakes"]],["Voices",["voices"]],["Roll call",["roll"]],["Sealed",["sealed"]]],
+4:[["Branches",["branch"]],["Stakes",["stakes"]],["Voices",["voices"]],["Stats",["stats"]],["Sealed",["sealed"]]]};
+const viewsFor=mi=>mode==="ipad"?[TV[mi+1][0],["Pen",["pen"]],...TV[mi+1].slice(1)]:TV[mi+1];
+const STATFOR={1:"Gus",2:"Belaskro",3:"Guard",4:"Jared"};
+
+function normalize(){if(!Array.isArray(S.cmb)||!S.cmb.every(c=>c&&c.id&&c.name))S.cmb=JSON.parse(JSON.stringify(CMB0));S.cmb.forEach(c=>{if(!Array.isArray(c.cond))c.cond=[];if(!Array.isArray(c.res))c.res=[];});["tv","ch","beats","scr","tally","roll"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]=fresh()[k];});S.mv=Math.max(0,Math.min(MOVES.length-1,S.mv|0));}
+function fresh(){const r={};ROLL.forEach(x=>r[x[0]]=x[3]);return {mv:0,tv:{},ch:{},beats:{},scr:{},tally:{bel:0,gab:0,gus:0,tim:0},roll:r,cmb:JSON.parse(JSON.stringify(CMB0)),round:1,turnId:null,picker:null,notesOpen:false,armFight:false,armReset:false,voice:null,stat:null,sealOpen:false,sealView:null,stOpen:{}};}
+let S=fresh();
+try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j&&j.roll&&Array.isArray(j.cmb)){S=Object.assign(fresh(),j);normalize();S.sealOpen=false;S.armReset=false;S.armFight=false;S.picker=null;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+window.addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;try{const j=JSON.parse(e.newValue);if(j&&j.roll&&Array.isArray(j.cmb)){const mine={voice:S.voice,stat:S.stat,sealOpen:S.sealOpen,sealView:S.sealView,picker:S.picker,stOpen:S.stOpen};S=Object.assign(fresh(),j,mine);normalize();render();}}catch(x){}});
+let mode="ipad",pad="",padT=null,addOpen=false,wantFocus=null,modal=false,xdraft=null,xnote="",armRestore=false;
+const touch=true;
+function readHash(){const h=(location.hash||"").slice(1);if(h==="tall"||h==="ipad")mode=h;else mode=innerHeight>innerWidth?"tall":"ipad";}
+
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\{\{(.+?)\}\}/g,'<small class="src">$1</small>');
+const chip=(k,lead,txt)=>`<span class="pc ${k}${lead?" lead":""}">${txt||PCN[k]}</span>`;
+const whoList=(m,order)=>order.map(k=>`${chip(k,m.who[k][0],PCN[k]+(m.who[k][0]?" ★":""))}<span>${esc(m.who[k][1])}</span>`).join("");
+const pens=m=>`<p class="penrule"><span class="lab">Hand the pen</span><span>Give half, ask for half.</span></p>${m.pen.map(p=>`<div class="pen"><b>${esc(p[0])}</b>${esc(p[1])}${p[2]?`<small><i>Then</i> ${esc(p[2])}</small>`:""}</div>`).join("")}`;
+const head=(t,extra)=>`<div class="ph"><span class="lab">${t}</span><span class="sp"></span>${extra||""}</div>`;
+const mvOrder=m=>m.order||PCO.slice().sort((a,b)=>m.who[b][0]-m.who[a][0]);
+const bk=(mi,id)=>mi+"-"+id;
+const offPath=c=>{if(!c.via)return false;const v=S.ch[c.via[0]];return v!==undefined&&v!==null&&!c.via[1].includes(v);};
+const P={};
+
+P.spot=()=>{const mi=S.mv,m=MOVES[mi],nx=MOVES[mi+1],order=mvOrder(m);
+ const tally=cls=>`<div class="tally ${cls}"><small>Had the floor</small>${PCO.map(k=>`<span class="pc ${k}" data-a="tally" data-v="${k}" role="button" tabindex="0">${PCN[k].slice(0,3)} ${S.tally[k]}</span>`).join("")}<button class="quiet" data-a="tally0">clear</button></div>`;
+ const ip=mode==="ipad";
+ const chips=()=>`<div class="whochips">${order.map(k=>`<span class="pc ${k}${m.who[k][0]?" lead":""}" data-a="tally" data-v="${k}" role="button" tabindex="0" aria-label="${PCN[k]} had the floor">${PCN[k].slice(0,3)}${m.who[k][0]?" ★":""} <em>${S.tally[k]}</em></span>`).join("")}<button class="quiet" data-a="tally0" aria-label="Clear the floor counts">clear</button></div>`;
+ const card=(c,key,any)=>{const d=S.beats[key],off=offPath(c);if(off)return "";let tail="";
+  if(c.k==="decision"){const v=S.ch[c.id];tail=v!==undefined&&v!==null?`<em class="chose">→ ${esc(c.opt[v][0])}</em>`:`<em class="open">${c.crit?"Critical · ":""}choose on Branches</em>`;}
+  return `<div class="tick${d?" done":""}${off?" off":""}" data-a="beat" data-v="${key}" role="button" tabindex="0"><i>${d?"✓":""}</i><span>${c.must?'<span class="flag">⚑ </span>':""}<b>${esc(c.t)}</b>${tail}${c.must&&!d?`<small>${any?"Any time · ":""}${esc(c.c)}</small>`:""}</span></div>`;};
+ return `<div class="sph0"><div class="mvh"><div class="mvn">Scene ${mi+1} of ${MOVES.length} · ${esc(ip?m.k.split(" · ").slice(0,2).join(" · "):m.k)}</div><div class="mvt">${esc(m.t)}</div><div class="mvq">${esc(m.purpose)}</div></div>
+  ${tally("th")}${ip?chips():""}
+  <div class="nav"><button data-a="mv" data-v="-1"${mi===0?" disabled":""} aria-label="Previous scene">◀</button><button class="pri" data-a="mv" data-v="1"${nx?"":" disabled"}>${nx?"Next: "+esc(nx.t)+" ▶":"Last scene"}</button></div></div>
+ <div class="spg">
+ ${ip?"":`<div><div class="wl">${whoList(m,order)}</div>${tally("tb")}</div>`}
+ <div>${m.any.length?`<div class="anyst"><div class="lab" style="margin-bottom:2px">Any time</div><div class="anyrow">${m.any.map((c,i)=>card(c,bk(mi,"a"+i),1)).join("")}</div></div>`:""}<div class="flowl"><div class="lab" style="margin:${m.any.length?6:0}px 0 4px">Beats <span class="lk">⚑ must drop · cue below</span></div>${m.flow.map(c=>card(c,bk(mi,c.id),0)).join("")}</div></div>
+${ip?"":`<div class="pens">${pens(m)}</div>`}
+ </div>`;};
+
+P.pen=()=>{const m=MOVES[S.mv];return `${head("Hand the pen",'<span class="mv">give half, ask for half</span>')}<div class="pb pens">${m.pen.map(p=>`<div class="pen"><b>${esc(p[0])}</b>${esc(p[1])}${p[2]?`<small><i>Then</i> ${esc(p[2])}</small>`:""}</div>`).join("")}</div>`;};
+P.branch=()=>{const mi=S.mv,m=MOVES[mi];
+ const box=(c,key,any)=>{const d=S.beats[key],off=offPath(c);
+  const opts=c.k==="decision"?`<div class="opts">${c.opt.map((o,i)=>`<button class="${S.ch[c.id]===i?"on":""}" data-a="ch" data-v="${c.id}:${i}"><b>${esc(o[0])}</b><span>→ ${esc(o[1])}</span></button>`).join("")}</div>`:"";
+  return `<div class="bc ${c.k}${c.crit?" crit":""}${d?" done":""}${off?" off":""}${c.via?" sub":""}"><div class="bch" data-a="beat" data-v="${key}" role="button" tabindex="0"><i>${d?"✓":""}</i><u>${c.crit?"Critical decision":KIND[c.k]||c.k}</u>${c.must?'<span class="flag">⚑ must drop</span>':""}${any?'<span class="anyt">any time</span>':""}</div>
+  <b class="bt">${esc(c.t)}</b><div class="cue"><span>Cue</span>${esc(c.c)}</div><div class="bx">${esc(c.x)}</div>${opts}</div>`;};
+ const op=m.opens?`<div class="opens"><div class="lab">Opens on</div>${m.opens.split("|").map(p=>`<p>${esc(p)}</p>`).join("")}${(m.sense||[]).map(s=>`<div class="sense"><b>${esc(s[0])}</b> ${esc(s[1])}</div>`).join("")}</div>`:"";
+ return `${head("Branches",`<button class="quiet" data-a="ch0">${S.armCh?"Tap again to clear choices":"Clear choices"}</button>`)}<div class="pb"><p class="sit">${esc(m.sit)}</p><div class="lab" style="margin:8px 0 6px">Who is where</div><div class="wl bw">${whoList(m,mvOrder(m))}</div>${op}
+ ${m.any.length?`<div class="anyb"><div class="lab">Any time in this scene</div>${m.any.map((c,i)=>box(c,bk(mi,"a"+i),1)).join("")}</div>`:""}
+ <div class="lab" style="margin:10px 0 4px">In order</div>${m.flow.map(c=>box(c,bk(mi,c.id),0)).join("")}</div>`;};
+
+P.script=()=>{const mi=S.mv,list=SCRIPTS[mi+1];if(!list)return `${head("Script")}<div class="pb"><p class="empty">No set script for this scene.</p></div>`;
+ let cur=S.scr[mi];if(!cur){cur=list[0][0];if(mi===1){if(S.ch.test===0)cur="knew";else if(S.ch.test===1)cur="pass";}}
+ const it=list.find(x=>x[0]===cur)||list[0];
+ const dim=id=>mi===1&&((S.ch.test===1&&["knew","plan","vantry"].includes(id))||(S.ch.test===0&&id==="pass"));
+ return `${head("Script")}<div class="schips sc">${list.map(x=>`<button class="${x[0]===it[0]?"on":""}${dim(x[0])?" dim":""}" data-a="scr" data-v="${x[0]}">${esc(x[1])}</button>`).join("")}</div><div class="pb"><div class="sph">${it[2]}</div></div>`;};
+
+P.roll=()=>`${head("Roll call",'<span class="mv">tap to change</span>')}<div class="pb"><div class="rcw">${ROLL.map(r=>{const st=S.roll[r[0]];const lab=st==="standing"?"Standing":st==="down"?"Down":"Dead";
+ return `<div class="rc ${st}" data-a="rc" data-v="${r[0]}" role="button" tabindex="0"><b>${esc(r[1])}</b><span>${esc(r[2])}</span><em>${lab}</em></div>`;}).join("")}</div></div>`;
+
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||ICONS.shield}</svg>`;
+const resIcon=x=>{x=x.toLowerCase();for(const r of RESI)if(x.includes(r[0]))return r[1];return "shield";};
+const cmb=id=>S.cmb.find(c=>c.id===id);
+const order=()=>S.cmb.filter(c=>c.inCombat).sort((a,b)=>b.init-a.init||S.cmb.indexOf(a)-S.cmb.indexOf(b));
+function curId(){const o=order();if(!o.length)return null;if(!o.some(c=>c.id===S.turnId))S.turnId=o[0].id;return S.turnId;}
+const side=c=>`<span class="sd ${c.side}">${SIDE[c.side]}</span>`;
+
+P.health=()=>{const o=order();return `${head("Health",`<span class="mv">Round ${S.round}</span>`)}<div class="pb"><div class="hl">${o.length?o.map(c=>{const pct=c.maxHp?Math.max(0,c.hp)/c.maxHp*100:0;const cls=c.hp<=0?"zero":pct>50?"ok":pct>25?"half":"low";
+ return `<div class="hc"><div class="top">${side(c)}<b>${esc(c.name)}</b><span class="num">${c.hp} / ${c.maxHp}</span></div>
+ <div class="hrow"><div class="hb ${cls}" role="img" aria-label="${esc(c.name)}: ${c.hp} of ${c.maxHp} hit points"><i style="width:${pct}%"></i>${c.hp<=0?"<span>DOWN</span>":""}</div>
+ <button class="stf${c.cond.length?" has":""}${S.picker===c.id?" open":""}" data-a="pick" data-v="${c.id}" aria-expanded="${S.picker===c.id}">${c.cond.length?c.cond.map(n=>`<span title="${esc(n)}">${icon(CI[n])}</span>`).join(""):"+ status"}</button></div>
+ ${c.res.length?`<div class="res">${c.res.map(r=>`<span class="rs" title="${RWORD[r[1]]} ${esc(r[0])}">${icon(resIcon(r[0]))}${r[1]}</span>`).join("")}</div>`:""}
+ ${S.picker===c.id?`<div class="pick"><div class="pk"><span>Statuses for ${esc(c.name)}</span><button class="quiet" data-a="pick" data-v="${c.id}">Done</button></div>${CONDS.map(k=>`<button class="${c.cond.includes(k[0])?"on":""}" data-a="cond" data-v="${c.id}:${k[0]}" aria-pressed="${c.cond.includes(k[0])}">${icon(k[1])}<span>${k[0]}</span></button>`).join("")}</div>`:""}</div>`;}).join(""):'<div class="empty">Nobody is in the scuffle. Bring people in from the bench on the Initiative panel.</div>'}</div>
+ <div class="foot"><button class="quiet" data-a="notes" aria-expanded="${!!S.notesOpen}">Escape notes ${S.notesOpen?"▾":"▸"}</button><span class="sp"></span><button class="quiet" data-a="fight0">${S.armFight?"Tap again to reset":"Reset scuffle"}</button></div>
+ ${S.notesOpen?`<ul class="notes">${FIGHTNOTES.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}</div>`;};
+
+P.init=()=>{const o=order(),cur=curId(),bench=S.cmb.filter(c=>!c.inCombat);
+ const padBox=()=>{if(!padT)return "";const k=padT.split(":"),c=cmb(k[1]);if(!c)return "";const dm=k[0]==="dmg";
+  return `<div class="pad"><div class="pt"><b>${pad||"0"}</b><span>${dm?"Hit points to take from or give to":"New initiative for"} ${esc(c.name)}</span></div>
+  <div class="pk">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-a="pad" data-v="${n}">${n}</button>`).join("")}<button data-a="pad" data-v="b" aria-label="Delete">⌫</button><button class="quiet" data-a="padx">Cancel</button></div>
+  <div class="pa">${dm?`<button class="mi" data-a="padgo" data-v="-">− Damage</button><button class="pl" data-a="padgo" data-v="+">+ Heal</button>`:`<button class="on" data-a="padgo" data-v="=">Set initiative</button>`}</div></div>`;};
+ const row=c=>`<div class="ir${c.id===cur?" cur":""}${c.hp<=0?" dn":""}">
+ <button class="inn${padT==="ini:"+c.id?" sel":""}" data-a="padsel" data-v="ini:${c.id}" aria-label="Initiative for ${esc(c.name)}">${c.init}</button>
+ ${side(c)}
+ <div class="im"><b>${esc(c.name)}</b><small>${c.custom?"Added at the table":`AC ${c.ac} · ${esc(c.atk)}`}</small></div>
+ <div class="dm"><button class="dmgf${padT==="dmg:"+c.id?" sel":""}" data-a="padsel" data-v="dmg:${c.id}" aria-label="Damage or heal ${esc(c.name)}">±</button><button class="out" data-a="inc" data-v="${c.id}" aria-label="Send ${esc(c.name)} to the bench">×</button></div></div>`;
+ return `${head("Initiative",`<button class="quiet" data-a="turn" data-v="-1" aria-label="Previous turn">◀</button><span class="mv">Round ${S.round}</span><button class="pri" data-a="turn" data-v="1">Next turn ▶</button>`)}<div class="pb">${padBox()}<div class="ini">${o.length?o.map(row).join(""):'<div class="empty">Nobody is in the scuffle.</div>'}</div>
+ <div class="bench"><small>Bench</small>${bench.map(c=>`<button class="bn" data-a="inc" data-v="${c.id}">${side(c)}${esc(c.name)}${c.note?` <em>${esc(c.note)}</em>`:""}</button>${c.custom?`<button class="quiet bx" data-a="cdel" data-v="${c.id}" aria-label="Remove ${esc(c.name)}">✕</button>`:""}`).join("")}<button class="bn add${addOpen?" on":""}" data-a="addo">+ Add</button></div>
+ ${addOpen?`<div class="addf"><input id="aname" type="text" autocomplete="off" placeholder="Name" aria-label="Name"><input id="ahp" type="number" inputmode="numeric" min="1" placeholder="HP" aria-label="Hit points"><button data-a="cadd" data-v="guard">Guard</button><button data-a="cadd" data-v="ally">Ally</button><button data-a="cadd" data-v="party">Party</button></div><p class="hint">Type a name and hit points, then tap a side. They join at initiative 10.</p>`:""}</div>`;};
+
+P.stakes=()=>{const m=MOVES[S.mv],st=m.st||{},has=mvOrder(m).filter(k=>st[k]),none=PCO.filter(k=>!st[k]);
+ return `${head("Stakes",`<span class="mv">tap a decision for what to offer</span>`)}<div class="pb"><div class="stg">${has.map(k=>`<div class="stk${S.stOpen&&S.stOpen[k]?" open":""}" data-a="stk" data-v="${k}" role="button" tabindex="0"><div>${chip(k,m.who[k][0])}</div><b>${esc(st[k][0])}</b><ul>${st[k][1].map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`).join("")}</div>${none.length?`<p class="hint">No decision in this scene for ${none.map(k=>PCN[k]).join(" or ")}.</p>`:""}</div>`;};
+
+P.voices=()=>{if(S.voice===null||!VOICES[S.voice])return `${head("Voices")}<div class="pb"><div class="vgrid">${VOICES.map((v,i)=>`<div class="vtile" data-a="vc" data-v="${i}" role="button" tabindex="0"><div class="vn">${esc(v.n)}</div><div class="vc">${esc(v.how)}</div></div>`).join("")}</div></div>`;
+ const v=VOICES[S.voice];return `${head("Voices",'<button data-a="vb">◀ All voices</button>')}<div class="pb"><div class="vname">${esc(v.n)}</div><div class="how">${esc(v.how)}</div>${v.beats.map(b=>`<div class="vbeat">${esc(b[0])}</div>${b[1].map(l=>`<div class="line">${esc(l)}</div>`).join("")}`).join("")}</div>`;};
+
+P.stats=()=>{let si=S.stat;if(si===null||!SB[si]){si=SBSHORT.indexOf(STATFOR[S.mv+1]);if(si<0)si=0;}const c=SB[si],mod=n=>{const m=Math.floor((n-10)/2);return (m>=0?"+":"−")+Math.abs(m);};
+ const ent=x=>`<p><b><i>${md(x[0])}.</i></b> ${md(x[1])}</p>`;
+ return `${head("Stat blocks")}<div class="schips">${SB.map((x,i)=>`<button class="${i===si?"on":""}" data-a="st" data-v="${i}">${esc(SBSHORT[i]||x.name)}</button>`).join("")}</div><div class="pb">
+ <div class="sbk"><div class="sbname">${esc(c.name)}</div><div class="sbsub">${esc(c.sub)}</div><div class="taper"></div>
+ <p><b>Armor Class</b> ${esc(c.ac)}</p><p><b>Hit Points</b> ${esc(c.hp)}</p><p><b>Speed</b> ${esc(c.speed)}</p><div class="taper"></div>
+ ${c.abil?`<table class="abil"><tr>${["STR","DEX","CON","INT","WIS","CHA"].map(x=>`<th>${x}</th>`).join("")}</tr><tr>${c.abil.map(n=>`<td>${n} (${mod(n)})</td>`).join("")}</tr></table><div class="taper"></div>`:""}
+ ${c.props.map(p=>`<p><b>${esc(p[0])}</b> ${esc(p[1])}</p>`).join("")}${c.props.length?'<div class="taper"></div>':""}
+ <div class="tonight"><h4>Tonight</h4>${c.tonight.map(ent).join("")}</div>
+ ${c.sections.map(x=>(x.h?`<h3>${esc(x.h)}</h3>`:"")+(x.items?x.items.map(ent).join(""):"")
+  +(x.skills?`<div class="skl">${x.skills.map(k=>`<div class="${k[2]?"pr":""}"><span>${k[2]==="E"?"◆":k[2]==="P"?"●":"○"} ${esc(k[0])}</span><b>${esc(k[1])}</b></div>`).join("")}</div><p class="key">● proficient · ◆ expertise</p>`:"")
+  +(x.table?`<table class="tb"><tr>${x.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${x.table.rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i===0?"<b>"+md(v)+"</b>":md(v)}</td>`).join("")}</tr>`).join("")}</table>`:"")).join("")}
+ </div></div>`;};
+
+P.sealed=()=>{if(!S.sealOpen)return `<button class="sealbtn" data-a="seal" data-v="1">Sealed. Tap to open.</button>`;
+ const view=S.sealView||"secrets";
+ return `${head("Sealed",`<button class="${view==="secrets"?"on":""}" data-a="sview" data-v="secrets">Do not reveal</button><button class="${view==="clocks"?"on":""}" data-a="sview" data-v="clocks">Clocks</button><button class="pri" data-a="seal" data-v="0">Close</button>`)}<div class="pb">${view==="secrets"?`<ul class="sec">${SECRETS.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:`<table class="ck"><tr><th>Who</th><th>Next move</th><th>If the party stalls</th></tr>${CLOCKS.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join("")}</table>`}</div>`;};
+
+function report(){const L=[],d=new Date(),z=n=>String(n).padStart(2,"0");
+ L.push("# Ossë S14 board export","",`Exported: ${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`,`Scene reached: ${S.mv+1} of ${MOVES.length}, ${MOVES[S.mv].t}`,"Key: [x] played, [ ] not played, ⚑ must drop, (off path) on a branch not taken.");
+ const must=[];
+ MOVES.forEach((m,i)=>{L.push("",`## ${i+1}. ${m.t}${i>S.mv?" (not reached)":""}`,"");
+  m.flow.forEach(c=>{const key=bk(i,c.id),dn=!!S.beats[key],off=offPath(c);let line=`- [${dn?"x":" "}] ${c.must?"⚑ ":""}${KIND[c.k]}: ${c.t}${off?" (off path)":""}`;
+   if(c.k==="decision"){const v=S.ch[c.id];line+=v!==undefined&&v!==null?` · CHOSE: ${c.opt[v][0]} → ${c.opt[v][1]}`:" · NO CHOICE RECORDED";}
+   L.push(line);if(c.must&&!dn&&!off)must.push(`${m.t}: ${c.t}`);});
+  m.any.forEach((c,j)=>L.push(`- [${S.beats[bk(i,"a"+j)]?"x":" "}] Any time, ${KIND[c.k]}: ${c.t}`));});
+ L.push("","## Must drops not played","",...(must.length?must.map(x=>`- ${x}`):["- None"]));
+ L.push("","## Roll call","");ROLL.forEach(r=>{const st=S.roll[r[0]];L.push(`- ${r[1]}: ${st}${st!==r[3]?` (started ${r[3]})`:""}`);});
+ L.push("","## The escape","",`- Round: ${S.round}`);
+ S.cmb.forEach(c=>L.push(`- ${c.name} (${c.side}${c.custom?", added at the table":""}): ${c.hp} of ${c.maxHp} HP${c.hp<=0?", down":""}, initiative ${c.init}, ${c.inCombat?"in the scuffle":"on the bench"}${c.cond.length?", "+c.cond.join(", "):""}`));
+ L.push("","## Had the floor","",...PCO.map(k=>`- ${PCN[k]}: ${S.tally[k]}`));
+ const st={mv:S.mv,beats:S.beats,ch:S.ch,tally:S.tally,roll:S.roll,cmb:S.cmb,round:S.round,turnId:S.turnId};
+ L.push("","## Board state","","Paste this whole export back into the screen's Export box to restore the board.","","```json",JSON.stringify({key:KEY,state:st}),"```","");
+ return L.join("\n");}
+const xval=()=>{const e=document.getElementById("xtext");return e?e.value:"";};
+const xsay=t=>{xnote=t;const e=document.getElementById("xmsg");if(e)e.textContent=t;};
+const modalHTML=()=>`<div class="modal"><div class="mbox"><div class="ph"><span class="lab">Export the board</span><span class="sp"></span><button class="pri" data-a="xclose">Close</button></div>
+ <p class="hint" style="margin:0">Give this text to Claude with the summary and transcript. It lists every beat, choice, must drop and the scuffle as the board stands now.</p>
+ <textarea id="xtext" spellcheck="false" aria-label="Board export">${esc(xdraft!==null?xdraft:report())}</textarea>
+ <div class="btns"><button class="on" data-a="xcopy">Copy</button>${navigator.share?'<button data-a="xshare">Share</button>':""}<button data-a="xfile">Save as file</button><span class="sp"></span><button data-a="xrestore">${armRestore?"Tap again to restore":"Restore from this text"}</button><span class="xmsg" id="xmsg">${esc(xnote)}</span></div></div></div>`;
+
+let follow=false;
+function render(){const app=document.getElementById("app");const keep={};
+ app.querySelectorAll("[data-k]").forEach(el=>{const s=el.querySelector(".pb")||el.querySelector(".spg")||el;keep[el.dataset.k]=s.scrollTop;});
+ const mi=S.mv,views=viewsFor(mi),vi=Math.min((S.tv&&S.tv[mi])||0,views.length-1),v=views[vi];
+ app.className="touch "+mode;
+ app.innerHTML=`<div class="bar">${TABN.map((t,i)=>`<button class="tabb${mi===i?" on":""}" data-a="tab" data-v="${i}">${t}</button>`).join("")}<span class="sp"></span><button class="sm" data-a="xopen">Export</button><button class="quiet" data-a="reset">${S.armReset?"Tap again to reset":"Reset"}</button><a class="home" href="../">Table hub</a><a class="home" href="../vault/">Vault</a><a class="home" href="../vault/paths.html">Planner</a></div>
+ <div class="tgrid"><section class="pn spot" data-k="t-spot">${P.spot()}</section>
+ <div class="tright"><div class="seg">${views.map((x,i)=>`<button class="${i===vi?"on":""}" data-a="tv" data-v="${i}">${x[0]}</button>`).join("")}</div>
+ <div class="tview${v[2]?" "+v[2]:""}" style="--n:${v[1].length}">${v[1].map(k=>`<section class="pn" data-k="t-${mi}-${k}">${P[k]()}</section>`).join("")}</div></div></div>`;
+ if(modal)app.insertAdjacentHTML("beforeend",modalHTML());
+ app.querySelectorAll("[data-k]").forEach(el=>{const v=keep[el.dataset.k];if(v){const s=el.querySelector(".pb")||el.querySelector(".spg")||el;s.scrollTop=v;}});
+ if(follow){follow=false;const g=app.querySelector(".pn.spot .spg"),nx=g&&g.querySelector(".flowl .tick:not(.done)");if(nx&&g.scrollHeight>g.clientHeight){const st=g.querySelector(".anyst");const top=nx.offsetTop-g.offsetTop-(st?st.offsetHeight:0)-8;g.scrollTop=Math.max(0,top-48);}}
+ const f=wantFocus;wantFocus=null;if(f){const el=document.getElementById(f);if(el)el.focus();}}
+
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function hpAdj(c,d){c.hp=clamp(c.hp+d,0,c.maxHp);if(c.roll)S.roll[c.roll]=c.hp>0?"standing":"down";}
+const viewReset=()=>{S.sealOpen=false;S.sealView=null;S.voice=null;S.stat=null;S.stOpen={};};
+const A={
+ tab:v=>{S.mv=clamp(+v,0,MOVES.length-1);viewReset();},
+ tv:v=>{S.tv[S.mv]=+v;S.sealOpen=false;S.sealView=null;},
+ mv:v=>{S.mv=clamp(S.mv+ +v,0,MOVES.length-1);S.tv[S.mv]=0;viewReset();},
+ beat:v=>{S.beats[v]=!S.beats[v];follow=!!S.beats[v];},
+ ch:v=>{const k=v.split(":"),i=+k[1];S.ch[k[0]]=S.ch[k[0]]===i?null:i;const c=MOVES[S.mv].flow.find(x=>x.id===k[0]);if(c&&S.ch[k[0]]!==null)S.beats[bk(S.mv,c.id)]=true;if(S.mv===1&&k[0]==="test")S.scr[1]=null;},
+ ch0:()=>{if(S.armCh){MOVES[S.mv].flow.forEach(c=>{if(c.k==="decision")delete S.ch[c.id];});S.armCh=false;}else{S.armCh=true;return "keepch";}},
+ scr:v=>{S.scr[S.mv]=v;},
+ stk:v=>{S.stOpen[v]=!S.stOpen[v];},
+ tally:v=>{S.tally[v]++;},
+ tally0:()=>{PCO.forEach(k=>S.tally[k]=0);},
+ rc:v=>{const o=["standing","down","dead"];S.roll[v]=o[(o.indexOf(S.roll[v])+1)%3];},
+ inc:v=>{const c=cmb(v);if(c){c.inCombat=!c.inCombat;if(S.picker===v)S.picker=null;if(padT&&padT.split(":")[1]===v){padT=null;pad="";}}},
+ pick:v=>{S.picker=S.picker===v?null:v;},
+ cond:v=>{const k=v.split(":"),c=cmb(k[0]);if(!c)return;const i=c.cond.indexOf(k[1]);if(i<0)c.cond.push(k[1]);else c.cond.splice(i,1);},
+ notes:()=>{S.notesOpen=!S.notesOpen;},
+ fight0:()=>{if(S.armFight){S.cmb=JSON.parse(JSON.stringify(CMB0));S.round=1;S.turnId=null;S.picker=null;padT=null;pad="";S.armFight=false;}else{S.armFight=true;return "keepfight";}},
+ turn:v=>{const o=order();if(!o.length)return;let i=o.findIndex(c=>c.id===curId())+ +v;if(i>=o.length){i=0;S.round=clamp(S.round+1,1,99);}if(i<0){if(S.round>1){i=o.length-1;S.round--;}else i=0;}S.turnId=o[i].id;},
+ padsel:v=>{padT=padT===v?null:v;pad="";},
+ pad:v=>{pad=v==="b"?pad.slice(0,-1):(pad+v).replace(/^0+(?=\d)/,"").slice(0,3);},
+ padx:()=>{padT=null;pad="";},
+ padgo:v=>{if(!padT)return;const k=padT.split(":"),c=cmb(k[1]),n=parseInt(pad,10);if(c&&!isNaN(n)){if(k[0]==="dmg"){if(n>0)hpAdj(c,v==="-"?-n:n);}else c.init=clamp(n,-20,99);}padT=null;pad="";},
+ addo:()=>{addOpen=!addOpen;if(addOpen)wantFocus="aname";},
+ cadd:v=>{const nm=((document.getElementById("aname")||{}).value||"").trim().slice(0,40),hp=clamp(parseInt((document.getElementById("ahp")||{}).value,10)||1,1,999);if(!nm){wantFocus="aname";return;}let n=1;while(cmb("x"+n))n++;S.cmb.push({id:"x"+n,name:nm,side:v,init:10,inCombat:true,hp:hp,maxHp:hp,ac:"?",atk:"",res:[],cond:[],custom:true});addOpen=false;},
+ cdel:v=>{const i=S.cmb.findIndex(c=>c.id===v&&c.custom);if(i>=0)S.cmb.splice(i,1);},
+ xopen:()=>{modal=true;xdraft=null;xnote="";armRestore=false;},
+ xclose:()=>{modal=false;xdraft=null;xnote="";armRestore=false;},
+ xcopy:()=>{const t=xval(),ok=()=>xsay("Copied"),fb=()=>{try{const el=document.getElementById("xtext");el.focus();el.select();if(!document.execCommand("copy"))throw 0;ok();}catch(e){xsay("Select the text and copy it by hand");}};try{navigator.clipboard.writeText(t).then(ok,fb);}catch(e){fb();}return "stay";},
+ xshare:()=>{try{navigator.share({title:"Ossë S14 board export",text:xval()}).catch(()=>{});}catch(e){xsay("Sharing is not available here");}return "stay";},
+ xfile:()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([xval()],{type:"text/markdown"}));a.download="osse-s14-board.md";document.body.appendChild(a);a.click();a.remove();xsay("Saved as osse-s14-board.md");}catch(e){xsay("Saving is not available here");}return "stay";},
+ xrestore:()=>{const t=xval();if(!armRestore){armRestore=true;xdraft=t;return;}armRestore=false;try{const m=/```json\s*([\s\S]*?)\s*```/.exec(t),o=JSON.parse(m[1]);if(o.key!==KEY||!o.state||!o.state.roll)throw 0;Object.assign(S,o.state);normalize();xdraft=null;xnote="Restored";}catch(e){xdraft=t;xnote="That text has no S14 board state in it";}},
+ vc:v=>{S.voice=+v;},
+ vb:()=>{S.voice=null;},
+ st:v=>{S.stat=+v;},
+ seal:v=>{S.sealOpen=v==="1";if(!S.sealOpen)S.sealView=null;},
+ sview:v=>{S.sealView=v;},
+ reset:()=>{if(S.armReset){S=fresh();}else{S.armReset=true;return "keep";}}
+};
+function act(el){const a=el.dataset.a;if(!A[a])return;const r=A[a](el.dataset.v);if(r==="stay")return;if(r!=="keep")S.armReset=false;if(r!=="keepfight")S.armFight=false;if(r!=="keepch")S.armCh=false;save();render();}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(el&&!el.disabled){e.preventDefault();act(el);}});
+document.addEventListener("keydown",e=>{const t=e.target;
+ if(t&&(t.tagName==="TEXTAREA"||t.tagName==="INPUT")){if(e.key==="Enter"&&t.tagName==="INPUT"){e.preventDefault();t.blur();}return;}
+ if((e.key==="Enter"||e.key===" ")&&t&&t.dataset&&t.dataset.a&&t.tagName!=="BUTTON"){e.preventDefault();act(t);return;}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(["1","2","3","4"].includes(e.key)){A.tab(+e.key-1);save();render();}});
+window.addEventListener("hashchange",()=>{readHash();render();});
+window.addEventListener("resize",()=>{const m=mode;readHash();if(m!==mode)render();});
+let wl=null;async function wake(){try{if("wakeLock" in navigator&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}}catch(e){}}
+document.addEventListener("click",wake);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wake();});
+readHash();render();
+
+</script>
+</body>
+</html>
