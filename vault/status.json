@@ -1,6 +1,6 @@
 {
- "current": 13,
- "next": 14,
+ "current": 14,
+ "next": 15,
  "screens": [
   13,
   14
@@ -11,6 +11,7 @@
   "11": "To the Champions of Varenthal",
   "12": "The Night the Bells Tolled",
   "13": "A Crown of Knives",
+  "14": "Names Define Us",
   "2": "Mission Under Fire",
   "3": "The Glowing Goat",
   "4": "Interrogations and Conspiracies",
@@ -23,8 +24,8 @@
  "ready": [
   "The loyal page"
  ],
- "aimed": 10,
- "live_plans": 35,
+ "aimed": 3,
+ "live_plans": 29,
  "open_threads": 11,
  "problems": 0
 }
