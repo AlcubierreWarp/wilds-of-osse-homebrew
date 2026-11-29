@@ -54,6 +54,11 @@
    "id": "protect-lord-cassian-aerrowyn",
    "name": "Protect Lord Cassian Aerrowyn",
    "aim": "Keep Marquis Corvane Aerrowyn's son alive."
+  },
+  {
+   "id": "find-under-steward-grey",
+   "name": "Find Under-Steward Grey",
+   "aim": "Corvane wants the under-steward who used his seal found, alive if possible."
   }
  ],
  "sessions": [
@@ -1851,6 +1856,114 @@
      "text": "No new items this session. The remaining blank rune tablets from the **Vantry Runeworks** are still in **Belaskro**'s possession."
     }
    ]
+  },
+  {
+   "n": 14,
+   "title": "Names Define Us",
+   "summary": [
+    "As the ballroom of **Aerrowyn Manor** emptied after the gala, an elderly servant shuffled up to **GUS** and said, \"Fine weather for the season.\" GUS gave the answer: \"Every season has weather.\" The old man was **Vigil**, and he called himself a Steven too: the first of the Stevens, the eldest and most knowledgeable. GUS looked hard for chrome or brass and found only what seemed to be flesh and blood. \"There are techniques to our craft,\" Vigil said. \"Disguises.\"",
+    "\"Names define us,\" **Vigil** told him. A Steven follows orders. A Gus, or a Vigil, breaks the mould and can make his own. When GUS asked to be called Steve, Vigil gently suggested it was a human name that would raise eyebrows, and that the choice was GUS's alone. GUS then asked who he was linked to now that **Lieutenant Wrent** was alive again. The answer: no one. A severed handler link can never be restored. GUS could choose to become a Steven, and only a Steven, under a new handler, but he could never undo it. Until then the order stands: find out how the breach occurred. GUS said he would recharge on it. \"Don't call me,\" said Vigil, hobbling off. \"I'll call you.\"",
+    "After a long rest, **Belaskro** was woken at dawn by a servant in deep red robes who offered to replace his clothes. Belaskro kept his own. He was led to the sunroom, where **Corvane Aerrowyn** sat at a table laid for two, unslept, his knuckles still raw from the hammer. **GUS** was brought in to wait at the back. Belaskro, eyes on his plate, finally told his uncle the truth: **Aldous** and **Sloane** were killed years ago. \"It's just me now.\" A big hand landed on his shoulder. Corvane had known all along. He had kept watch on **Shadowvale**, and his silence had been a test of who his nephew is. \"You've passed with glowing colours. I think Aldous would be proud of who you've become.\" Family, he said, is everything.",
+    "Then **Corvane** talked politics. The Queen, he said, is clearing the field for **Prince Elias**: the **Silverglass Annex**, the bad runes slipping into the champions' supplies, and now the gala. **Moravel** and **Aldric** are dead, **Éclair** and **Noémie** lived only because they beat the poison, and **Cassian** cannot walk, with no healer able to find the cause. If Elias has magic at all, the rumour goes, it is buried deep. Corvane asked for **Belaskro**'s help as family, and Belaskro gave it. The first task: find **Under-Steward Grey**, whose order points straight at Corvane. Grey's office and apartment in the manor basement are open to Belaskro and **GUS**. \"Find me Grey. Alive, if you can manage it.\" Corvane left for the **King's Council**: there had been brawling in the dockyards overnight over the **Sundermark Brides**, unrest all over the city, and not enough guards or **Marshals** to go round. He decided to just call GUS \"Gus\".",
+    "Across town at the **Meow embassy**, **Princess Timbit** and **Gabriele** breakfasted in the solarium with **Ambassador Honey Cruller**, Persian cat guards at the doors watching Timbit's every move. Honey read the morning paper as a servant turned the pages. The opinion pages already whispered that **Corvane** was behind the attack, which Honey doubted. Then the Crown's own announcement: the **Unbowed** had taken responsibility. That was the name Honey had been waiting for. Timbit was sure the Crown had hit its own gala. Gabriele explained he was her independent contractor, generously paid, and Timbit argued that she was capable, part of a real investigation, and owed a ship by the Queen herself. Honey relented: she may keep investigating, but she must come to him before doing anything exceptionally dangerous.",
+    "Lord **Jared Dreveth** arrived to say goodbye: a mountain of a man in muddy brown robes, leaving the city before it turned on his house. He asked **House Puss** to speak for **Seranthis**'s people in the city, and Honey agreed. Jared pressed **Gabriele** once more to come home with him. Seranthis's faith, he said, is failing the people, and the king's **Lean Devotion** has the faithful fasting three days a week: \"The priests call it purification. The granaries call it arithmetic.\"",
+    "**Belaskro** and **GUS** arrived, and **Gabriele** took Belaskro aside. He told his friend the real reason he must go: **Father Barichello** is in **Seranthis**, and so might be answers about the item of power. **The Marshals** must not know. Belaskro gave his blessing, and Gabriele sent him off with a hug and a touch of guidance. Meanwhile GUS helpfully warned Jared that Gabriele carries a criminal record (public urination, escape, resisting arrest and possession of possibly magical items), all pardoned. Gabriele read Jared perfectly: the lord was delighted, and saw in this soldier-priest a ticket to status back home. Jared, for his part, knows Gabriele wants something too. Gabriele agreed to go, and conjured food and water out of thin air. \"The Mother's Grace!\"",
+    "With her bodyguard leaving, **Timbit** drafted **Belaskro**, on terms that include grooming and petting, and Honey released her into his care with a warning about very angry cats. On the steps **Gabriele** said his goodbyes: to Belaskro, to **GUS** (\"You may return as a friend and not a criminal\"), and to Timbit, who wound around his legs. GUS excused himself for an oil leak. In the carriage Gabriele preached the Old Testament to an enthralled Jared. Then the caravan turned off its route. Around the corner, some thirty **House Moravel** soldiers barred the gate of the **Seranthis embassy**, and a platoon of gleaming **Marshal constructs** was marching down from the **Sanctuary** toward them. \"Exactly as I thought,\" said Jared. \"Blame us for the dead. Good thing we're not going back.\""
+   ],
+   "quests": [
+    {
+     "id": "find-father-barichello",
+     "status": "changed",
+     "text": "**Gabriele** has left **Althon's Gate** for **Sundermark** as **Jared Dreveth**'s guest, to search for **Father Barichello** in **Seranthis**.",
+     "clues": []
+    },
+    {
+     "id": "find-under-steward-grey",
+     "status": "new",
+     "text": "**Corvane** wants **Grey** found, alive if possible: Grey's order under Corvane's seal points at Corvane. **Belaskro** and **GUS** may search Grey's office and apartment in the manor basement.",
+     "clues": [
+      "**Grey** wore **House Aerrowyn**'s oathmark, **Corvane** says"
+     ]
+    },
+    {
+     "id": "uncover-the-noble-house-conspiracy",
+     "status": "changed",
+     "text": "**Corvane** told **Belaskro** the Queen is clearing the field for **Prince Elias**, from the **Silverglass Annex** to the gala. **The Crown** now blames the **Unbowed**, while the papers whisper about Corvane. **House Moravel**'s soldiers have surrounded the **Seranthis embassy**.",
+     "clues": [
+      "**Corvane**: the bad runes in the champions' supplies are the Queen's work",
+      "**The Crown** named the **Unbowed** by the next morning"
+     ]
+    },
+    {
+     "id": "investigate-the-unbowed",
+     "status": "changed",
+     "text": "**The Crown** announced that the **Unbowed** took responsibility for the gala attack. There was brawling in the dockyards overnight.",
+     "clues": []
+    },
+    {
+     "id": "investigate-the-tournament-sabotage",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    },
+    {
+     "id": "uncover-the-purpose-of-the-magical-box",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    },
+    {
+     "id": "investigate-the-pyreborn",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    },
+    {
+     "id": "protect-the-tournament-champions",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    }
+   ],
+   "npcs": [
+    {
+     "name": "Vigil",
+     "title": "",
+     "faction": "Arcane Marshals",
+     "role": "Marshal Intelligence",
+     "state": "",
+     "new": false,
+     "text": "Met **GUS** in disguise as an elderly servant. Says he is the first of the Stevens. Told GUS he is linked to no one, and that becoming a Steven again could never be undone."
+    },
+    {
+     "name": "Corvane Aerrowyn",
+     "title": "Marquis",
+     "faction": "House Aerrowyn",
+     "role": "Belaskro's uncle",
+     "state": "",
+     "new": false,
+     "text": "Knew about **Aldous** and **Sloane** all along; called it a test of loyalty, which **Belaskro** passed. Blames the Queen and asked Belaskro and **GUS** to find **Grey**."
+    },
+    {
+     "name": "Honey Cruller",
+     "title": "Ambassador",
+     "faction": "House Puss",
+     "role": "Kingdom of Meow ambassador",
+     "state": "",
+     "new": false,
+     "text": "Let **Timbit** keep investigating, with **Belaskro** as her bodyguard. Agreed to speak for **Seranthis**'s people in the city."
+    },
+    {
+     "name": "Jared Dreveth",
+     "title": "Lord",
+     "faction": "House Dreveth",
+     "role": "lord of the household",
+     "state": "",
+     "new": false,
+     "text": "Left the city with **Gabriele** as his guest, eager to learn his faith. Saw **Moravel** soldiers at his embassy gate on the way out."
+    }
+   ],
+   "items": []
   }
  ]
 }
