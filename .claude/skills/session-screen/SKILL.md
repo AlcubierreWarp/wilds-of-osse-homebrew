@@ -12,7 +12,7 @@ One self-contained page per session, `screen/sNN.html`, with two layouts of the 
 | iPad | `screen/sNN.html#ipad` | iPad in landscape, 1024 by 740, tap only |
 | Tall | `screen/sNN.html#tall` | the vertical 1080p monitor, 1080 by 1920, browser full screen |
 
-Both follow the iPad layout: Spotlight plus one view at a time. On the iPad, Spotlight sits on the left and the view on the right; on the tall screen, Spotlight sits on top and the view fills the rest. The look is the table hub's (`index.html`): its palette, its fonts and its gold-on-dark panels. Start a new screen from the most recent one built to this standard; until there is one, take the iPad view of `screen/s13.html` for the structure and the hub for the look.
+Both layouts show the scene intro (Spotlight) plus one view at a time. On the iPad the intro sits on the left and the view on the right; on the tall screen the intro sits on top and the view fills the rest. The first view is always the scene's Outline. The look is the hub's Wilds of Ossë theme (the Cover poster palette in `index.html`, without the poster image). Start a new screen from the most recent one built to this standard: `screen/s14.html`.
 
 The hub's game master section finds the screen by itself (see step 6). Tom runs combat in Roll20 and talks in Discord voice; the screen is his notes and trackers, never a battle map.
 
@@ -24,7 +24,7 @@ From the plan, pull:
 
 | Plan section | Becomes |
 |---|---|
-| Movements (scene, type, minutes, lead, jobs, flagged beats, pen questions) | `MOVES`, and the tabs |
+| Movements (scene, type, minutes, lead, jobs, who else is there, Opens on, cards) | `MOVES`, and the tabs |
 | Roll call or cast state | `ROLL` |
 | Finds, rolls, what each gives, who | `EVID` |
 | Initiative carried over | `INIT` |
@@ -34,36 +34,24 @@ From the plan, pull:
 
 ## 2. Shape the screen around the story
 
-- One movement per scene. A planned scene prints whole with `python3 tools/osse/osse.py scene NAME` (or, before it is in the vault, `paths_sync.py board S<n>`): its situation, purpose and Opens on open the movement, its cues become the triggers on the flagged beats, and its exits the ways out. Its Any time cards stay apart from the beats that run in order: show them as ready at any point in the movement. A decision's options show with where each leads or what happens. A floating scene (`~` in the running order) is a movement Tom can call when it fits: leave it unnumbered, at its place in the order, and print its after and before limits. Mark a critical decision plainly. Each names its lead PC, a job for every other PC, the flagged beats, and the pen questions.
-- Each movement also carries the stakes (`st`): for each PC who faces a decision in that scene, the decision in one line, then the considerations the game master can offer from that character's history. Use only facts from the plan and the campaign record. Keep sealed secrets out of it. A PC with no decision is left out. This feeds the Stakes view.
+- One movement per scene. A planned scene prints whole with `python3 tools/osse/osse.py scene NAME` (or, before it is in the vault, `paths_sync.py board S<n>`): its situation, purpose and Opens on open the movement, its cues become the triggers on the flagged beats, and its exits the ways out. Its Any time cards stay apart from the beats that run in order: show them as ready at any point in the movement. A decision's options show with where each leads or what happens. A floating scene (`~` in the running order) is a movement Tom can call when it fits: leave it unnumbered, at its place in the order, and print its after and before limits. Mark a critical decision plainly. Each names its lead PC, a job for every other PC (or where they are, off stage), the NPCs present with a line each, and the flagged beats.
+- What Tom needs most is the introduction and the shape of the scene. The intro (Spotlight) shows, in this order: where; who is in the scene (PCs with their jobs, then NPCs); who is off stage; Opens on (the read-aloud paragraphs, then See, Hear, Smell and Going on); then the situation. If a scene on the board has no Opens on, write one from the vault, show it to Tom, and draft it onto the board with the `paths` skill once he agrees.
+- The Outline view is the scene's structure, not its detail: Any time cards first, then the cards in order, numbered, each with its kind, title and ⚑ if it must drop, and a box to mark it played. A decision forks into lanes, one per option, with the cards each option leads to; options that lead nowhere on the board show their outcome. Tap a card to open it: its cue, Tom's full text from the board, its options to choose, Mark played, a link to its script if it has one, and ◀ ▶ to step through the scene's cards.
+- No Stakes view and no pen prompts: Tom does not use them at the table.
 - Set `order` on a movement when the plan fixes the order the PCs are taken in.
-- Pick the views each movement offers by what the scene is (`TV`). Next in Spotlight moves to the next movement and its first view:
+- Pick the views each movement offers by what the scene is (`TV`), after Outline. Next in Spotlight moves to the next movement and its Outline:
 
 | Scene type | Views |
 |---|---|
 | Combat | Stat blocks, Health (bars, statuses and resistances for everyone in the fight), Initiative (rolls, damage and healing, bench, add someone), Voices, Roll call |
-| Roleplay, investigation | Roll call, Evidence (full width), Voices, Sealed |
+| Roleplay, investigation | Script (when the scene has set speeches), Roll call, Evidence, Voices, Stats, Sealed |
 | Speeches, endings | Speech view in large type with fill-ins from Roll call, Roll call, Evidence, Sealed |
 
-- Spotlight is always on screen. Stakes opens from Spotlight, each decision with its considerations on a tap. Sealed is a view of its own, closed until tapped.
+- Spotlight is always on screen. Sealed is a view of its own, closed until tapped.
 - Retire views the session does not need. Add a bespoke one when a scene has its own mechanic (S13: The Hand).
 - Health and Initiative share one list of combatants (`CMB0`: side, initiative, hit points, AC, attack line, resistances, statuses, in the fight or on the bench). Initiative edits rolls and hit points and moves people to and from the bench; Health shows the result. Keep both, and keep + Add.
 - Keep the Export button. Its text must list every beat, clue, roll call state and the fight as plain Markdown, flag what was not reached or not found, and end with the board state so it can be restored. Tom gives it to Claude for the post-session sync, with the summary and transcript.
 - Both layouts are tap first: targets 44px or larger, a number pad instead of a text field, nothing that needs hover. Combat pairs the foe tracker with Initiative. The base address picks the layout from the window's shape (portrait gives tall, landscape gives iPad); `#ipad` and `#tall` force it.
-
-## Hand the pen prompts
-
-Each movement has two to four prompts, stored as `[who, prompt, then]`. Write them this way:
-
-- Give half, ask for half. State the part you would have narrated, and leave one gap sized for a single answer. "What happens next?" is too wide.
-- Stay inside the character: their memory, feelings, body, senses, choices and past. Never ask a player to invent an NPC's secret, a clue, or the result of their own action. In an investigation, give the clue and ask what the character makes of it.
-- Paint the scene for the whole table: name the mood, then ask "what do you see that shows it?" Address these to "Anyone" so nobody is put on the spot.
-- Open with what, who, where, when or how. No yes or no questions unless both answers lead somewhere. No questions that need a proper noun.
-- Stage it: an easy, concrete question first, then a deeper one in `then`.
-- Do not ask what you cannot accept. Fix what the plan needs to stay true.
-- Aim at motive and relationships, and plan how the answer comes back later in the scene.
-
-Sources: Jason Cordova's Paint the Scene (The Gauntlet), the Gauntlet forum thread on leading questions, The Alexandrian on description-on-demand, and Sly Flourish on asking the wrong questions.
 
 ## 3. Stat blocks
 
@@ -84,8 +72,8 @@ NPCs: every move must be a published mechanic, or a baseline rule with new flavo
 ## 4. Design rules
 
 - One file. The hub's Google Fonts link (Cinzel, Spectral, IBM Plex Mono) is the only outside resource; no other fonts, scripts or images. State lives in `localStorage` under a key unique to the session (`osse-sNN-v1`), so both layouts on one device stay in step. The iPad and the tall screen are separate devices and keep separate state.
-- The hub's tokens: `--ink:#0b0908`, `--panel:#16110e`, `--panel-2:#1d1612`, `--gold:#d2a851`, `--gold-hi:#f0d494`, `--gold-lo:#8d6829`, `--velvet:#6b1220`, `--text:#ece2cf`, `--muted:#a99a82`. Cinzel for headings, Spectral for text, Plex Mono for labels and numbers. Panels are the hub's cards; buttons are its gold buttons. Keep the PC colours from the last screen.
-- Nothing the game master needs in the moment may sit behind a scroll in Spotlight. The main control of a view sits in its header and never scrolls away. Next names where it goes.
+- The Wilds of Ossë theme (the hub's Cover poster tokens): `--ink:#08080a`, `--panel:rgba(9,9,12,.74)`, `--panel-2:rgba(20,19,24,.56)`, `--line:rgba(198,200,218,.17)`, `--gold:#c99a5b` (Gus's bronze), `--gold-hi:#ebe8e1` (stone silver), `--gold-lo:#6f6b7d`, `--velvet-hi:#6b50d6`, `--arcane:#a58bff` (violet lightning), `--text:#e9e6e0`, `--muted:#b0aeb8`. A dark fog behind everything, with ember light low on the left and violet on the right; glass panels (blur); bronze gradient buttons; headings in stone silver with a violet glow; rules that run bronze to violet. No poster image. Cinzel for headings, Spectral for text, Plex Mono for labels and numbers. Keep the PC colours from the last screen.
+- The intro may scroll on the iPad; its header (title, question, Next) may not. The main control of a view sits in its header and never scrolls away. Next names where it goes.
 - The top bar ends, at the right, with the DM navigation: `<a class="home" href="../">Table hub</a><a class="home" href="../vault/">Vault</a><a class="home" href="../vault/paths.html">Planner</a>`, styled to the screen.
 - Every screen has the game master lock. Put these lines in its `<head>`, exactly (the same as `DM_HEAD` in `tools/osse/pages.py`): `<style>html:not(.dm-ok) body>*:not(#dmlock){display:none!important}</style><script>try{var k=localStorage,g=k.getItem("gus-key-gm");if(!k.getItem("osse-hub-dm")&&g)k.setItem("osse-hub-dm",g);if(k.getItem("osse-hub-dm"))document.documentElement.classList.add("dm-ok")}catch(e){}</script><script src="../assets/dm.js" defer></script>`
 - Anything that wipes state needs a second tap. Numbers that change often get a typed field as well as buttons.
@@ -98,7 +86,7 @@ Run the `screen` preview server (`.claude/launch.json`) and check in the browser
 
 1. `#ipad` at 1024 by 740 and `#tall` at 1080 by 1920: every movement and view, nothing cut off in Spotlight, the number pad, no control under 44px.
 2. The base address picks the right layout in portrait and in landscape.
-3. Click through: Next across all movements, damage entry, roll call taps, evidence ticks, sealed open and close, every stat block and voice.
+3. Click through: Next across all movements, every card in every Outline (it opens, steps with ◀ ▶, closes), decision choices and their lanes, damage entry, roll call taps, sealed open and close, every stat block and voice.
 4. No console errors, and no `{{` left showing.
 
 ## 6. Publish
