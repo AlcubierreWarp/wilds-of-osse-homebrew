@@ -387,6 +387,1134 @@
 					"One ward a round, then Cassian. It trusts the count."
 				]
 			}
+		},
+		{
+			"name": "Queen Sabine Varenthal",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"L",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 11,
+					"from": [
+						"court dress"
+					]
+				}
+			],
+			"hp": {
+				"average": 9,
+				"formula": "2d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 12,
+			"con": 11,
+			"int": 14,
+			"wis": 14,
+			"cha": 18,
+			"passive": 12,
+			"cr": "1/8",
+			"group": [
+				"House Varenthal"
+			],
+			"skill": {
+				"history": "+4",
+				"insight": "+4",
+				"persuasion": "+6"
+			},
+			"languages": [
+				"Common",
+				"two other languages"
+			],
+			"action": [
+				{
+					"name": "Dagger",
+					"entries": [
+						"{@atk mw,rw} {@hit 3} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}3 ({@damage 1d4 + 1}) piercing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Queen consort of Varenthal and mother of Prince Elias. Graceful in public, and rarely seen in it.",
+					"She came to the Kilnworks fire and promised Crown money to rebuild (S8). At the Aerrowyn gala she gave the royal toast: counterfeit shield runes confirmed, the tournament postponed two months, live combat training banned (S11). When the dome fell she told Timbit the crown was in her debt (S12), and later promised her a fast sailboat with cannons to settle it (S13)."
+				]
+			}
+		},
+		{
+			"name": "Lady Odile",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"N"
+			],
+			"ac": [
+				12
+			],
+			"hp": {
+				"average": 9,
+				"formula": "2d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 14,
+			"con": 10,
+			"int": 13,
+			"wis": 13,
+			"cha": 16,
+			"passive": 11,
+			"cr": "1/8",
+			"group": [
+				"House Halvenne"
+			],
+			"skill": {
+				"deception": "+5",
+				"insight": "+3",
+				"persuasion": "+5"
+			},
+			"languages": [
+				"Common",
+				"two other languages"
+			],
+			"action": [
+				{
+					"name": "Dagger",
+					"entries": [
+						"{@atk mw,rw} {@hit 4} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Parry",
+					"entries": [
+						"Odile adds 2 to her AC against one melee attack that would hit her. To do so, Odile must see the attacker and be wielding a melee weapon."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Daughter of House Halvenne, seventeen, and the current belle of the Varenthal court: the most eligible noblewoman at the gala (S10). Poised, composed and plainly bored by all of it.",
+					"She knows Timbit through shared hobbies, and spent the evening annoyed by her brother Rowan hovering over her (S11)."
+				]
+			}
+		},
+		{
+			"name": "Noémie Vayne",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"C",
+				"G"
+			],
+			"ac": [
+				12,
+				{
+					"ac": 15,
+					"condition": "with {@spell mage armor}",
+					"braces": true
+				}
+			],
+			"hp": {
+				"average": 38,
+				"formula": "7d6 + 14"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 14,
+			"con": 14,
+			"int": 10,
+			"wis": 12,
+			"cha": 18,
+			"passive": 11,
+			"cr": "5",
+			"group": [
+				"House Vayne"
+			],
+			"save": {
+				"con": "+5",
+				"cha": "+7"
+			},
+			"skill": {
+				"performance": "+7",
+				"survival": "+4"
+			},
+			"languages": [
+				"Common"
+			],
+			"trait": [
+				{
+					"name": "Font of Magic",
+					"entries": [
+						"Noémie has 7 sorcery points. She can spend them to create spell slots or fuel Metamagic, and turn spell slots into points, as the sorcerer feature."
+					]
+				},
+				{
+					"name": "Metamagic",
+					"entries": [
+						"When she casts a spell, Noémie can spend sorcery points on Quickened Spell (2 points: cast a spell with a casting time of 1 action as a bonus action) or Twinned Spell (points equal to the spell's level, 1 for a cantrip: a spell that targets only one creature targets a second one)."
+					]
+				},
+				{
+					"name": "Favoured by the Gods (Recharges after a Short or Long Rest)",
+					"entries": [
+						"When Noémie fails a saving throw or misses with an attack roll, she rolls {@dice 2d4} and adds the number rolled to the total, possibly changing the outcome."
+					]
+				},
+				{
+					"name": "Empowered Healing",
+					"entries": [
+						"Once per turn, when Noémie or an ally within 5 feet of her rolls dice to restore hit points with a spell, she can spend 1 sorcery point to reroll any number of those dice. She must use the new rolls."
+					]
+				}
+			],
+			"spellcasting": [
+				{
+					"name": "Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Noémie is a 7th-level sorcerer (divine soul). Her spellcasting ability is Charisma (spell save {@dc 15}, {@hit 7} to hit with spell attacks). She knows the following spells:"
+					],
+					"spells": {
+						"0": {
+							"spells": [
+								"{@spell dancing lights}",
+								"{@spell fire bolt}",
+								"{@spell light}",
+								"{@spell prestidigitation}",
+								"{@spell sacred flame}"
+							]
+						},
+						"1": {
+							"slots": 4,
+							"spells": [
+								"{@spell cure wounds}",
+								"{@spell guiding bolt}",
+								"{@spell healing word}",
+								"{@spell mage armor}",
+								"{@spell shield}"
+							]
+						},
+						"2": {
+							"slots": 3,
+							"spells": [
+								"{@spell lesser restoration}",
+								"{@spell misty step}"
+							]
+						},
+						"3": {
+							"slots": 3,
+							"spells": [
+								"{@spell haste}"
+							]
+						},
+						"4": {
+							"slots": 1,
+							"spells": [
+								"{@spell greater invisibility}"
+							]
+						}
+					},
+					"ability": "cha"
+				}
+			],
+			"action": [
+				{
+					"name": "Dagger",
+					"entries": [
+						"{@atk mw,rw} {@hit 5} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"House Vayne's Royal Tournament champion: young, loud and joyful, and fond of swearing in church words in front of a priest. \"Relax, mon chum, it's a party!\"",
+					"At the gala she bonded with Belaskro over frontier monster-hunting, plied him with shots and declared for Corvane's open tournament (S11). Wounded in the attack, she fought off several strikes before the poison dropped her (S12). A House Vayne cleric stabilized her (S13)."
+				]
+			}
+		},
+		{
+			"name": "Rowan Halvenne",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 16,
+					"from": [
+						"studded leather"
+					]
+				}
+			],
+			"hp": {
+				"average": 52,
+				"formula": "7d10 + 14"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 18,
+			"con": 14,
+			"int": 14,
+			"wis": 10,
+			"cha": 14,
+			"passive": 10,
+			"cr": "5",
+			"group": [
+				"House Halvenne"
+			],
+			"save": {
+				"str": "+3",
+				"con": "+5"
+			},
+			"skill": {
+				"acrobatics": "+7",
+				"arcana": "+5",
+				"performance": "+5",
+				"persuasion": "+5"
+			},
+			"languages": [
+				"Common",
+				"one other language"
+			],
+			"trait": [
+				{
+					"name": "Action Surge (Recharges after a Short or Long Rest)",
+					"entries": [
+						"On his turn, Rowan can take one additional action."
+					]
+				},
+				{
+					"name": "Duelling Style",
+					"entries": [
+						"Rowan adds 2 to damage rolls with a melee weapon held in one hand when he wields no other weapon (included in the attack)."
+					]
+				}
+			],
+			"spellcasting": [
+				{
+					"name": "Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Rowan is a 7th-level fighter (eldritch knight). His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He knows the following wizard spells:"
+					],
+					"spells": {
+						"0": {
+							"spells": [
+								"{@spell fire bolt}",
+								"{@spell light}"
+							]
+						},
+						"1": {
+							"slots": 4,
+							"spells": [
+								"{@spell magic missile}",
+								"{@spell shield}",
+								"{@spell thunderwave}"
+							]
+						},
+						"2": {
+							"slots": 2,
+							"spells": [
+								"{@spell misty step}",
+								"{@spell shatter}"
+							]
+						}
+					},
+					"ability": "int"
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Rowan makes two rapier attacks."
+					]
+				},
+				{
+					"name": "Rapier",
+					"entries": [
+						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}10 ({@damage 1d8 + 6}) piercing damage."
+					]
+				}
+			],
+			"bonus": [
+				{
+					"name": "War Magic",
+					"entries": [
+						"When Rowan uses his action to cast a cantrip, he can make one weapon attack."
+					]
+				},
+				{
+					"name": "Second Wind (Recharges after a Short or Long Rest)",
+					"entries": [
+						"Rowan regains 12 ({@dice 1d10 + 7}) hit points."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Defensive Duelist",
+					"entries": [
+						"When a creature Rowan can see hits him with a melee attack while he is wielding his rapier, he adds 3 to his AC for that attack, possibly causing it to miss."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"House Halvenne's Royal Tournament champion and Lady Odile's brother. Smooth and vain, and always aware of who is watching.",
+					"He hovered over his sister all evening at the Aerrowyn gala, to her annoyance (S11). When the Knives struck he shoved his own Knife prone in the opening volley and survived (S12)."
+				]
+			}
+		},
+		{
+			"name": "Ander Voss",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"L",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 18,
+					"from": [
+						"plate armour"
+					]
+				}
+			],
+			"hp": {
+				"average": 52,
+				"formula": "8d8 + 16"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 16,
+			"dex": 11,
+			"con": 14,
+			"int": 11,
+			"wis": 11,
+			"cha": 15,
+			"passive": 10,
+			"cr": "3",
+			"save": {
+				"con": "+4",
+				"wis": "+2"
+			},
+			"skill": {
+				"athletics": "+5"
+			},
+			"languages": [
+				"Common"
+			],
+			"trait": [
+				{
+					"name": "Brave",
+					"entries": [
+						"Voss has advantage on saving throws against being {@condition frightened}."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Voss makes two melee attacks."
+					]
+				},
+				{
+					"name": "Greatsword",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}10 ({@damage 2d6 + 3}) slashing damage."
+					]
+				},
+				{
+					"name": "Heavy Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 2} to hit, range 100/400 ft., one target. {@h}5 ({@damage 1d10}) piercing damage."
+					]
+				},
+				{
+					"name": "Leadership (Recharges after a Short or Long Rest)",
+					"entries": [
+						"For 1 minute, Voss can utter a special command or warning whenever a nonhostile creature that he can see within 30 feet of him makes an attack roll or a saving throw. The creature can add a {@dice d4} to its roll provided it can hear and understand Voss. A creature can benefit from only one Leadership die at a time. This effect ends if Voss is {@condition incapacitated}."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Parry",
+					"entries": [
+						"Voss adds 2 to his AC against one melee attack that would hit him. To do so, Voss must see the attacker and be wielding a melee weapon."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Ser Ander Voss, a Royal Tournament coach. Clipped, with a drill-yard cadence, and he answers questions with corrections.",
+					"He was badly burned at the Silverglass Annex and taken to Everlight Hospital before the party arrived (S6)."
+				]
+			}
+		},
+		{
+			"name": "Ambassador Honey Cruller",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"catfolk"
+				]
+			},
+			"alignment": [
+				"L",
+				"N"
+			],
+			"ac": [
+				12
+			],
+			"hp": {
+				"average": 27,
+				"formula": "6d8"
+			},
+			"speed": {
+				"walk": 30,
+				"climb": 30
+			},
+			"str": 10,
+			"dex": 15,
+			"con": 10,
+			"int": 14,
+			"wis": 14,
+			"cha": 16,
+			"passive": 16,
+			"cr": "1",
+			"group": [
+				"Kingdom of Meow"
+			],
+			"skill": {
+				"deception": "+5",
+				"insight": "+4",
+				"investigation": "+4",
+				"perception": "+6",
+				"persuasion": "+5",
+				"stealth": "+4"
+			},
+			"senses": [
+				"darkvision 60 ft."
+			],
+			"languages": [
+				"Common",
+				"one other language"
+			],
+			"trait": [
+				{
+					"name": "Feline Agility",
+					"entries": [
+						"When Honey moves on his turn in combat, he can double his speed until the end of that turn. He can do so again only after a turn in which he does not move at all."
+					]
+				},
+				{
+					"name": "Cunning Action",
+					"entries": [
+						"On each of his turns, Honey can use a bonus action to take the {@action Dash}, {@action Disengage}, or {@action Hide} action."
+					]
+				},
+				{
+					"name": "Sneak Attack (1/Turn)",
+					"entries": [
+						"Honey deals an extra 7 ({@damage 2d6}) damage when he hits a target with a weapon attack and has advantage on the attack roll, or when the target is within 5 feet of an ally of Honey's that isn't {@condition incapacitated} and Honey doesn't have disadvantage on the attack roll."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Honey makes two melee attacks."
+					]
+				},
+				{
+					"name": "Shortsword",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) piercing damage."
+					]
+				},
+				{
+					"name": "Claws",
+					"entries": [
+						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}2 ({@damage 1d4}) slashing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Ambassador of the Kingdom of Meow in Althon's Gate, of House Puss, and Princess Timbit's uncle and guardian (S14). A Persian cat, unhurried and immaculately polite, who lands the knife in the second half of the sentence: \"We are guests. Guests are watched.\"",
+					"At the Aerrowyn gala he leapt onto the face of the Knife attacking Éclair and bought her time (S12). He has since let Timbit go free to continue her investigations, with Belaskro as her bodyguard, and agreed that House Puss will act as consulate for Seranthis (S14)."
+				]
+			}
+		},
+		{
+			"name": "Ordell Vantry",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"L",
+				"N"
+			],
+			"ac": [
+				11
+			],
+			"hp": {
+				"average": 9,
+				"formula": "2d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 12,
+			"con": 11,
+			"int": 16,
+			"wis": 14,
+			"cha": 14,
+			"passive": 12,
+			"cr": "1/8",
+			"skill": {
+				"arcana": "+5",
+				"insight": "+4",
+				"persuasion": "+4"
+			},
+			"languages": [
+				"Common",
+				"one other language"
+			],
+			"action": [
+				{
+					"name": "Dagger",
+					"entries": [
+						"{@atk mw,rw} {@hit 3} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}3 ({@damage 1d4 + 1}) piercing damage."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Parry",
+					"entries": [
+						"Vantry adds 2 to his AC against one melee attack that would hit him. To do so, Vantry must see the attacker and be wielding a melee weapon."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Guildmaster of Vantry Runeworks, whose charter ran four generations (S7). Precise, formal and slightly theatrical about the trade: \"Every seal that leaves this floor is inspected. Every one.\"",
+					"GUS talked his way into his office and questioned him about missing rune blanks; Vantry summoned his floor supervisor, who disappeared (S6). His charter was lost to fire (S7)."
+				]
+			}
+		},
+		{
+			"name": "Dunmore",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"L",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 18,
+					"from": [
+						"breastplate",
+						"shield"
+					]
+				}
+			],
+			"hp": {
+				"average": 75,
+				"formula": "10d8 + 30"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 18,
+			"dex": 14,
+			"con": 16,
+			"int": 12,
+			"wis": 14,
+			"cha": 13,
+			"passive": 14,
+			"cr": "4",
+			"group": [
+				"House Aerrowyn"
+			],
+			"skill": {
+				"athletics": "+6",
+				"perception": "+4"
+			},
+			"languages": [
+				"Common"
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Dunmore makes two attacks, using Javelin or Longsword in any combination."
+					]
+				},
+				{
+					"name": "Javelin",
+					"entries": [
+						"{@atk mw,rw} {@hit 6} to hit, reach 5 ft. or range 30/120 ft., one target. {@h}14 ({@damage 3d6 + 4}) piercing damage."
+					]
+				},
+				{
+					"name": "Longsword",
+					"entries": [
+						"{@atk mw} {@hit 6} to hit, reach 5 ft., one target. {@h}15 ({@damage 2d10 + 4}) slashing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Captain Dunmore of the Aerrowyn Manor guard, answerable to House Aerrowyn for the manor and its grounds (S13)."
+				]
+			}
+		},
+		{
+			"name": "Ellard Fenn",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"N",
+				"G"
+			],
+			"ac": [
+				9
+			],
+			"hp": {
+				"average": 4,
+				"formula": "1d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 9,
+			"con": 11,
+			"int": 10,
+			"wis": 13,
+			"cha": 10,
+			"passive": 13,
+			"cr": "0",
+			"skill": {
+				"perception": "+3"
+			},
+			"languages": [
+				"Common"
+			],
+			"trait": [
+				{
+					"name": "Training",
+					"entries": [
+						"Ellard has proficiency in Perception and has advantage whenever he makes an ability check using that skill."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Broom",
+					"entries": [
+						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}2 ({@damage 1d4}) bludgeoning damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Groundskeeper at the Silverglass Annex for twenty years, living in a hut on site. Rambling and folksy, and he circles back when nervous: \"Twenty years I've swept these boards.\"",
+					"He saw the shield fail at the Annex and told Belaskro what he saw (S6)."
+				]
+			}
+		},
+		{
+			"name": "Tip",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				12
+			],
+			"hp": {
+				"average": 4,
+				"formula": "1d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 9,
+			"dex": 14,
+			"con": 10,
+			"int": 12,
+			"wis": 11,
+			"cha": 15,
+			"passive": 10,
+			"cr": "0",
+			"skill": {
+				"performance": "+4"
+			},
+			"languages": [
+				"Common"
+			],
+			"trait": [
+				{
+					"name": "Training",
+					"entries": [
+						"Tip has proficiency in Performance and has advantage whenever he makes an ability check using that skill."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Shears",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d4 + 2}) piercing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Proprietor of Tip's Top Tailors in Althon's Gate, around thirty. Every garment is a performance and every customer an audience.",
+					"He dressed Belaskro and Gabriele for the Aerrowyn gala, rushed GUS's cape against an IOU for ten gold, and threw Gabriele out of the shop for good (S10)."
+				]
+			}
+		},
+		{
+			"name": "Lux Aveline Corstane",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"N",
+				"G"
+			],
+			"ac": [
+				{
+					"ac": 13,
+					"from": [
+						"chain shirt"
+					]
+				}
+			],
+			"hp": {
+				"average": 27,
+				"formula": "5d8 + 5"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 10,
+			"con": 12,
+			"int": 13,
+			"wis": 16,
+			"cha": 13,
+			"passive": 13,
+			"cr": "2",
+			"skill": {
+				"medicine": "+7",
+				"persuasion": "+3",
+				"religion": "+5"
+			},
+			"languages": [
+				"Common",
+				"one other language"
+			],
+			"trait": [
+				{
+					"name": "Disciple of Life",
+					"entries": [
+						"Whenever Lux uses a spell of 1st level or higher to restore hit points to a creature, it regains additional hit points equal to 2 + the spell's level."
+					]
+				}
+			],
+			"spellcasting": [
+				{
+					"name": "Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Lux is a 5th-level cleric (life domain). Her spellcasting ability is Wisdom (spell save {@dc 13}, {@hit 5} to hit with spell attacks). She has the following cleric spells prepared:"
+					],
+					"spells": {
+						"0": {
+							"spells": [
+								"{@spell light}",
+								"{@spell sacred flame}",
+								"{@spell spare the dying}",
+								"{@spell thaumaturgy}"
+							]
+						},
+						"1": {
+							"slots": 4,
+							"spells": [
+								"{@spell bless}*",
+								"{@spell cure wounds}*",
+								"{@spell healing word}",
+								"{@spell sanctuary}"
+							]
+						},
+						"2": {
+							"slots": 3,
+							"spells": [
+								"{@spell aid}",
+								"{@spell lesser restoration}*",
+								"{@spell spiritual weapon}*"
+							]
+						},
+						"3": {
+							"slots": 2,
+							"spells": [
+								"{@spell beacon of hope}*",
+								"{@spell mass healing word}",
+								"{@spell revivify}*"
+							]
+						}
+					},
+					"footerEntries": [
+						"*Domain spell, always prepared"
+					],
+					"ability": "wis"
+				}
+			],
+			"action": [
+				{
+					"name": "Mace",
+					"entries": [
+						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}3 ({@damage 1d6}) bludgeoning damage."
+					]
+				},
+				{
+					"name": "Channel Divinity: Preserve Life (Recharges after a Short or Long Rest)",
+					"entries": [
+						"Lux presents her holy symbol and restores up to 25 hit points, divided as she chooses among creatures within 30 feet of her. No creature can be brought above half its hit point maximum this way. It has no effect on undead or constructs."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Lux Aveline Corstane, priest of the poor-quarter mission, in bright robes and a low, quiet voice (S1).",
+					"She set Gabriele to serving food on the party's first visit (S1), evacuated civilians through the tunnels when the mission burned and brought the party to Rosalia at the basilica (S2), then saw them off and asked them not to come back (S3)."
+				]
+			}
+		},
+		{
+			"name": "Rosalia Whitlock",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": "humanoid",
+			"alignment": [
+				"N",
+				"G"
+			],
+			"ac": [
+				10
+			],
+			"hp": {
+				"average": 9,
+				"formula": "2d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 14,
+			"cha": 11,
+			"passive": 12,
+			"cr": "1/4",
+			"skill": {
+				"medicine": "+4",
+				"religion": "+2"
+			},
+			"languages": [
+				"Common"
+			],
+			"spellcasting": [
+				{
+					"name": "Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Rosalia is a 1st-level spellcaster. Her spellcasting ability is Wisdom (spell save {@dc 12}, {@hit 4} to hit with spell attacks). She has the following cleric spells prepared:"
+					],
+					"spells": {
+						"0": {
+							"spells": [
+								"{@spell light}",
+								"{@spell sacred flame}",
+								"{@spell thaumaturgy}"
+							]
+						},
+						"1": {
+							"slots": 2,
+							"spells": [
+								"{@spell bless}",
+								"{@spell cure wounds}",
+								"{@spell sanctuary}"
+							]
+						}
+					},
+					"ability": "wis"
+				}
+			],
+			"action": [
+				{
+					"name": "Club",
+					"entries": [
+						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}2 ({@damage 1d4}) bludgeoning damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"A volunteer at the poor-quarter mission. Soft-spoken and careful.",
+					"She saw Barichello seized at the mission by four or five Seranthis-accented men and dragged toward the docks, named The Glowing Goat as a place one of them drinks, and blessed the party as they left (S3)."
+				]
+			}
 		}
 	]
 }

@@ -630,6 +630,409 @@
 					"Flat, procedural, unhurried. He states facts and then waits. Under pressure he gets colder and more precise, and stops explaining himself entirely. He does not raise his voice and does not repeat himself."
 				]
 			}
+		},
+		{
+			"name": "Malachai Wrent",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"L",
+				"G"
+			],
+			"ac": [
+				{
+					"ac": 18,
+					"from": [
+						"plate armour"
+					]
+				}
+			],
+			"hp": {
+				"average": 52,
+				"formula": "8d8 + 16"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 16,
+			"dex": 11,
+			"con": 14,
+			"int": 12,
+			"wis": 13,
+			"cha": 15,
+			"passive": 11,
+			"cr": "3",
+			"group": [
+				"Arcane Marshals"
+			],
+			"save": {
+				"con": "+4",
+				"wis": "+3"
+			},
+			"skill": {
+				"insight": "+3",
+				"investigation": "+3"
+			},
+			"languages": [
+				"Common"
+			],
+			"trait": [
+				{
+					"name": "Brave",
+					"entries": [
+						"Wrent has advantage on saving throws against being {@condition frightened}."
+					]
+				},
+				{
+					"name": "Warded Kit",
+					"entries": [
+						"Wrent has advantage on saving throws against spells and other magical effects."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Wrent makes two melee attacks."
+					]
+				},
+				{
+					"name": "Greatsword",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}10 ({@damage 2d6 + 3}) slashing damage."
+					]
+				},
+				{
+					"name": "Heavy Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 2} to hit, range 100/400 ft., one target. {@h}5 ({@damage 1d10}) piercing damage."
+					]
+				},
+				{
+					"name": "Leadership (Recharges after a Short or Long Rest)",
+					"entries": [
+						"For 1 minute, Wrent can utter a special command or warning whenever a nonhostile creature that he can see within 30 feet of him makes an attack roll or a saving throw. The creature can add a {@dice d4} to its roll provided it can hear and understand Wrent. A creature can benefit from only one Leadership die at a time. This effect ends if Wrent is {@condition incapacitated}."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Parry",
+					"entries": [
+						"Wrent adds 2 to his AC against one melee attack that would hit him. To do so, Wrent must see the attacker and be wielding a melee weapon."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Lieutenant of the Arcane Marshals, born and raised in Althon's Gate. Rough, raspy and low-voiced. He questioned Gabriele under a truth-detection device, named GUS, and recruited the party onto the poor-quarter missing-persons lead (S1).",
+					"At the Aerrowyn gala he charged across the hall to stand over a fallen champion and was killed on the floor (S12). Gabriele brought him back within the minute; he called Gabriele a friend and lifted his supervision (S13)."
+				]
+			}
+		},
+		{
+			"name": "Yorwick Dray",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"L",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 17,
+					"from": [
+						"splint armour"
+					]
+				}
+			],
+			"hp": {
+				"average": 58,
+				"formula": "9d8 + 18"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 16,
+			"dex": 13,
+			"con": 14,
+			"int": 10,
+			"wis": 11,
+			"cha": 10,
+			"passive": 12,
+			"cr": "3",
+			"group": [
+				"Arcane Marshals"
+			],
+			"skill": {
+				"athletics": "+5",
+				"perception": "+2"
+			},
+			"languages": [
+				"Common"
+			],
+			"trait": [
+				{
+					"name": "Warded Kit",
+					"entries": [
+						"Dray has advantage on saving throws against spells and other magical effects."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Dray makes two longsword attacks. If he has a shortsword drawn, he can also make a shortsword attack."
+					]
+				},
+				{
+					"name": "Longsword",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}7 ({@damage 1d8 + 3}) slashing damage, or 8 ({@damage 1d10 + 3}) slashing damage if used with two hands."
+					]
+				},
+				{
+					"name": "Shortsword",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) piercing damage."
+					]
+				},
+				{
+					"name": "Heavy Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 3} to hit, range 100/400 ft., one target. {@h}6 ({@damage 1d10 + 1}) piercing damage."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Parry",
+					"entries": [
+						"Dray adds 2 to his AC against one melee attack that would hit him. To do so, Dray must see the attacker and be wielding a melee weapon."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Sergeant of the Arcane Marshals at the dockyard outpost. Stout, with a waxed handlebar moustache he twirls while he thinks (S3). Gruff and procedural, and quick to a handshake.",
+					"He has kept helping the party: GUS's steel defender sent down to the docks (S3), prisoners held at the outpost (S4), a night's rest and the lost and found raided for gala clothes (S10). He came to the gala with a black eye after brigands hit his outpost (S11)."
+				]
+			}
+		},
+		{
+			"name": "Ovett Kallisch",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"L",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 17,
+					"from": [
+						"chain shirt",
+						"infused shield"
+					]
+				}
+			],
+			"hp": {
+				"average": 16,
+				"formula": "3d8 + 3"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 12,
+			"con": 12,
+			"int": 16,
+			"wis": 13,
+			"cha": 8,
+			"passive": 11,
+			"cr": "1",
+			"group": [
+				"Arcane Marshals"
+			],
+			"save": {
+				"con": "+3",
+				"int": "+5"
+			},
+			"skill": {
+				"arcana": "+5",
+				"investigation": "+5"
+			},
+			"languages": [
+				"Common",
+				"one other language"
+			],
+			"trait": [
+				{
+					"name": "Infused Shield",
+					"entries": [
+						"Kallisch's shield carries an Enhanced Defense infusion, as the artificer's Infuse Item feature: +1 to AC (included above)."
+					]
+				},
+				{
+					"name": "Experimental Elixir",
+					"entries": [
+						"After a long rest Kallisch has one experimental elixir, as the alchemist artificer feature; roll its effect on that table. He can make another by expending a spell slot."
+					]
+				}
+			],
+			"spellcasting": [
+				{
+					"name": "Spellcasting",
+					"type": "spellcasting",
+					"headerEntries": [
+						"Kallisch is a 3rd-level artificer (alchemist). His spellcasting ability is Intelligence (spell save {@dc 13}, {@hit 5} to hit with spell attacks). He has the following artificer spells prepared:"
+					],
+					"spells": {
+						"0": {
+							"spells": [
+								"{@spell fire bolt}",
+								"{@spell mending}"
+							]
+						},
+						"1": {
+							"slots": 3,
+							"spells": [
+								"{@spell alarm}",
+								"{@spell cure wounds}",
+								"{@spell detect magic}",
+								"{@spell identify}",
+								"{@spell healing word}*",
+								"{@spell ray of sickness}*"
+							]
+						}
+					},
+					"footerEntries": [
+						"*Alchemist spell, always prepared"
+					],
+					"ability": "int"
+				}
+			],
+			"action": [
+				{
+					"name": "Mace",
+					"entries": [
+						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}3 ({@damage 1d6}) bludgeoning damage."
+					]
+				},
+				{
+					"name": "Light Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 3} to hit, range 80/320 ft., one target. {@h}5 ({@damage 1d8 + 1}) piercing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Constable-adept and artificer of the Arcane Marshals, based at the Sanctuary. Bureaucratic, clipped and put-upon; he talks in fees and forms.",
+					"He objected to paying for GUS's repair, was overruled, then led the five-mage ritual that brought GUS back online and was wrung out afterward (S1). He ran the lockdown and evidence collection at the Silverglass Annex (S6)."
+				]
+			}
+		},
+		{
+			"name": "Corwin Thatch",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				12
+			],
+			"hp": {
+				"average": 3,
+				"formula": "1d8 - 1"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 8,
+			"dex": 14,
+			"con": 9,
+			"int": 11,
+			"wis": 9,
+			"cha": 12,
+			"passive": 9,
+			"cr": "0",
+			"skill": {
+				"sleight of hand": "+4"
+			},
+			"languages": [
+				"Common"
+			],
+			"trait": [
+				{
+					"name": "Training",
+					"entries": [
+						"Corwin has proficiency in Sleight of Hand and has advantage whenever he makes an ability check using that skill."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Unarmed Strike",
+					"entries": [
+						"{@atk mw} {@hit 1} to hit, reach 5 ft., one target. {@h}1 bludgeoning damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"A prisoner in a Sanctuary cell, convicted of thieving. Malnourished and twitchy, with a high, cracking voice, eager to tell his story and to blame someone else for it.",
+					"He shared a cell with Gabriele and explained who the Arcane Marshals were. Gabriele's prayer touched him with an accidental blessing, and he said he wanted to turn his life around (S1)."
+				]
+			}
 		}
 	]
 }

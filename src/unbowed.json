@@ -499,6 +499,504 @@
 					"She fights to leave, not to win, and she will spend a subordinate's life to do it without changing expression."
 				]
 			}
+		},
+		{
+			"name": "Dask Corrin",
+			"source": "WildsOfOsse",
+			"group": [
+				"The Unbowed"
+			],
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 15,
+					"from": [
+						"studded leather"
+					]
+				}
+			],
+			"hp": {
+				"average": 65,
+				"formula": "10d8 + 20"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 15,
+			"dex": 16,
+			"con": 14,
+			"int": 14,
+			"wis": 11,
+			"cha": 14,
+			"save": {
+				"str": "+4",
+				"dex": "+5",
+				"wis": "+2"
+			},
+			"skill": {
+				"athletics": "+4",
+				"deception": "+4",
+				"insight": "+2"
+			},
+			"passive": 10,
+			"languages": [
+				"Common",
+				"Thieves' cant"
+			],
+			"cr": "2",
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Dask makes three melee attacks: two with his cutlass and one with his dagger. Or he makes two ranged attacks with his daggers."
+					]
+				},
+				{
+					"name": "Cutlass",
+					"entries": [
+						"{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}6 ({@damage 1d6 + 3}) slashing damage."
+					]
+				},
+				{
+					"name": "Dagger",
+					"entries": [
+						"{@atk mw,rw} {@hit 5} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}5 ({@damage 1d4 + 3}) piercing damage."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Parry",
+					"entries": [
+						"Dask adds 2 to his AC against one melee attack that would hit him. To do so, he must see the attacker and be wielding a melee weapon."
+					]
+				}
+			],
+			"environment": [
+				"urban",
+				"coastal"
+			],
+			"fluff": {
+				"entries": [
+					"A wiry Seranthis sailor with a flat, unbothered drawl. He led the crew that drank at the Glowing Goat, spotted the tail, doubled back, and forced the fight in a side street, then again in the dockyard alley.",
+					"He would rather talk than fight, and reads a room faster than he lets on. He saw through a bluff in the Sanctuary dungeons. Built on the bandit captain."
+				]
+			}
+		},
+		{
+			"name": "Bruna Sallow",
+			"source": "WildsOfOsse",
+			"group": [
+				"The Unbowed"
+			],
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 11,
+					"from": [
+						"leather armor"
+					]
+				}
+			],
+			"hp": {
+				"average": 32,
+				"formula": "5d8 + 10"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 15,
+			"dex": 11,
+			"con": 14,
+			"int": 10,
+			"wis": 10,
+			"cha": 13,
+			"skill": {
+				"intimidation": "+3",
+				"performance": "+3"
+			},
+			"passive": 10,
+			"languages": [
+				"Common"
+			],
+			"cr": "1/2",
+			"trait": [
+				{
+					"name": "Pack Tactics",
+					"entries": [
+						"Bruna has advantage on an attack roll against a creature if at least one of her allies is within 5 feet of the creature and the ally isn't {@condition incapacitated}."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Bruna makes two melee attacks."
+					]
+				},
+				{
+					"name": "Belaying Pin",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) bludgeoning damage."
+					]
+				},
+				{
+					"name": "Heavy Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 2} to hit, range 100/400 ft., one target. {@h}5 ({@damage 1d10}) piercing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban",
+				"coastal"
+			],
+			"fluff": {
+				"entries": [
+					"A loud, salt-rough member of the Unbowed who plays to whoever is listening. She wants to be seen doing the work. Built on the thug."
+				]
+			}
+		},
+		{
+			"name": "Krill Nye",
+			"source": "WildsOfOsse",
+			"group": [
+				"The Unbowed"
+			],
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 11,
+					"from": [
+						"leather armor"
+					]
+				}
+			],
+			"hp": {
+				"average": 32,
+				"formula": "5d8 + 10"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 15,
+			"dex": 11,
+			"con": 14,
+			"int": 8,
+			"wis": 10,
+			"cha": 11,
+			"skill": {
+				"intimidation": "+2",
+				"performance": "+2"
+			},
+			"passive": 10,
+			"languages": [
+				"Common"
+			],
+			"cr": "1/2",
+			"trait": [
+				{
+					"name": "Pack Tactics",
+					"entries": [
+						"Krill has advantage on an attack roll against a creature if at least one of his allies is within 5 feet of the creature and the ally isn't {@condition incapacitated}."
+					]
+				}
+			],
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Krill makes two melee attacks."
+					]
+				},
+				{
+					"name": "Cudgel",
+					"entries": [
+						"{@atk mw} {@hit 4} to hit, reach 5 ft., one target. {@h}5 ({@damage 1d6 + 2}) bludgeoning damage."
+					]
+				},
+				{
+					"name": "Heavy Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 2} to hit, range 100/400 ft., one target. {@h}5 ({@damage 1d10}) piercing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban",
+				"coastal"
+			],
+			"fluff": {
+				"entries": [
+					"A large, loud Seranthis sailor who shouts the chorus a beat late. He fled the dockyard alley fight over the barrels with a crossbow bolt in him, and turned up hiding among the wagons at the Old Tallow Yard.",
+					"He traded his freedom for leading the party to the Fair Maiden, and kept the bargain. Built on the thug."
+				]
+			}
+		},
+		{
+			"name": "Ivo",
+			"source": "WildsOfOsse",
+			"group": [
+				"The Unbowed"
+			],
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 12,
+					"from": [
+						"leather armor"
+					]
+				}
+			],
+			"hp": {
+				"average": 11,
+				"formula": "2d8 + 2"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 11,
+			"dex": 12,
+			"con": 12,
+			"int": 10,
+			"wis": 10,
+			"cha": 10,
+			"skill": {
+				"perception": "+2"
+			},
+			"passive": 12,
+			"languages": [
+				"Common"
+			],
+			"cr": "1/8",
+			"action": [
+				{
+					"name": "Scimitar",
+					"entries": [
+						"{@atk mw} {@hit 3} to hit, reach 5 ft., one target. {@h}4 ({@damage 1d6 + 1}) slashing damage."
+					]
+				},
+				{
+					"name": "Light Crossbow",
+					"entries": [
+						"{@atk rw} {@hit 3} to hit, range 80/320 ft., one target. {@h}5 ({@damage 1d8 + 1}) piercing damage."
+					]
+				}
+			],
+			"environment": [
+				"urban",
+				"coastal"
+			],
+			"fluff": {
+				"entries": [
+					"A Seranthis sailor of few words who watches more than he speaks. Drank with Dask and Krill at the Glowing Goat, was blinded by acid in the dockyard alley, and is held by the Arcane Marshals. Built on the bandit."
+				]
+			}
+		},
+		{
+			"name": "Hesper Doon",
+			"source": "WildsOfOsse",
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"human"
+				]
+			},
+			"alignment": [
+				"N"
+			],
+			"ac": [
+				{
+					"ac": 10
+				}
+			],
+			"hp": {
+				"average": 4,
+				"formula": "1d8"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 10,
+			"dex": 10,
+			"con": 10,
+			"int": 10,
+			"wis": 10,
+			"cha": 12,
+			"passive": 10,
+			"languages": [
+				"Common"
+			],
+			"cr": "0",
+			"action": [
+				{
+					"name": "Club",
+					"entries": [
+						"{@atk mw} {@hit 2} to hit, reach 5 ft., one target. {@h}2 ({@damage 1d4}) bludgeoning damage."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"The wheezy, over-friendly keeper of the Old Tallow Yard. He talks fast when frightened: \"I rent flat ground, that's all I rent.\" Arrested by the Arcane Marshals for hiding Krill Nye among the wagons. Built on the commoner."
+				]
+			}
+		},
+		{
+			"name": "Dreeshen Vale",
+			"source": "WildsOfOsse",
+			"group": [
+				"The Unbowed"
+			],
+			"size": [
+				"M"
+			],
+			"type": {
+				"type": "humanoid",
+				"tags": [
+					"any race"
+				]
+			},
+			"alignment": [
+				"A"
+			],
+			"ac": [
+				{
+					"ac": 15,
+					"from": [
+						"studded leather"
+					]
+				}
+			],
+			"hp": {
+				"average": 97,
+				"formula": "15d8 + 30"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 12,
+			"dex": 18,
+			"con": 14,
+			"int": 15,
+			"wis": 14,
+			"cha": 18,
+			"save": {
+				"dex": "+7",
+				"wis": "+5",
+				"cha": "+7"
+			},
+			"skill": {
+				"deception": "+7",
+				"insight": "+5",
+				"intimidation": "+7",
+				"persuasion": "+7"
+			},
+			"passive": 12,
+			"languages": [
+				"Common",
+				"Thieves' cant",
+				"one other language"
+			],
+			"cr": "5",
+			"action": [
+				{
+					"name": "Multiattack",
+					"entries": [
+						"Dreeshen makes three melee attacks: two with his rapier and one with his dagger. Or he makes two ranged attacks with his daggers."
+					]
+				},
+				{
+					"name": "Rapier",
+					"entries": [
+						"{@atk mw} {@hit 7} to hit, reach 5 ft., one target. {@h}8 ({@damage 1d8 + 4}) piercing damage."
+					]
+				},
+				{
+					"name": "Dagger",
+					"entries": [
+						"{@atk mw,rw} {@hit 7} to hit, reach 5 ft. or range 20/60 ft., one target. {@h}6 ({@damage 1d4 + 4}) piercing damage."
+					]
+				},
+				{
+					"name": "Leadership (Recharges after a Short or Long Rest)",
+					"entries": [
+						"For 1 minute, Dreeshen can utter a special command or warning whenever a nonhostile creature that he can see within 30 feet of him makes an attack roll or a saving throw. The creature can add a {@dice d4} to its roll provided it can hear and understand Dreeshen. A creature can benefit from only one Leadership die at a time. This effect ends if Dreeshen is {@condition incapacitated}."
+					]
+				}
+			],
+			"reaction": [
+				{
+					"name": "Parry",
+					"entries": [
+						"Dreeshen adds 2 to his AC against one melee attack that would hit him. To do so, he must see the attacker and be wielding a melee weapon."
+					]
+				}
+			],
+			"environment": [
+				"urban"
+			],
+			"fluff": {
+				"entries": [
+					"Commander of the Unbowed, operating from Seranthis: the \"DV\" of the raised-fist seal. Ilna Vesk answers to him.",
+					"Built on the bandit captain, with the knight's Leadership."
+				]
+			}
 		}
 	]
 }
