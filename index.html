@@ -315,6 +315,9 @@ function dmBody(){
       (built ? `<div class="row"><a class="btn small" href="screen/s${n}.html#ipad">iPad</a><a class="btn small" href="screen/s${n}.html#tall">Tall</a></div>` : "") +
       (past.length ? `<div class="past">Past: ${past.map(x => `<a href="screen/s${x}.html"${s.titles[x] ? ` title="${esc(s.titles[x])}"` : ""}>S${x}</a>`).join(" · ")}</div>` : "")),
     ...GM_LINKS.map(t => tile(t.title, esc(t.text), `<div class="row"><a class="btn small" href="${esc(t.href)}">${esc(t.open)}</a></div>`)),
+    tile("Player portal codes", "Each player's code for their own page.", codes === null ? `<div class="code"><b>…</b></div>`
+      : Object.keys(codes.portal || {}).length ? Object.values(codes.portal).map(p => `<div class="code"><span class="k">${esc(p.name)}</span><b>${esc(p.code)}</b><button type="button" class="btn ghost small" data-copy="${esc(p.code)}">Copy</button></div>`).join("")
+      : `<div class="code"><b>Not set</b></div>`),
     tile("Gus's archive code", "For Shane's device.", `<div class="code"><b>${esc(code)}</b>${codes && codes.gus ? `<button type="button" class="btn ghost small" data-copy="${esc(codes.gus)}">Copy</button>` : ""}</div>`),
   ];
   const isOn = c => c.items ? c.items.every(isOn) : !!(c.auto && c.auto(s)) || !!mine[c.id];

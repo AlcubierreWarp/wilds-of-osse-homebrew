@@ -36,7 +36,11 @@ if [ "${1:-}" = "--new-player-code" ]; then
   aws ssm put-parameter --name /osse/gus/player-key-sha256 --type SecureString --overwrite \
     --value "$(printf %s "$code" | shasum -a 256 | cut -d' ' -f1)" >/dev/null
   security add-generic-password -U -a osse -s osse-gus-player -w "$code"
-  printf '{"codes":{"gus":"%s"}}' "$code" | aws s3 cp - "s3://$BUCKET/hub.json" --content-type application/json >/dev/null
+  # Keep the other codes in hub.json (the player portal's, from tools/osse/portal_codes.py); replace only Gus's.
+  { aws s3 cp "s3://$BUCKET/hub.json" - 2>/dev/null || echo '{}'; } | CODE="$code" python3 -c 'import json,os,sys
+try: h=json.load(sys.stdin)
+except ValueError: h={}
+h.setdefault("codes",{})["gus"]=os.environ["CODE"]; print(json.dumps(h))' | aws s3 cp - "s3://$BUCKET/hub.json" --content-type application/json >/dev/null
   aws lambda update-function-configuration --function-name osse-gus-relay \
     --environment "Variables={BUCKET=$BUCKET,KEYS_AT=$(date +%s)}" >/dev/null
   aws lambda wait function-updated-v2 --function-name osse-gus-relay

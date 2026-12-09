@@ -6,12 +6,39 @@ Built by pages.py after the codex, from the same vault and the same player rules
 Never DM callouts, plans, untagged or *(prep)* lines. Links go to the codex.
 The portal grows piece by piece toward a full character sheet: the Sheet section reads the character's frontmatter
 (hp, slots, conditions, sheet_at, ddb), and new sections add here."""
-import html, os, re
+import html, json, os, re
 
 import pages
 from pages import LINK, TAG, sections, links_for, snum
 
 OUT = os.path.join(pages.REPO, "portal")
+CODES = os.path.join(OUT, "codes.json")   # SHA-256 of each player's portal code, by page name; the codes themselves live on the Gus relay (tools/osse/portal_codes.py)
+
+# The player lock: a curtain, like the game master lock (assets/dm.js). The page hides until the player's code (or the hub's
+# game master passcode, already unlocked in this browser) is entered. The content is still in this public repository.
+LOCK_HEAD = ('<style>html:not(.pl-ok) body>*:not(#plock){display:none!important}'
+             '#plock{max-width:24rem;margin:18vh auto;padding:1.5rem;border-radius:10px;background:rgba(20,19,24,.85);color:#e9e6e0;font-family:Spectral,serif}'
+             '#plock h1{color:#ebe8e1;font-family:Cinzel,serif;font-size:1.4rem;margin:0 0 .4rem}#plock p{margin:.2rem 0 1rem;opacity:.85}'
+             '#plock input{font:500 1.2rem "IBM Plex Mono",monospace;letter-spacing:.15em;width:100%;box-sizing:border-box;padding:.6rem;min-height:44px;border-radius:6px;border:1px solid #6f6b7d;background:#08080a;color:#ebe8e1;text-transform:uppercase}'
+             '#plock button{margin-top:.7rem;min-height:44px;width:100%;border:0;border-radius:6px;background:#c99a5b;color:#08080a;font:600 1rem Spectral,serif}'
+             '#plock .msg{min-height:1.2rem;color:#e7a3a3;margin:.6rem 0 0}</style>'
+             '<script>try{var L=localStorage,H=document.currentScript.dataset.h;if(L.getItem("osse-hub-dm")||(H&&L.getItem("osse-portal-"+H.slice(0,12))===H))document.documentElement.classList.add("pl-ok")}catch(e){}</script>')
+LOCK_BODY = """<div id="plock" hidden><h1>%s</h1><p>Enter the code your game master gave you.</p>
+<form><input id="pl-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCD-EFGH" aria-label="Code">
+<button type="submit">Open</button><p class="msg" id="pl-msg"></p></form></div>
+<script>(()=>{const root=document.documentElement,box=document.getElementById("plock"),H="%s";if(root.classList.contains("pl-ok"))return;box.hidden=false;
+const norm=v=>{const c=v.toUpperCase().replace(/[^A-Z0-9]/g,"");return c.length===8?c.slice(0,4)+"-"+c.slice(4):v.trim().toUpperCase();};
+box.querySelector("form").addEventListener("submit",async e=>{e.preventDefault();const v=norm(document.getElementById("pl-code").value);
+const d=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)))).map(b=>b.toString(16).padStart(2,"0")).join("");
+if(d===H){try{localStorage.setItem("osse-portal-"+H.slice(0,12),H)}catch(x){}root.classList.add("pl-ok");box.hidden=true;}
+else document.getElementById("pl-msg").textContent="That code was not accepted.";});})();</script>"""
+
+
+def codes():
+    try:
+        return json.load(open(CODES, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 BACKSTORY = re.compile(r"\*\(backstory\)\*")
 
 CSS = """
@@ -46,14 +73,15 @@ class PortalSite(pages.Site):
         return out
 
 
-def head(title):
+def head(title, h=None):
+    lock = LOCK_HEAD.replace("document.currentScript.dataset.h", json.dumps(h)) if h else ""
     return (f'<!doctype html><html lang="en-CA"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             f'<meta name="robots" content="noindex"><title>{html.escape(title)} · Player portal</title>'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">'
             '<link rel="stylesheet" href="../codex/pages.css"><link rel="stylesheet" href="../assets/nav.css">'
-            f'<style>{CSS}</style></head><body><div class="wrap">')
+            f'<style>{CSS}</style>{lock}</head><body><div class="wrap">')
 
 
 def topbar(site, here):
@@ -113,7 +141,8 @@ def pc_page(site, n):
     text = site.text(nid)
     fm = pages.build.frontmatter(text)
     sec = dict(sections(text))
-    out = [head(nid), topbar(site, "pc"), '<main class="sheet portal">', f"<h1>{html.escape(nid)}</h1>"]
+    h = codes().get(site.slugs[nid])
+    out = [head(nid, h), topbar(site, "pc"), '<main class="sheet portal">', f"<h1>{html.escape(nid)}</h1>"]
     bits = [str(fm[k]) for k in ("class", "race") if fm.get(k)]
     if bits or fm.get("player"):
         out.append(f'<p class="who">{html.escape(" · ".join(bits))}{" · played by " + html.escape(str(fm["player"])) if fm.get("player") else ""}</p>')
@@ -138,7 +167,8 @@ def pc_page(site, n):
     if log:
         out.append(f'<section class="log"><h2>Your story so far</h2>{site.blocks(log)}</section>')
     out.append(f'<footer>Only what has come out in play up to S{site.cur}, and your own backstory. '
-               f'<a href="../codex/{site.slugs[nid]}.html">Your codex entry</a></footer></main></div></body></html>')
+               f'<a href="../codex/{site.slugs[nid]}.html">Your codex entry</a></footer></main></div>'
+               + (LOCK_BODY % (html.escape(nid), h) if h else "") + "</body></html>")
     return "".join(x for x in out if x)
 
 
