@@ -22,11 +22,9 @@
   "8": "A Royal Response",
   "9": "Sermons of Fire and Brimstone"
  },
- "ready": [
-  "The loyal page"
- ],
- "aimed": 55,
- "live_plans": 91,
+ "ready": [],
+ "aimed": 52,
+ "live_plans": 88,
  "open_threads": 11,
  "problems": 0
 }
