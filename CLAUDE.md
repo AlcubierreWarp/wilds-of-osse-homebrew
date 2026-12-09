@@ -41,6 +41,7 @@ The campaign's truth lives in the Ossë Obsidian vault in iCloud, outside this r
 - `.claude/skills/paths/`: draft Tom's brain dumps and clean-ups onto the boards, and bring the boards into the vault. Follow it when he asks for either.
 - `assets/nav.css` and `NAV_DM` / `NAV_PLAYER` in `tools/osse/pages.py`: the site navigation. Player pages link only player pages, DM pages only DM pages. `vault/screen.html` opens the next or latest DM screen.
 - `assets/dm.js`: the game master lock on every DM page (hub passcode). One unlock covers the hub, every DM page and Gus's archive in that browser. New DM pages need `DM_HEAD` from `tools/osse/pages.py`. It is a curtain: the content is still in this public repository.
+- `portal/` (from `tools/osse/portal.py`, rebuilt by `build.py`): the player portal, a page per player character. It shows the codex's played lines for that character, what they carry, their story so far, and their `*(backstory)*` lines (backstory worked out with the player), marked not canon. A player screen: it links only player pages. It will grow toward a full character sheet.
 - `vault/status.json` (also rebuilt by `build.py`) drives the hub's game master section: the next session, its screen, and the checklist's automatic ticks.
 - The two boundaries (player screens vs DM screens, real-world secrets vs game secrets) are in `docs/osse/README.md`.
 

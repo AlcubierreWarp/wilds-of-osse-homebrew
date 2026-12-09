@@ -4,6 +4,7 @@
 
 vault/   the DM screen: a page for every note, with secrets, prep, plans and DM notes. Link it only from the
          hub's game master section.
+portal/  a page per player character (portal.py): the codex's rules for that character, plus their *(backstory)* lines.
 codex/   the players' screen: only what has come out in play. A note is in it once it has reached the table
          (first_seen, or revealed for a secret). On each page only lines stamped with a played session survive;
          untagged lines are prep by the vault's rules, so they are left out, as are DM callouts, prep links,
@@ -39,7 +40,7 @@ PROPS = [("player", "Player"), ("class", "Class"), ("race", "Race"), ("pronouns"
          ("reveals", "Reveals"), ("leads_to", "Leads to"), ("critical", "Critical"), ("anytime", "Any time in its scene"), ("played", "Played"), ("pruned", "Pruned"), ("pruned_by", "Pruned because"), ("map", "Map")]
 PLAYER_PROPS = [("player", "Player"), ("class", "Class"), ("pronouns", "Pronouns")]
 LINK = re.compile(r"!?\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]")
-TAG = re.compile(r"\*\(((?:S\d+|prep)[^)]*)\)\*")
+TAG = re.compile(r"\*\(((?:S\d+|prep|backstory)[^)]*)\)\*")
 
 
 def slug(name):
@@ -253,7 +254,7 @@ class Site:
 
 def tag(when):
     w = str(when).strip()
-    cls = "prep" if w.startswith("prep") else "draft" if w == "draft" else "canon"
+    cls = "prep" if w.startswith("prep") or w == "backstory" else "draft" if w == "draft" else "canon"
     return f'<span class="tag {cls}">{html.escape(w)}</span>'
 
 
@@ -387,7 +388,7 @@ def head(title, player):
 
 
 # The site navigation. Player pages never name or link a DM page; DM pages link only DM pages. Both link the table hub.
-NAV_PLAYER = [("hub", "Table hub", "../"), ("chronicle", "Chronicle", "../chronicle/"), ("index", "Codex", "index.html")]
+NAV_PLAYER = [("hub", "Table hub", "../"), ("chronicle", "Chronicle", "../chronicle/"), ("index", "Codex", "index.html"), ("portal", "Player portal", "../portal/")]
 NAV_DM = [("hub", "Table hub", "../"), ("index", "Vault", "index.html"), ("paths", "Session planner", "paths.html"), ("arcs", "Arc planner", "arcs.html"), ("screen", "DM screen", "screen.html")]
 
 
@@ -798,7 +799,9 @@ def build_pages(g=None):
     total, changed, site = build_set(g, OUT, False)
     changed += write(os.path.join(OUT, "status.json"), json.dumps(status(g), ensure_ascii=False, indent=1) + "\n")
     ptotal, pchanged, _ = build_set(g, OUT_PLAYER, True)
-    return total, changed + pchanged, site, ptotal
+    import portal   # the player portal: a page per player character (tools/osse/portal.py)
+    _, qchanged = portal.build_portal(g)
+    return total, changed + pchanged + qchanged, site, ptotal
 
 
 if __name__ == "__main__":

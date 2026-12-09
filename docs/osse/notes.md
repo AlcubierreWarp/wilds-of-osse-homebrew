@@ -66,6 +66,7 @@ Only the sections that have content, in this order:
 - **Session Log**: one row per session per note, ascending, terse (one to three short sentences, past tense). Only played sessions, and only what that session's summary or transcript records. No `S0` row: backstory goes in `## Who they are`, tagged prep.
 - **The direct tie test.** Information goes on a note only if its subject was present, acted, was acted upon, or was directly and materially changed. Being talked about is not a tie. What Mira says about a rival goes on Mira's note; it goes on the rival's only if the party confirms it or the rival acts on it.
 - Every fact outside the Session Log carries its layer: `*(S5)*` when it came out in play in session 5, `*(prep)*` otherwise. An untagged line is prep.
+- In a player character's `## Who they are`, `*(backstory)*` marks prep the player knows because they worked it out with Tom (session zero, backstory talks). It is still not canon, but that player's page in the player portal (`portal/`) shows it, marked not canon. Tom's own plans and notes about the player stay `*(prep)*`; secrets stay in the DM callout.
 - When a fact changes, replace the line and keep the old value in brackets: `Leads the Guild (previously Captain Vell).`
 
 ## Links: typed, weighted, with session time

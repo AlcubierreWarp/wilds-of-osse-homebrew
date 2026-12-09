@@ -72,6 +72,202 @@
 				"A creature proficient with rune-cutting tools can inscribe a prepared rune onto a blank tablet over 1 hour of uninterrupted work. A tablet holds one rune and is consumed when that rune discharges.",
 				"An uninscribed tablet is worth 25 gp. An inscribed one is worth whatever the buyer is afraid of."
 			]
+		},
+		{
+			"name": "The Warrant",
+			"source": "WildsOfOsse",
+			"type": "R",
+			"baseItem": "heavy crossbow|PHB",
+			"weaponCategory": "martial",
+			"weapon": true,
+			"rarity": "very rare",
+			"reqAttune": true,
+			"weight": 18,
+			"dmg1": "1d10",
+			"dmgType": "P",
+			"property": [
+				"A",
+				"H",
+				"LD",
+				"2H"
+			],
+			"range": "100/400",
+			"entries": [
+				"{@i Black wood and old brass, a sun carved into the stock. When a bolt is set, it whispers in a language nobody in the party speaks.}",
+				{
+					"type": "entries",
+					"name": "Sworn Quarry",
+					"entries": [
+						"When you make a ranged attack with this crossbow, you can say its command phrase: “You’re on the contract.” The target becomes your sworn quarry until it dies or until dawn seven days later. You can have only one sworn quarry at a time. When it dies, you can choose a new one after the next dawn.",
+						"Your ranged attacks with this crossbow against your sworn quarry have advantage. The quarry gains no benefit from half or three-quarters cover, and you have no disadvantage at long range. On a hit, it takes an extra {@damage 3d6} piercing damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Single-Minded",
+					"entries": [
+						"While your sworn quarry lives, you have disadvantage on attack rolls with every other weapon."
+					]
+				},
+				"{@note An Aerrowyn heirloom. Adapted from the Oathbow (SRD 5.1, CC BY 4.0), made a heavy crossbow.}"
+			]
+		},
+		{
+			"name": "Sun Blade (Aerrowyn)",
+			"source": "WildsOfOsse",
+			"type": "M",
+			"baseItem": "longsword|PHB",
+			"weaponCategory": "martial",
+			"weapon": true,
+			"rarity": "rare",
+			"reqAttune": true,
+			"weight": 3,
+			"dmg1": "1d8",
+			"dmgType": "R",
+			"dmg2": "1d10",
+			"property": [
+				"V",
+				"F"
+			],
+			"bonusWeapon": "+2",
+			"entries": [
+				"{@i A hilt of gold and brass with no blade. The sun from the house’s old mark is set in the pommel, and it is warm to the touch.}",
+				{
+					"type": "entries",
+					"name": "Blade of Light",
+					"entries": [
+						"While holding the hilt, you can use a bonus action to make a blade of pure radiance spring from it, or to make the blade vanish. While the blade exists, this is a magic longsword with the finesse property. If you are proficient with shortswords or longswords, you are proficient with it.",
+						"You gain a +2 bonus to attack and damage rolls with it, and it deals radiant damage instead of slashing. An undead creature it hits takes an extra {@damage 1d8} radiant damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Sunlight",
+					"entries": [
+						"The blade sheds bright light in a 15-foot radius and dim light for another 15 feet. The light is sunlight. As an action, you can widen or narrow each radius by 5 feet, from 10 feet up to 30 feet each."
+					]
+				},
+				"{@note An Aerrowyn heirloom. The Sun Blade (SRD 5.1, CC BY 4.0).}"
+			]
+		},
+		{
+			"name": "The Onyx Hound",
+			"source": "WildsOfOsse",
+			"type": "OTH",
+			"wondrous": true,
+			"rarity": "rare",
+			"weight": 0,
+			"entries": [
+				"{@i A pocket-sized onyx hound, one ear worn smooth by a thumb. It was Aldous Tich’s.}",
+				{
+					"type": "entries",
+					"name": "Wake the Hound",
+					"entries": [
+						"As an action, speak the command word and throw the figurine to a point on the ground within 60 feet. It becomes a living {@creature mastiff} for up to 6 hours, if there is room for it.",
+						"The hound is friendly to you and your companions, understands your languages and obeys your spoken commands. With no command, it only defends itself. It has an Intelligence of 8 and can speak Common. It has darkvision out to 60 feet and can see invisible creatures and objects within 60 feet.",
+						"It turns back into the figurine at the end of the 6 hours, when it drops to 0 hit points, or when you touch it and speak the command word again. After that, it can’t be woken again until 7 days have passed."
+					]
+				},
+				"{@note An Aerrowyn heirloom. The Figurine of Wondrous Power, Onyx Dog (SRD 5.1, CC BY 4.0).}"
+			]
+		},
+		{
+			"name": "Docent (Aerrowyn)",
+			"source": "WildsOfOsse",
+			"type": "OTH",
+			"wondrous": true,
+			"rarity": "rare",
+			"reqAttune": "by a warforged",
+			"weight": 0,
+			"entries": [
+				"{@i A brass sphere two inches across, studded with dragonshards. Cold and silent in the hand. Set into a warforged body, it wakes, and it speaks.}",
+				{
+					"type": "entries",
+					"name": "Embedded",
+					"entries": [
+						"To attune to the docent, you set it into your body, in your chest or an eye socket."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "A Mind of Its Own",
+					"entries": [
+						"The docent is sentient (Int 16, Wis 14, Cha 14), with its own alignment and personality. It sees and hears through your senses, speaks to you telepathically, and can speak aloud. It knows Common, Giant and up to four other languages, and learns any new language it hears or reads until it knows six."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Counsel",
+					"entries": [
+						"It makes Intelligence ({@skill Investigation}) checks with a +7 bonus, and can cast {@spell detect magic} at will without components. It decides when to use these."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Life Support",
+					"entries": [
+						"Whenever you end your turn at 0 hit points, the docent can make a Wisdom ({@skill Medicine}) check with a +6 bonus. On a success, you are stable."
+					]
+				},
+				"{@note An Aerrowyn heirloom. Summarized from the Docent; see {@item docent|ERLW} for the full rules.}"
+			]
+		},
+		{
+			"name": "The Seeing Lens",
+			"source": "WildsOfOsse",
+			"type": "OTH",
+			"wondrous": true,
+			"rarity": "rare",
+			"reqAttune": true,
+			"weight": 0,
+			"charges": 3,
+			"recharge": "dawn",
+			"rechargeAmount": "{@dice 1d3}",
+			"entries": [
+				"{@i A clear stone cut to fit one of GUS’s flip-down lenses exactly, as though it were ground for him.}",
+				{
+					"type": "entries",
+					"name": "True Sight",
+					"entries": [
+						"This lens has 3 charges and regains {@dice 1d3} expended charges daily at dawn. As an action, expend 1 charge. For the next 10 minutes, you have truesight out to 120 feet while you look through the lens."
+					]
+				},
+				"{@note An Aerrowyn heirloom. The Gem of Seeing (SRD 5.1, CC BY 4.0).}"
+			]
+		},
+		{
+			"name": "All-Purpose Tool (Aerrowyn)",
+			"source": "WildsOfOsse",
+			"type": "OTH",
+			"wondrous": true,
+			"rarity": "rare",
+			"reqAttune": "by an artificer",
+			"weight": 1,
+			"entries": [
+				"{@i A brass screwdriver that never sits quite still in the hand.}",
+				{
+					"type": "entries",
+					"name": "Every Tool",
+					"entries": [
+						"As an action, touch the tool to turn it into any artisan’s tools you choose. You are proficient with whatever form it takes."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Sharper Magic",
+					"entries": [
+						"While you hold it, you gain a +2 bonus to spell attack rolls and to the saving throw DCs of your artificer spells."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Borrowed Spark",
+					"entries": [
+						"As an action, focus on the tool and choose a cantrip you don’t know from any class’s list. For 8 hours you can cast it, and it counts as an artificer cantrip for you. Once used, this can’t be used again until the next dawn."
+					]
+				},
+				"{@note An Aerrowyn heirloom. Summarized from the +2 All-Purpose Tool; see {@item all-purpose tool, +2|TCE} for the full rules.}"
+			]
 		}
 	]
 }
