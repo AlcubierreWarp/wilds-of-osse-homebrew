@@ -1964,6 +1964,127 @@
     }
    ],
    "items": []
+  },
+  {
+   "n": 15,
+   "title": "Five Ropes",
+   "summary": [
+    "The morning after the gala, **Corvane Aerrowyn** left for the **King's Council** and handed **Belaskro** and **GUS** over to **Ottilie**, a mousy young woman in horn-rimmed glasses and robes a size too big. She had been **Grey**'s apprentice for a month and was now the acting under-steward, and she loves a good detective novel. She opened Grey's office in the manor basement. GUS's homunculus found the seal ledger, \"The Great Seal of **House Aerrowyn**\", with the pages for the last few days torn out, the gala among them. Three keys were missing from the pegboard: the henhouse, the guest wing and the magical stores.",
+    "The hearth was still warm. **Ottilie** fished out the scraps of a burned note: \"after the toast, not before.\" She also handed over a note from a **Kilnworks** moneylender that had arrived that morning: the debt of **Mirren Grey**, **Grey**'s sister, was settled in full two days ago, and the payer's line was blank. Mirren keeps a lamp shop in the Kilnworks. Ottilie found the address, and asked them to pick up two carriage lamps while they were there.",
+    "**Grey**'s apartment was nearly bare, his drawers near empty. Behind a landscape painting over the hearth was an unlocked safe: seven cushions holding a great crossbow, a sun-bright longsword, an onyx hound, a silver orb, a set of optics, a shape-changing tool, and one empty cradle. **GUS**'s detect magic reeled at the power inside. **Ottilie** said the **Amulet of Mind Shielding** was gone, and Grey must have taken it, and that only two of the six heirlooms left could come out without catastrophe. GUS took the key for the investigation and left the heirlooms locked inside. Ottilie wears **House Aerrowyn**'s oathmark, a sun and moon crest behind her ear, and weighs every choice by her loyalty to the house. In her office GUS found an unsent, undated letter in **Corvane**'s hand: \"B, it's time you came to the manor to take your place beside me.\"",
+    "**Grey** drank at the **Fair Maiden** on his days off, so they went there first, and found a crowd and five ropes. **The Crown** hanged five **Unbowed** for smuggling assassins, weapons and poisons into the city, sheltering enemies of the Crown, and sedition by song and sign. One of the condemned bore the raised fist. At the drop, **Dask Corrin** cried out and ran. **Belaskro** marked him with hunter's mark but lost him at the back door of the **Saltings**, a fish curing house. **GUS** spotted a beggar who was far too clean to be one: **Ivo**. A shocking grasp put him down, and he gave up once GUS told him the **Marshals** answer to the people, not the Crown.",
+    "In the **Saltings** cellar **Belaskro** overheard **Dask**: he had got \"him\" out, at a price, and now he had to follow. **Ilna Vesk**, worn out, would stay: \"This is my city.\" Belaskro talked her round. She said the **Unbowed** smuggled the assassins' gear into the city without knowing what it was, through a contact **Dreeshen** introduced, likely one of the assassins themselves. She called it a double-cross, and said the Unbowed are finished in the city for years. Dask told Belaskro the rest: he and **Ivo** took **Grey** out of the **Old Tallow Yard** on the first caravan this morning, the milk run south through **Greenhollow**, **Sableton**, **Suncrest** and **Oakhaven** to **Shadowvale**, and sometimes on into **Seranthis**.",
+    "**GUS** took **Ivo** to the **Glowing Goat** and rented a room under the name \"Stephen. Or Gus.\" Ivo broke at once: he and **Krill Nye** ferried the goods in from a drop in **Westmere** called the Wardrobe. Under **Belaskro**'s pressure he added that **Grey** wore a magic amulet that did not match his clothes, and an oathmark. Grey broke his oath, and he is marked for death unless a powerful mage undoes it. There are two or three between here and **Seranthis**.",
+    "When **Ivo** heard that **Dask** was leaving, he begged to go too. **GUS** unlocked his shackles, very slowly, and Ivo bolted for the **Old Tallow Yard** without paying for the room. GUS gave chase."
+   ],
+   "quests": [
+    {
+     "id": "find-under-steward-grey",
+     "status": "changed",
+     "text": "**Grey** left the city this morning on the first caravan south, the milk run to **Shadowvale**, smuggled out by **Dask Corrin** and **Ivo**. He wears the **Amulet of Mind Shielding** from the **Aerrowyn vault**, and an oathmark he has broken. **GUS** is chasing Ivo to the **Old Tallow Yard**, where Dask is waiting to leave.",
+     "clues": [
+      "**Grey**'s seal ledger is missing the pages for the gala days",
+      "A burned note in **Grey**'s hearth: \"after the toast, not before\"",
+      "**Mirren Grey**'s debt was paid off two days ago by someone who left the payer's line blank",
+      "**Ivo**: **Grey** wears a magic amulet and a broken oathmark"
+     ]
+    },
+    {
+     "id": "investigate-the-unbowed",
+     "status": "changed",
+     "text": "**The Crown** hanged five **Unbowed** at the **Fair Maiden**. **Ilna Vesk** says the Unbowed smuggled the assassins' gear in unknowingly, through a contact **Dreeshen** introduced, and that the cell is finished for years. **Dask** is leaving the city for Dreeshen; Ilna is staying.",
+     "clues": [
+      "**Ivo**: he and **Krill Nye** ferried the goods in from the Wardrobe, a drop in **Westmere**"
+     ]
+    },
+    {
+     "id": "uncover-the-noble-house-conspiracy",
+     "status": "changed",
+     "text": "**GUS** found an unsent letter in **Corvane**'s hand at **Aerrowyn Manor**.",
+     "clues": [
+      "\"B, it's time you came to the manor to take your place beside me.\""
+     ]
+    },
+    {
+     "id": "find-father-barichello",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    },
+    {
+     "id": "investigate-the-tournament-sabotage",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    },
+    {
+     "id": "uncover-the-purpose-of-the-magical-box",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    },
+    {
+     "id": "investigate-the-pyreborn",
+     "status": "none",
+     "text": "No progress this session.",
+     "clues": []
+    }
+   ],
+   "npcs": [
+    {
+     "name": "Ottilie",
+     "title": "",
+     "faction": "House Aerrowyn",
+     "role": "Acting under-steward",
+     "state": "",
+     "new": true,
+     "text": "**Grey**'s apprentice of a month. Opened his rooms to **Belaskro** and **GUS**, found the burned note, and named the missing amulet. Wears **House Aerrowyn**'s oathmark."
+    },
+    {
+     "name": "Corvane Aerrowyn",
+     "title": "Marquis",
+     "faction": "House Aerrowyn",
+     "role": "Belaskro's uncle",
+     "state": "",
+     "new": false,
+     "text": "Left for the **King's Council** and put **Ottilie** at the party's disposal."
+    },
+    {
+     "name": "Dask Corrin",
+     "title": "",
+     "faction": "The Unbowed",
+     "role": "Crew leader",
+     "state": "",
+     "new": false,
+     "text": "Cried out at the hanging and ran. Got **Grey** out of the city on a caravan south, and is leaving for **Dreeshen**."
+    },
+    {
+     "name": "Ilna Vesk",
+     "title": "",
+     "faction": "The Unbowed",
+     "role": "Cell leader",
+     "state": "",
+     "new": false,
+     "text": "Hiding in the **Saltings** cellar. Admitted the smuggling, called it a double-cross, and is staying in the city."
+    },
+    {
+     "name": "Ivo",
+     "title": "",
+     "faction": "The Unbowed",
+     "role": "Sailor",
+     "state": "",
+     "new": false,
+     "text": "Caught by **GUS** at the hanging. Talked at the **Glowing Goat**, then bolted for the **Old Tallow Yard**."
+    }
+   ],
+   "items": [
+    {
+     "name": "Key to the Aerrowyn vault",
+     "homebrew": "",
+     "new": true,
+     "text": "**GUS** holds it. The vault behind the painting in **Grey**'s apartment holds six **Aerrowyn** heirlooms; only two can come out safely, **Ottilie** says."
+    }
+   ]
   }
  ]
 }
