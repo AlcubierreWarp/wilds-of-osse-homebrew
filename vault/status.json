@@ -1,6 +1,6 @@
 {
- "current": 14,
- "next": 15,
+ "current": 15,
+ "next": 16,
  "screens": [
   13,
   14,
@@ -13,6 +13,7 @@
   "12": "The Night the Bells Tolled",
   "13": "A Crown of Knives",
   "14": "Names Define Us",
+  "15": "Five Ropes",
   "2": "Mission Under Fire",
   "3": "The Glowing Goat",
   "4": "Interrogations and Conspiracies",
@@ -23,8 +24,8 @@
   "9": "Sermons of Fire and Brimstone"
  },
  "ready": [],
- "aimed": 52,
- "live_plans": 88,
+ "aimed": 37,
+ "live_plans": 70,
  "open_threads": 11,
  "problems": 0
 }
