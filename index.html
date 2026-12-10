@@ -78,6 +78,9 @@ h2 small{font:500 11px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:upp
 .tile p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.4;flex:1}
 .tile .row{margin-top:4px}
 .tile .code{margin:4px 0 0;padding:6px 10px}.tile .code b{font-size:16px}
+.tile.wide{grid-column:1/-1}.tile.wide p{flex:0}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:4px}
+.codes .code{margin:0;row-gap:4px}.codes .code .k{flex-basis:100%}.codes .code b{flex:1}
 .warn{color:var(--bad);font-style:italic}
 .past{font-size:13.5px;color:var(--muted)}.past a{color:var(--muted)}.past a:hover{color:var(--gold-hi)}
 .check{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
@@ -307,7 +310,6 @@ function dmBody(){
   if (!s) { $("#dm-body").innerHTML = ""; return; }
   const n = s.next, built = s.screens.includes(n), mine = ticks(n);
   $("#dm-next").innerHTML = s.error ? "The status file can't be read" : `Next up <b>Session ${n}</b> · after S${s.current}${s.titles[s.current] ? ", " + esc(s.titles[s.current]) : ""} · ${s.open_threads} open threads`;
-  const code = codes === null ? "…" : codes.gus || "Not set";
   const past = s.screens.filter(x => x !== n).sort((a, b) => b - a);
   const tile = (title, text, rest) => `<article class="tile"><h3>${esc(title)}</h3><p>${text}</p>${rest}</article>`;
   const tiles = [
@@ -315,10 +317,12 @@ function dmBody(){
       (built ? `<div class="row"><a class="btn small" href="screen/s${n}.html#ipad">iPad</a><a class="btn small" href="screen/s${n}.html#tall">Tall</a></div>` : "") +
       (past.length ? `<div class="past">Past: ${past.map(x => `<a href="screen/s${x}.html"${s.titles[x] ? ` title="${esc(s.titles[x])}"` : ""}>S${x}</a>`).join(" · ")}</div>` : "")),
     ...GM_LINKS.map(t => tile(t.title, esc(t.text), `<div class="row"><a class="btn small" href="${esc(t.href)}">${esc(t.open)}</a></div>`)),
-    tile("Player portal codes", "Each player's code for their own page.", codes === null ? `<div class="code"><b>…</b></div>`
-      : Object.keys(codes.portal || {}).length ? Object.values(codes.portal).map(p => `<div class="code"><span class="k">${esc(p.name)}</span><b>${esc(p.code)}</b><button type="button" class="btn ghost small" data-copy="${esc(p.code)}">Copy</button></div>`).join("")
-      : `<div class="code"><b>Not set</b></div>`),
-    tile("Gus's archive code", "For Shane's device.", `<div class="code"><b>${esc(code)}</b>${codes && codes.gus ? `<button type="button" class="btn ghost small" data-copy="${esc(codes.gus)}">Copy</button>` : ""}</div>`),
+    `<article class="tile wide"><h3>Player codes</h3><p>Each player's portal page, and Gus's archive on Shane's device.</p><div class="codes">${
+      codes === null ? `<div class="code"><b>…</b></div>`
+      : [...Object.values(codes.portal || {}).map(p => [p.code && p.code === codes.gus ? p.name + " · page and archive" : p.name, p.code]),
+         ...(Object.values(codes.portal || {}).some(p => p.code === codes.gus) ? [] : [["Gus's archive", codes.gus]])]
+        .map(([n, c]) => `<div class="code"><span class="k">${esc(n)}</span><b>${esc(c || "Not set")}</b>${c ? `<button type="button" class="btn ghost small" data-copy="${esc(c)}">Copy</button>` : ""}</div>`).join("")
+    }</div></article>`,
   ];
   const isOn = c => c.items ? c.items.every(isOn) : !!(c.auto && c.auto(s)) || !!mine[c.id];
   const some = c => c.items ? c.items.some(some) : isOn(c);

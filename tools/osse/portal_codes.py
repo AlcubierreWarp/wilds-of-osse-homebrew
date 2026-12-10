@@ -3,6 +3,8 @@
   python3 tools/osse/portal_codes.py              a new code for every player character with no code yet
   python3 tools/osse/portal_codes.py --new NAME   a new code for one page (e.g. --new gus), replacing the old one
   python3 tools/osse/portal_codes.py --new all    new codes for every page
+GUS's page uses the same code as Gus's memory archive (relay/gus/deploy.sh --new-player-code); after a new archive code,
+run --new gus to bring his page in line.
 Each code (like ABCD-EFGH) goes to the macOS Keychain (service osse-portal-<page>) and to the Gus relay's hub.json, where
 the table hub's game master section shows it. Only its SHA-256 goes into this public repository, in portal/codes.json.
 Then rebuild the pages (python3 tools/osse/pages.py), commit and push. Needs the default AWS profile signed in."""
@@ -46,7 +48,7 @@ def main():
             hub = {"codes": {}}
         portal_codes = hub.setdefault("codes", {}).setdefault("portal", {})
         for s in todo:
-            code = new_code()
+            code = hub["codes"].get("gus") if s == "gus" and hub["codes"].get("gus") else new_code()
             subprocess.run(["security", "add-generic-password", "-U", "-a", "osse", "-s", f"osse-portal-{s}", "-w", code], check=True)
             portal_codes[s] = {"name": names[s], "code": code}
             hashes[s] = hashlib.sha256(code.encode()).hexdigest()

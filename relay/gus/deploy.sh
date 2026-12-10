@@ -3,6 +3,7 @@
 # First run creates the bucket, role, function, public address and both access keys.
 # Later runs only update the function code. Pass --new-keys to replace both keys,
 # --new-player-code to give the player a new short code (like ABCD-EFGH) that can be typed on the login screen
+# (GUS's player portal page uses the same code: run python3 tools/osse/portal_codes.py --new gus afterwards)
 # (it also updates the code the table hub shows), or --new-dm-passcode for the hub's game master passcode
 # (--set-dm-passcode reads a chosen one from standard input instead).
 # The keys go to the macOS Keychain (services osse-gus-gm and osse-gus-player), never to a file.
